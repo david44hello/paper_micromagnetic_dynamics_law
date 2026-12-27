@@ -1,0 +1,13 @@
+Third-party sources in the Lean proof
+
+The following two files contain shortened excerpts. Both retain the Apache License, Version 2.0. The changes remove unrelated declarations and adapt imports for the local module hierarchy.
+
+lean/MicromagneticDynamicsLaw/External/PaperLib/LinearAlgebra/Matrix/GeneralizedInverse.lean
+Source: https://github.com/google-deepmind/formal-papers/blob/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7/PaperLib/LinearAlgebra/Matrix/GeneralizedInverse.lean
+License text: third_party/PaperLib-Apache-2.0.txt
+
+lean/MicromagneticDynamicsLaw/External/TauCeti/LinearAlgebra/Matrix/Rank.lean
+Source: https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/LinearAlgebra/Matrix/Rank.lean
+Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
+Authors: The Tau Ceti contributors, Jon Crall, Claude Fable 5, Codex
+License text: third_party/TauCeti-Apache-2.0.txt

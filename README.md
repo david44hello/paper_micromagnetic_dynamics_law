@@ -15,19 +15,27 @@ We prove five exact, ansatz-free dynamical inequalities for the three-dimensiona
 - `paper/micromagnetic_dynamics_law_v1.pdf`: the paper (v1, 34 pages).
 - `paper/micromagnetic_dynamics_law_v1.tex`: its LaTeX source.
 - `paper/fig1_walker_3d_nonlocal.pdf, paper/fig2_skyrmion_gram_hall.pdf, paper/fig3_switching_dichotomy.pdf, paper/fig4_ferrimagnet_crossover.pdf`: the figures.
-- `lean/`: placeholder folder (will hold the Lean proof of this paper when available).
+- `lean/`: Lean 4 formalization of version 1 under the documented variational hypotheses (see [`lean/README.md`](lean/README.md)).
+- `LICENSE`, `NOTICE`, `third_party/`: licensing terms and third-party Apache-2.0 notices.
 - `SHA256SUMS`: checksums of the files.
+
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_micromagnetic_dynamics_law/tree/main/lean (checked with `lake comparator` and `nanoda 0.4.32`). The formalization proves estimates in Theorems 1.1–1.5 and Lemmas 2.1–2.3 of version 1 under the documented variational hypotheses (215 mapped declarations, including 33 comparison targets in `lean/RegistryChallenge.lean` and 182 library-only entries; 211 proved from the stated model data alone, and 4 in Theorem 1.2(d) conditional on weighted scalar Sobolev coarea or scalar Gauss–Green with traces passed as theorem inputs). For unspecified energies in 1.3(c,d) and 1.4(b,c), the proofs assume the stated variation identities (derived in the library for the documented regular classes). For twisting in 1.2(d), Lean proves an instantaneous Bloch-wall example rather than generic dynamical twisting; in 1.5(c), Lean transfers variational stationarity, while the classical equation transfer assumes the traveling equation on the extended profile. Coverage applies to the numbered results of version 1 rather than an unqualified reading of the abstract, and excludes numerical simulations and unrestricted existence or convergence claims. There are no custom Lean axioms. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), and [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md) for the exact scope, qualifications, and reproduction instructions.
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The original Lean 4 files (`lean/`) and repository documentation: Copyright (C) Dave Goel 2026–now. All rights reserved (see `LICENSE`).
+- The two third-party excerpts listed in `NOTICE` retain their original Apache License, Version 2.0 terms (see `NOTICE` and `third_party/`).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-27 13:15:27 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981840** (`2026-12-27 13:40:07 UTC`)
+- **`v1-lean`** — [`timestamps/v1-lean/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_micromagnetic_dynamics_law/blob/main/timestamps/v1-lean/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1-lean/SHA256SUMS.txt`](https://github.com/david44hello/paper_micromagnetic_dynamics_law/blob/main/timestamps/v1-lean/SHA256SUMS.txt) (371 files: lean/) | RFC 3161 (DigiCert): `2026-12-27 20:55:11 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-27 20:55 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_micromagnetic_dynamics_law/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_micromagnetic_dynamics_law/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-27 13:15:27 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981840** (`2026-12-27 13:40:07 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
