@@ -1,0 +1,1232 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{graphicx,array}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Exact Speed and Switching Limits Survive Even When 3D Magnetic Patterns Deform},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\m}{\mathbf{m}}
+\newcommand{\n}{\mathbf{n}}
+\newcommand{\lv}{\mathbf{l}}
+\newcommand{\uvec}{\mathbf{u}}
+\newcommand{\vvec}{\mathbf{v}}
+\newcommand{\wvec}{\mathbf{w}}
+\newcommand{\etavec}{\boldsymbol{\eta}}
+\newcommand{\pvec}{\mathbf{p}}
+\newcommand{\Hvec}{\mathbf{H}}
+\newcommand{\Fvec}{\mathbf{F}}
+\newcommand{\Cvec}{\mathbf{C}}
+\newcommand{\Pvec}{\mathbf{P}}
+\newcommand{\Rvec}{\mathbf{R}}
+\newcommand{\xvec}{\mathbf{x}}
+\newcommand{\evec}{\mathbf{e}}
+\newcommand{\jvec}{\mathbf{j}}
+\newcommand{\nuvec}{\boldsymbol{\nu}}
+\newcommand{\zhat}{\hat{\mathbf{z}}}
+\newcommand{\xhat}{\hat{\mathbf{x}}}
+\newcommand{\yhat}{\hat{\mathbf{y}}}
+\newcommand{\Pgrad}{\mathcal{P}_{\nabla}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Pcal}{\mathcal{P}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\dd}{\,\mathrm{d}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\sech}{sech}
+
+\title[Exact 3D Inequalities for Micromagnetic Dynamics]{Exact Speed and Switching Limits Survive Even When 3D Magnetic Patterns Deform}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35Q60; Secondary 82D40, 35B45, 78A25}
+\keywords{Landau--Lifshitz--Gilbert equation, micromagnetics, domain-wall mobility, nonlocal stray field, Dzyaloshinskii--Moriya interaction, magnetic skyrmions, magnetization switching, ferrimagnetic compensation}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25686368}{December 27, 2026, 13:15 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/KGCHQ.PSPMZ}{mathpreprints.org/KGCHQ.PSPMZ}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove five exact, ansatz-free dynamical inequalities for the three-dimensional Landau--Lifshitz--Gilbert (LLG) equation across domain walls, deforming skyrmions, finite-time magnetization switching, and two-sublattice ferrimagnets, all from one geometric framework pairing exact translation, spin-rotation, and topological conservation identities with complex-structure Bessel and $3\times 3$ Hermitian Gram--Schur inequalities on $T_{\mathbf{m}}S^2$. First, on laterally periodic films with equal-energy equilibrium endpoints and finite excess energy, a completed-square mobility floor retains the Pontryagin phase-slip flux $P_{\mathrm{top}}$ under pure constant axial fields $H_z>0$ (bounding energy-shifted velocity on finite windows and long-time velocity for global solutions with sublinear energy change) and proves the conditional implication $\bar{P}_{\mathrm{top}}=0\Rightarrow \bar{D}_t=\bar{v}=0$ under longitudinal pure adiabatic spin-transfer torque ($\mathbf{u}=u_x\hat{\mathbf{x}}$, finite mean width). Second, an all-field-strength quadratic torque-capacity velocity envelope paired with $\|\mathcal{P}_\nabla - \frac{1}{2}I\|_{L^2\to L^2}=\frac{1}{2}$ bounds the in-plane nonlocal stray-field torque universally by $\frac{1}{2}\mu_0 M_s^2\int_\Omega(1-m_z^2)\,\mathrm{d}^3x$ (asymptotically sharp as $h/\Delta\to\infty$ in perpendicular-anisotropy slabs and in thin in-plane easy-axis films), classifies the interior-$L^2(\Omega)$ surface-charge cross-term (approaching $\ln 2$ along a thick twisted-wall family), and gives exact 3D interfacial and bulk Dzyaloshinskii--Moriya torque ceilings. Third, on $\mathbb{R}^2\times(-h/2,h/2)$ or $\mathbb{T}^2\times(-h/2,h/2)$, a $3\times 3$ Hermitian Gram--Schur inequality bounds velocity and dissipation for charged skyrmions ($Q\neq 0$, via seam-free unfolded guiding-center velocity) and neutral textures ($Q=0$, via pseudoinverse Schur splitting), enforces no-stall motion and mandatory Hall deflection for unpinned $Q\neq 0$ skyrmions under nonzero planar pure adiabatic STT ($\mathbf{u}=(u_x,u_y,0)$) with static uniform field and vanishing total excess-energy rate, and yields $\sqrt{|\tan\theta_1\tan\theta_2|}\le 1/\alpha$ for steady rigid force-driven motion ($Q\neq 0$) along principal axes of a common dissipation tensor. Fourth, for field-only dynamics on any bounded 3D inhomogeneous spin-$U(1)$-invariant magnet with $\Delta\mathcal{E}_{\mathrm{int}}\ge 0$, spatially uniform axial drives obey the RMS floor $\frac{1+\alpha^2}{\alpha\gamma_e}\Delta\Theta$ while arbitrary space-time vector drives obey $\frac{\sqrt{1+\alpha^2}}{\gamma_e}\Delta\Theta$ (extending Sun and Wang (2006) to all 3D inhomogeneous spin-$U(1)$ magnets), proving that strictly beating this floor with $\Delta\mathcal{E}_{\mathrm{int}}\ge 0$ requires breaking spin-$U(1)$ symmetry---demonstrated constructively by an exact closed-form triaxial-ellipsoid path ($K_u=0$, $\Delta\mathcal{E}_{\mathrm{int}}=0$). Fifth, for bound two-sublattice ferrimagnetic walls, an unequal-damping weighted mobility floor with Sobolev control of the residual canting gyrotropy isolates angular-momentum compensation ($s_1=s_2$, distinct from $M_1=M_2$), alongside a separate homogeneous conservative reduced $\sigma$-model ceiling $|v|<c_{\mathrm{sw}}$. Double-precision GPU LLG simulations across four suites (distinguishing directly tested PDE inequalities from illustrative finite-window and reduced-model comparisons) and a survey of published spintronics datasets illustrate the sharpness and scope of all five laws.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/KGCHQ.PSPMZ}{mathpreprints.org/KGCHQ.PSPMZ} and \href{https://github.com/david44hello/paper_micromagnetic_dynamics_law/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-27, 13:15 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25686368}{doi:10.5281/zenodo.25686368} (latest \href{https://doi.org/10.5281/zenodo.25686367}{25686367}) \textperiodcentered{} \href{https://github.com/david44hello/paper_micromagnetic_dynamics_law/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_micromagnetic_dynamics_law/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+Magnetization dynamics in ferromagnetic and ferrimagnetic media is governed by the three-dimensional Landau--Lifshitz--Gilbert (LLG) partial differential equation~\cite{landau1935,gilbert2004,brown1963,hubert1998}, coupled nonlinearly to the nonlocal three-dimensional magnetostatic stray field, antisymmetric Dzyaloshinskii--Moriya exchange~\cite{dzyaloshinsky1958,moriya1960,bogdanov1994}, crystalline anisotropy, and current-induced spin-transfer~\cite{slonczewski1996,zhang2004,tatara2004,thiaville2005} and spin--orbit torques~\cite{miron2011,emori2013,ryu2013}. Exact analytical predictions in micromagnetics have developed along several major lines:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Domain-wall mobility, Walker breakdown, and DMI.} Schryer and Walker~\cite{schryer1974} solved the 1D biaxial model ($v_W = \frac{1}{2}\gamma_0 M_s\Delta$, $H_W = \frac{\alpha}{2}M_s$), Wang, Yan, Lu, and He~\cite{wang2009epl,wang2009aop} established general energy-dissipation relations connecting field-driven wall velocity to dissipation for arbitrary wall profiles, and Thiaville et al.~\cite{thiaville2012} analyzed interfacial DMI in a 1D collective-coordinate ($q$--$\phi$) model. Rigorous PDE studies have established 1D nanowire wall existence without stray fields~\cite{goussev2010,goussev2013,goussev2020} and thin-film static/$\Gamma$-limit reductions~\cite{desimone2002,kurzke2009,kurzke2011,melcher2014,ignat2016,muratov2017,doring2016}, whereas real 3D films exhibit Bloch lines, surface twists, and precessional dynamics~\cite{slonczewski1973,malozemoff1979,beach2005,hayashi2007,yan2010,parkin2008,tretiakov2008,kim2023}. What has remained open is a unified 3D inequality retaining the topological phase-slip flux $P_{\mathrm{top}}$ alongside an exact all-field quadratic velocity ceiling and nonlocal operator bounds separating the universal $1/2$ stray-field constant (sharp in the bulk 1D limit $h/\Delta\to\infty$ and in thin in-plane easy-axis films) from thick-film surface-charge twist.
+\item \textbf{Deforming skyrmions and Hall deflection.} Thiele's equation~\cite{thiele1973} governs rigidly translating textures $\m(\xvec - \vvec t)$, while Papanicolaou and Tomaras~\cite{papanicolaou1991} and Komineas and Papanicolaou~\cite{komineas1996,komineas2015,komineas2015stt} derived exact topological-moment and guiding-center evolution laws incorporating magnetostatics, Gilbert damping, and spin-transfer torques, and Kuchkin et al.~\cite{kuchkin2021} analyzed anisotropic skyrmion velocity geometry through the dissipation tensor. Experiments~\cite{jiang2017,litzius2017,juge2019,woo2018} and simulations~\cite{sampaio2013,fert2013,nagaosa2013} further exhibit breathing, elliptical deformation, and drive-dependent skyrmion Hall angles. Combining dissipative guiding-center identities with a $3\times 3$ Hermitian Gram--Schur inequality yields exact non-rigid velocity--dissipation envelopes for charged ($Q\neq 0$) skyrmions, real correlation--dissipation Schur bounds via the pseudoinverse $\Dcal^+$ (covering both nonsingular and singular $\Dcal$) for neutral ($Q=0$) textures, conditional no-stall planar adiabatic-STT velocity ellipses ($Q\neq 0$), and a geometric-mean Belavin--Polyakov Hall ceiling.
+\item \textbf{Finite-time magnetization switching limits.} Kikuchi~\cite{kikuchi1956}, Sun~\cite{sun2000}, Koch et al.~\cite{koch2004}, and Barros et al.~\cite{barros2011} established macrospin switching times and dissipation floors, Sun and Wang~\cite{sun2006} derived the exact optimal co-moving pulse and minimal switching field for axisymmetric Stoner particles, Kwiatkowski et al.~\cite{kwiatkowski2021} derived the easy-axis macrospin pulse-energy floor $\Phi \ge \pi^2(1+\alpha^2)/(\gamma_e^2 T)$ and demonstrated numerically that hard-axis anisotropy reduces the switching cost substantially below it, and Badarneh, Kwiatkowski, and Bessarab~\cite{badarneh2023} showed analytically (perturbatively) and numerically that biaxial hard-axis anisotropy reduces the switching cost below the free-macrospin benchmark $\sqrt{1+\alpha^2}\pi/\gamma_e$ (which is impossible in uniaxial systems), complementing ultrafast reversal experiments~\cite{back1999,gerrits2002,schumacher2003a,schumacher2003,rao2015}. Extending both the spatially uniform axial and arbitrary-vector switching floors from uniform macrospins to arbitrary 3D spatially inhomogeneous interacting magnets with spin-$U(1)$ symmetry (for field-only dynamics with $\Delta\Ecal_{\mathrm{int}}\ge 0$)---alongside an exact finite-time closed-form ellipsoid path beating that floor---has remained open.
+\item \textbf{Ferrimagnetic angular-momentum compensation.} Kim, Tserkovnyak, and Tchernyshyov~\cite{kim2014} derived relativistic Lorentz contraction of antiferromagnetic solitons, experiments in GdFeCo~\cite{kim2017,caretta2018,haltz2020} revealed suppressed precession and fast domain-wall motion near angular-momentum compensation ($s_1=s_2$), and Jing, Gong, and Wang~\cite{jing2022} analyzed ferrimagnetic compensation via energy balances alongside reduced-coordinate models~\cite{baltz2018,gomonay2018,multiplewalker2024}. An exact unequal-damping 3D two-sublattice mobility inequality controlling canting residuals via Sobolev norms connects these regimes within the same geometric framework.
+\end{enumerate}
+
+The purpose of this paper is to prove five exact inequalities across these four domains using one self-contained geometric engine on the sphere tangent bundle $T_{\m}S^2$.
+
+\subsection{Governing Equations, Excess Functionals, and Notation}
+\label{sec:setup}
+
+Throughout the paper, $\mu_0 = 4\pi\times 10^{-7}\;\mathrm{T\cdot m/A}$ is the vacuum permeability, $\gamma_e > 0$ is the electron gyromagnetic ratio in $\mathrm{rad\,s^{-1}\,T^{-1}}$ (CODATA free-electron value $\gamma_e = 1.76085963\times 10^{11}\;\mathrm{rad\,s^{-1}\,T^{-1}}$ for $g_e = 2.002319$, with $g=2.0$ used only as rounded shorthand when noted), $\gamma_0 := \mu_0\gamma_e > 0$, $M_s > 0$ is the uniform saturation magnetization on the magnetic domain $\Omega\subset\R^3$, $s := M_s/\gamma_e = \mu_0 M_s/\gamma_0 > 0$ is the spin angular-momentum density, and $\alpha > 0$ is the Gilbert damping parameter.
+
+The unit magnetization $\m:\Omega\times[0,T]\to S^2\subset\R^3$ ($|\m|\equiv 1$) evolves under the 3D LLG equation with applied field $\Hvec_a(\xvec,t)$, Zhang--Li STT (drift velocity $\uvec\in\R^3$, non-adiabaticity $\beta\in\R$), and Slonczewski damping-like SOT (effective field $H_{\mathrm{DL}}(\xvec)\in\R$, unit polarization $\pvec\in S^2$):
+\begin{equation}
+\partial_t\m + (\uvec\cdot\nabla)\m = -\gamma_0\,\m\times\Hvec_{\mathrm{eff}} + \alpha\,\m\times\partial_t\m + \beta\,\m\times(\uvec\cdot\nabla)\m + \gamma_0 H_{\mathrm{DL}}(\xvec)\,\m\times(\m\times\pvec),
+\label{eq:llg}
+\end{equation}
+where $\Hvec_{\mathrm{eff}} := -\frac{1}{\mu_0 M_s}\frac{\delta\Ecal^{\mathrm{ex}}}{\delta\m}$ (with $\Ecal_{\mathrm{pin}}$ assumed differentiable along the solution so that the chain rule $\frac{\dd}{\dd t}\Ecal_{\mathrm{pin}}[\m(t)] = \int_\Omega(\delta\Ecal_{\mathrm{pin}}/\delta\m)^\perp\cdot\partial_t\m\dd^3x$ holds). For any $\vvec\in\R^3$ at $\m\in S^2$, we set $\vvec^\perp := \vvec - (\vvec\cdot\m)\m\in T_{\m}S^2$ and $J\etavec := \m\times\etavec$ for tangent fields $\etavec\in T_{\m}S^2$. We distinguish finite-window time averages $\langle f\rangle_T := \frac{1}{T}\int_0^T f(t)\dd t$ (with subscript $T$, e.g., $v_T := \langle v\rangle_T$) from long-time Ces\`aro limits $\bar{f} := \lim_{T\to\infty}\langle f\rangle_T$ (assumed to exist as $T\to\infty$; subsequential versions hold separately along any common diverging sequence $T_k\to\infty$ along which all stated averages converge). We write $\xvec_\perp := (x,y)$ and $\nabla_\perp := (\partial_x,\partial_y,0)$ for in-plane coordinates and gradients, $\langle g\rangle_\Omega := \frac{1}{V}\int_\Omega g\dd^3x$ for spatial averages over bounded domains of volume $V=|\Omega|$, $M^+$ for the Moore--Penrose pseudoinverse of a matrix $M$, and PMA for perpendicular magnetic anisotropy. On any boundary $\partial\Omega$ with outward unit normal $\nuvec$ and in-plane projection $\nuvec_\perp = (\nu_x,\nu_y,0)$, natural micromagnetic/DMI Robin boundary conditions~\cite{brown1963,rohart2013} read
+\begin{equation}
+\left(2A\partial_{\nuvec}\m + D_i\left[m_z\nuvec_\perp - (\m\cdot\nuvec_\perp)\zhat\right] + D_b(\m\times\nuvec)\right)^\perp = \mathbf{0} \qquad \text{on } \partial\Omega.
+\label{eq:natbc}
+\end{equation}
+For strong solutions with bounded measurable exchange $A\in L^\infty$ (without assuming transverse second derivatives of $\m$ or differentiability of $A$), we require $\partial_t\m\in L^2(0,T;H^1(\Omega;\R^3))$ (and on $\Acal_{\mathrm{DW}}$, $\partial_x\m\in L^\infty(0,T;H^1(\Omega;\R^3))$) and formulate \eqref{eq:natbc} in the weak variational natural-BC pairing
+\begin{equation}
+\int_\Omega 2A\nabla\m\cdot\nabla\boldsymbol{\varphi}\dd^3x + \delta\Ecal_{\mathrm{DMI+an+demag}}^{\mathrm{ex}}[\m](\boldsymbol{\varphi}) = \int_\Omega\left(\frac{\delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}}{\delta\m}\right)^\perp\cdot\boldsymbol{\varphi}\dd^3x
+\label{eq:weak_natbc}
+\end{equation}
+for all pointwise-tangent test fields $\boldsymbol{\varphi}\in H^1(\Omega;\R^3)$ ($\boldsymbol{\varphi}\cdot\m=0$ a.e.\ on $\Omega$). On the laterally periodic domain-wall film $\Omega=\R_x\times\T_{L_y}\times(-h/2,h/2)$, every term on the left-hand side of \eqref{eq:weak_natbc} is strictly finite and continuous on $H^1(\Omega;\R^3)$ via the divergence-free-tail DMI rewritings \eqref{eq:dmi_l2} below (requiring no $\nabla\boldsymbol{\varphi}\in L^1(\Omega)$); testing \eqref{eq:weak_natbc} against $\boldsymbol{\varphi}=\partial_t\m(\cdot,t)\in H^1(\Omega;\R^3)$ justifies the exact energy chain rule $\frac{\dd}{\dd t}\Ecal_{\mathrm{int}}^{\mathrm{ex}}[\m(t)] = \int_\Omega(\delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}/\delta\m)^\perp\cdot\partial_t\m\dd^3x$ a.e.\ on $[0,T]$ even when $A\in L^\infty$ is non-smooth.
+
+\paragraph{Rigorous infinite-domain excess functionals (Theorems~\ref{thm:mobility}, \ref{thm:walker}, and~\ref{thm:ferri}).}
+For domain walls we work primarily on the laterally periodic film $\Omega := \R_x\times S$ with cross-section $S := \T_{L_y}\times(-h/2,h/2)$ ($|S|=L_y h > 0$) and exterior space $\Omega_{\mathrm{ext}} := \R_x\times\T_{L_y}\times\R_z$. On $\partial\Omega = \R_x\times\T_{L_y}\times\{\pm h/2\}$, $\nuvec=(0,0,\pm 1)$ has $\nuvec_\perp=\mathbf{0}$, so uniform asymptotic states $\pm\zhat$ satisfy \eqref{eq:natbc} and $\m\times\Hvec_d = \mathbf{0}$ identically for every $D_i,D_b\in\R$ and full 3D stray field (finite-width strips with lateral edges are addressed explicitly in Remark~\ref{rem:finite_strip}). Fix a smooth, $x$-only, odd-$m_z$ reference profile $\m_{\mathrm{ref}}(x) = (0,\sqrt{1-m_{\mathrm{ref},z}(x)^2}, m_{\mathrm{ref},z}(x))\in C^\infty(\R;S^2)$ equal to $+\zhat$ for $x\le -L_0$ and $-\zhat$ for $x\ge +L_0$, and define the admissible domain-wall tail class
+\begin{equation}
+\Acal_{\mathrm{DW}} := \left\{\m:\Omega\to S^2 \;\middle|\; \delta\m := \m - \m_{\mathrm{ref}} \in L^1\cap H^1(\Omega;\R^3),\; \nabla\m\in L^1\cap L^2(\Omega;\R^{3\times 3})\right\}.
+\label{eq:adw}
+\end{equation}
+Every $\m\in\Acal_{\mathrm{DW}}$ satisfies $1-m_z^2\in L^1(\Omega)$ and $|e_{\mathrm{iDMI}}|, |e_{\mathrm{bDMI}}| \le 2(|D_i|+|D_b|)|\nabla\m| \in L^1(\Omega)$, ensuring strict Lebesgue integrability of every local density in \eqref{eq:eint} even when $D_i,D_b\neq 0$ (ruling out oscillatory tails whose derivatives fail to be integrable). We assume $A(y,z)\in L^\infty(S)$ is uniformly positive and essentially bounded ($0 < A_{\min} \le A(y,z) \le A_{\max} < \infty$, ensuring $A|\nabla\m|^2\in L^1(\Omega)$), $D_i,D_b\in\R$ are $x$-independent, and $\Phi_{\mathrm{an}}\in C^\infty(\bar{S}\times S^2)$ (smooth up to $z=\pm h/2$, with uniformly bounded $C^1$ $\m$-derivatives on $\bar{S}\times S^2$) is $x$-independent, has zero anisotropy torque at the asymptotic states ($\nabla_{\m}\Phi_{\mathrm{an}}^\perp(y,z,\pm\zhat)=\mathbf{0}$, ensuring $\pm\zhat$ are equilibria and $|\nabla_{\m}\Phi_{\mathrm{an}}^\perp(y,z,\m)|\le C\sqrt{1-m_z^2}\in L^2(\Omega)$), and satisfies \emph{equal end-state energy density}
+\begin{equation}
+\Phi_{\mathrm{an}}(y,z,+\zhat) = \Phi_{\mathrm{an}}(y,z,-\zhat) =: \Phi_0(y,z), \qquad \tilde{\Phi}_{\mathrm{an}}(y,z,\m) := \Phi_{\mathrm{an}}(y,z,\m)-\Phi_0(y,z)\in L^1(\Omega),
+\label{eq:equal_ends}
+\end{equation}
+which excludes asymmetric biases such as $b(1+m_z)$ ($b\neq 0$). Let $\Hvec_d[\m_{\mathrm{ref}}] = -M_s\nabla u_{\mathrm{ref}}$ be the unique bounded stray field of $\m_{\mathrm{ref}}$ solving $\Delta u_{\mathrm{ref}} = \partial_z(m_{\mathrm{ref},z}\mathbf{1}_\Omega)$ in $\mathcal{D}'(\Omega_{\mathrm{ext}})$ with $\nabla u_{\mathrm{ref}}\to \pm\zhat\mathbf{1}_{|z|<h/2}$ as $x\to\mp\infty$, and let $\Pgrad:L^2(\Omega_{\mathrm{ext}};\R^3)\to L^2(\Omega_{\mathrm{ext}};\R^3)$ be the orthogonal Helmholtz--Leray gradient projection~\cite{temam2001}. Because $\delta\m\in L^1(\Omega)\cap L^2(\Omega)$ and $\Hvec_d[\m_{\mathrm{ref}}]\in L^\infty(\Omega)$, the \emph{excess stray-field energy}
+\begin{equation}
+\Ecal_d^{\mathrm{ex}}[\m] := \frac{\mu_0 M_s^2}{2}\|\Pgrad(\delta\m\,\mathbf{1}_\Omega)\|_{L^2(\Omega_{\mathrm{ext}})}^2 - \mu_0 M_s\int_\Omega \Hvec_d[\m_{\mathrm{ref}}]\cdot\delta\m\dd^3x
+\label{eq:edemag}
+\end{equation}
+is strictly finite on $\Acal_{\mathrm{DW}}$ without subtracting infinite quantities, has first variation $-\mu_0 M_s\Hvec_d[\m]$ where $\Hvec_d[\m] := \Hvec_d[\m_{\mathrm{ref}}] - M_s\Pgrad(\delta\m\,\mathbf{1}_\Omega) = -M_s\nabla u$ solves $\Delta u = \nabla\cdot(\m\mathbf{1}_\Omega)$ in $\mathcal{D}'(\Omega_{\mathrm{ext}})$, and is proved strictly $x$-translation-invariant in Lemma~\ref{lem:noether}. The finite excess internal and total energies are
+\begin{align}
+\Ecal_{\mathrm{int}}^{\mathrm{ex}}[\m] &:= \int_\Omega\!\left[A|\nabla\m|^2 + \tilde{\Phi}_{\mathrm{an}}(y,z,\m) + e_{\mathrm{iDMI}}(\m,\nabla\m) + e_{\mathrm{bDMI}}(\m,\nabla\m)\right]\dd^3x + \Ecal_d^{\mathrm{ex}}[\m], \label{eq:eint}\\
+\Ecal^{\mathrm{ex}}[\m] &:= \Ecal_{\mathrm{int}}^{\mathrm{ex}}[\m] + \Ecal_{\mathrm{pin}}[\m] - \mu_0 M_s\int_\Omega \Hvec_a\cdot\delta\m\dd^3x, \label{eq:etot}
+\end{align}
+with interfacial and bulk DMI densities
+\begin{equation}
+e_{\mathrm{iDMI}} = D_i\!\left[m_z(\nabla\cdot\m) - (\m\cdot\nabla)m_z\right], \qquad e_{\mathrm{bDMI}} = D_b\,\m\cdot(\nabla\times\m).
+\label{eq:dmi_dens}
+\end{equation}
+On $\Omega=\R_x\times\T_{L_y}\times(-h/2,h/2)$, noting the exact pointwise identities $m_z(\nabla_\perp\cdot\m_\perp) - \m_\perp\cdot\nabla_\perp m_z = \nabla_\perp\cdot(m_z\m_\perp) - 2\m_\perp\cdot\nabla_\perp m_z$ and $\m\cdot(\nabla\times\m) = 2(m_x\partial_y m_z - m_y\partial_x m_z) + (m_y\partial_z m_x - m_x\partial_z m_y) - \nabla_\perp\cdot(m_z\zhat\times\m_\perp)$, both $m_z\m_\perp$ and $m_z(\zhat\times\m_\perp)$ lie in $W^{1,1}(\Omega)$ for every $\m\in\Acal_{\mathrm{DW}}$, vanish as $|x|\to\infty$, and are periodic in $y$; integrating their in-plane divergences to zero yields the exact $L^2\cdot L^2$ DMI energy representations
+\begin{align}
+\Ecal_{\mathrm{iDMI}}[\m] &= -2D_i\int_\Omega \m_\perp\cdot\nabla_\perp m_z\dd^3x, \nonumber\\
+\Ecal_{\mathrm{bDMI}}[\m] &= D_b\int_\Omega \Big[2(m_x\partial_y m_z - m_y\partial_x m_z) + (m_y\partial_z m_x - m_x\partial_z m_y)\Big]\dd^3x.
+\label{eq:dmi_l2}
+\end{align}
+Every integrand in \eqref{eq:dmi_l2} pairs a component of $\m_\perp\in L^2(\Omega)$ with a component of $\nabla\m\in L^2(\Omega)$; hence their first variations $\delta\Ecal_{\mathrm{iDMI}}[\m](\boldsymbol{\varphi}) = -2D_i\int_\Omega(\boldsymbol{\varphi}_\perp\cdot\nabla_\perp m_z + \m_\perp\cdot\nabla_\perp\varphi_z)\dd^3x$ and $\delta\Ecal_{\mathrm{bDMI}}[\m](\boldsymbol{\varphi}) = D_b\int_\Omega[2(\varphi_x\partial_y m_z-\varphi_y\partial_x m_z+m_x\partial_y\varphi_z-m_y\partial_x\varphi_z) + (\varphi_y\partial_z m_x-\varphi_x\partial_z m_y+m_y\partial_z\varphi_x-m_x\partial_z\varphi_y)]\dd^3x$ are strictly Lebesgue integrable and continuous for every $\boldsymbol{\varphi}\in H^1(\Omega;\R^3)$ (without requiring $\nabla\boldsymbol{\varphi}\in L^1(\Omega)$ and avoiding undefined oscillatory-tail integrals), recovering the exact bulk variations and natural Robin boundary term $D_b\int_{\partial\Omega}\boldsymbol{\varphi}\cdot(\m\times\nuvec)\dd\mathcal{H}^2$ on $z=\pm h/2$ upon integration by parts. Likewise, for every tangent $\boldsymbol{\varphi}\in H^1(\Omega;\R^3)$ ($\boldsymbol{\varphi}\cdot\m=0$ a.e.), $|\varphi_z|=|(\zhat-m_z\m)\cdot\boldsymbol{\varphi}|\le\sqrt{1-m_z^2}|\boldsymbol{\varphi}|\in L^1(\Omega)$, while $H_{d,x}[\m_{\mathrm{ref}}]\in L^2(\Omega)$ (proved in \eqref{eq:kernel_interior}), $H_{d,y}[\m_{\mathrm{ref}}]\equiv 0$, and $H_{d,z}[\m_{\mathrm{ref}}]\in L^\infty(\Omega)$, so $\delta\Ecal_d^{\mathrm{ex}}[\m](\boldsymbol{\varphi})$ and $\delta\Ecal_{\mathrm{an}}^{\mathrm{ex}}[\m](\boldsymbol{\varphi})$ are also strictly finite and continuous on all tangent $\boldsymbol{\varphi}\in H^1(\Omega;\R^3)$. Consequently, for any $\delta\m\in W^{1,2}(0,T;H^1(\Omega;\R^3))$ with $\m\in L^\infty(0,T;\Acal_{\mathrm{DW}})$, $t\mapsto\Ecal_{\mathrm{int}}^{\mathrm{ex}}[\m(t)]$ is absolutely continuous on $[0,T]$ and testing \eqref{eq:weak_natbc} at $\boldsymbol{\varphi}=\partial_t\m(\cdot,t)$ gives the exact energy chain rule $\frac{\dd}{\dd t}\Ecal_{\mathrm{int}}^{\mathrm{ex}}[\m(t)] = \int_\Omega(\delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}/\delta\m)^\perp\cdot\partial_t\m\dd^3x$ a.e.\ on $[0,T]$.
+On bounded magnets $\Omega\subset\R^3$ (Theorem~\ref{thm:switching}) or periodic planar slabs $\T^2\times(-h/2,h/2)$ (Theorem~\ref{thm:skyrmion}), $\Ecal_d[\m]=\frac{\mu_0 M_s^2}{2}\|\Pgrad(\m\mathbf{1}_\Omega)\|_{L^2}^2$ is directly finite; on $\R^2\times(-h/2,h/2)$ with $\m\to\m_\infty$, the same excess construction with constant reference $\m_\infty$ applies.
+
+\subsection{Summary of Main Theorems}
+\label{sec:main_theorems}
+
+Each theorem below is stated in self-contained form; complete step-by-step proofs appear in Sections~\ref{sec:engine}--\ref{sec:thm5}.
+
+\begin{theorem}[Exact 3D Topological-Gyrotropic Domain-Wall Mobility \& Precessional-Floor Law]
+\label{thm:mobility}
+Let $\Omega = \R_x\times\T_{L_y}\times(-h/2,h/2)$ ($S=\T_{L_y}\times(-h/2,h/2)$, $|S|=L_y h > 0$) with $x$-independent $A\in L^\infty(S)$ ($0<A_{\min}\le A\le A_{\max}<\infty$), $\Phi_{\mathrm{an}},D_i,D_b$ satisfying equal end-state energy density \eqref{eq:equal_ends}. Let $\m\in L^\infty(0,T;\Acal_{\mathrm{DW}})$ with $\partial_x\m\in L^\infty(0,T;H^1(\Omega))$ and $\partial_t\m\in L^2(0,T;H^1(\Omega))$ be a strong solution of \eqref{eq:llg} on $[0,T]$ with constant $\Hvec_a = H_z\zhat$, $\uvec = u_x\xhat$, natural BCs \eqref{eq:natbc} on $\partial\Omega$ (in the weak variational sense \eqref{eq:weak_natbc}), spatially localized $H_{\mathrm{DL}}(\xvec)\in L^2(\Omega)$, and $(\delta\Ecal_{\mathrm{pin}}/\delta\m)^\perp\in L^2(\Omega)$. (For weak solutions: in part~(b), assume both the pure-field inner-variation force balance \eqref{eq:thm1_force} and the pure-field energy dissipation inequality $\Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}} + \alpha s\int_0^T D_t\dd t \le \Fcal_z\int_0^T v\dd t$, with nonnegative \emph{dissipation defect} $d_T := v_T - \delta_T - \frac{\alpha s}{\Fcal_z}\langle D_t\rangle_T \ge 0$, where $\delta_T := \Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}/(\Fcal_z T)$ is the finite-time \emph{energy-change shift}; strong solutions have $d_T\equiv 0$, whereas weak solutions satisfy the inequalities \eqref{eq:thm1_field_finite}--\eqref{eq:thm1_field} rather than instantaneous power equality \eqref{eq:thm1_power}. In part~(c), the conditional implication $\bar{P}_{\mathrm{top}}=0\Rightarrow\bar{D}_t=\bar{v}=0$ and sign $u_x\bar{P}_{\mathrm{top}}\le 0$ extend to weak solutions satisfying the driven dissipation inequality $\alpha\langle D_t\rangle_T \le -u_x\langle P_{\mathrm{top}}\rangle_T - \Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}/(sT)$, while the quantitative ceiling $|\bar{P}_{\mathrm{top}}|\le\frac{\alpha}{1+\alpha^2}|u_x|\bar{D}_x$ additionally requires the driven inner-variation force balance \eqref{eq:thm1_force} giving $\bar{C}=-\bar{P}_{\mathrm{top}}/\alpha$.) Define the excess wall position $X(t) := \frac{1}{2|S|}\int_\Omega(m_z - m_{\mathrm{ref},z})\dd^3x$, velocity, stiffness, dissipation, correlation, and topological phase-slip flux
+\begin{align}
+v(t) &:= \dot{X}(t) = \frac{1}{2|S|}\int_\Omega \partial_t m_z\dd^3x, &
+D_x(t) &:= \int_\Omega |\partial_x\m|^2\dd^3x, &
+D_t(t) &:= \int_\Omega |\partial_t\m|^2\dd^3x, \nonumber\\
+C(t) &:= -\int_\Omega \partial_x\m\cdot\partial_t\m\dd^3x, &
+P_{\mathrm{top}}(t) &:= \int_\Omega \m\cdot(\partial_x\m\times\partial_t\m)\dd^3x,
+\label{eq:thm1_defs}
+\end{align}
+together with $\Fcal_z := 2|S|\mu_0 M_s H_z$, spatially weighted SOT force and power $\Fcal_{\mathrm{SOT}}(t) := -\mu_0 M_s\int_\Omega H_{\mathrm{DL}}(\xvec)\allowbreak\,\pvec\cdot(\m\times\partial_x\m)\dd^3x$ and $\Pcal_{\mathrm{SOT}}(t) := -\mu_0 M_s\int_\Omega H_{\mathrm{DL}}(\xvec)\,(\m\times\pvec)\cdot\partial_t\m\dd^3x$, pinning force $\Fcal_{\mathrm{pin}}(t) := -\int_\Omega(\delta\Ecal_{\mathrm{pin}}/\delta\m)^\perp\cdot\partial_x\m\dd^3x$, and $\Fcal_{\mathrm{net}}(t) := \Fcal_z + \beta s u_x D_x(t) + \Fcal_{\mathrm{SOT}}(t) - \Fcal_{\mathrm{pin}}(t)$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item \textbf{Exact force--dissipation--topology law:} Instantaneously,
+\begin{align}
+s P_{\mathrm{top}}(t) + \alpha s C(t) &= \Fcal_{\mathrm{net}}(t), \label{eq:thm1_force}\\
+\frac{\dd}{\dd t}(\Ecal_{\mathrm{int}}^{\mathrm{ex}}+\Ecal_{\mathrm{pin}}) + \alpha s D_t(t) + s u_x P_{\mathrm{top}}(t) - \beta s u_x C(t) &= \Fcal_z v(t) + \Pcal_{\mathrm{SOT}}(t), \label{eq:thm1_power}
+\end{align}
+and over every finite interval $[0,T]$ with $\langle D_x\rangle_T > 0$,
+\begin{equation}
+\alpha s\langle D_t\rangle_T \ge \frac{1}{\alpha s\langle D_x\rangle_T}\!\left[\frac{\alpha^2}{1+\alpha^2}\langle\Fcal_{\mathrm{net}}\rangle_T^2 + (1+\alpha^2)\!\left(s\langle P_{\mathrm{top}}\rangle_T - \frac{\langle\Fcal_{\mathrm{net}}\rangle_T}{1+\alpha^2}\right)^2\right].
+\label{eq:thm1_master}
+\end{equation}
+\item \textbf{Pure-field two-regime mobility floor:} Set $u_x=0$, $H_{\mathrm{DL}}\equiv 0$, $\Ecal_{\mathrm{pin}}\equiv 0$, $H_z>0$, and $\Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}} := \Ecal_{\mathrm{int}}^{\mathrm{ex}}(T)-\Ecal_{\mathrm{int}}^{\mathrm{ex}}(0)$. On every finite interval $[0,T]$ with $\langle D_x\rangle_T > 0$,
+\begin{equation}
+\begin{aligned}
+v_T - \frac{\Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}}{\Fcal_z T}
+&\ge \frac{\alpha}{1+\alpha^2}\frac{\Fcal_z}{s\langle D_x\rangle_T} + \frac{1+\alpha^2}{\alpha s\Fcal_z\langle D_x\rangle_T}\!\left(s\langle P_{\mathrm{top}}\rangle_T - \frac{\Fcal_z}{1+\alpha^2}\right)^2 \\
+&\ge \frac{\alpha}{1+\alpha^2}\frac{\Fcal_z}{s\langle D_x\rangle_T}.
+\end{aligned}
+\label{eq:thm1_field_finite}
+\end{equation}
+If $\m$ is a global solution on $[0,\infty)$ with $\lim_{T\to\infty}\Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}/T = 0$ and existing Ces\`aro limits $\bar{v},\bar{D}_x>0,\bar{P}_{\mathrm{top}}$ (or along any diverging sequence $T_k\to\infty$ with $\Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}(T_k)/T_k\to 0$ and converging averages; for strong solutions $\alpha s\bar{D}_t = \Fcal_z\bar{v}$~\cite{wang2009epl,wang2009aop}), then
+\begin{equation}
+\bar{v} \ge \frac{\alpha}{1+\alpha^2}\frac{\Fcal_z}{s\bar{D}_x} + \frac{1+\alpha^2}{\alpha s\Fcal_z\bar{D}_x}\!\left(s\bar{P}_{\mathrm{top}} - \frac{\Fcal_z}{1+\alpha^2}\right)^2 \ge \frac{\alpha}{1+\alpha^2}\frac{\Fcal_z}{s\bar{D}_x}.
+\label{eq:thm1_field}
+\end{equation}
+Equality holds in the \emph{first inequality alone} of \eqref{eq:thm1_field_finite} iff the dissipation defect vanishes ($d_T=0$, automatic for strong solutions) and $\partial_t\m = -\lambda\partial_x\m + \mu J\partial_x\m$ a.e.\ on $\Omega\times[0,T]$ for real constants $\lambda,\mu$ (and in \eqref{eq:thm1_field} iff both $d_T\to 0$ and the mean-square Bessel residual $\langle\|\partial_t\m+\lambda\partial_x\m-\mu J\partial_x\m\|_{L^2(\Omega)}^2\rangle_T\to 0$). Equality holds in the \emph{second inequality alone} of \eqref{eq:thm1_field_finite} (resp.\ \eqref{eq:thm1_field}) iff $s\langle P_{\mathrm{top}}\rangle_T = \frac{\Fcal_z}{1+\alpha^2}$ (resp.\ $s\bar{P}_{\mathrm{top}} = \frac{\Fcal_z}{1+\alpha^2}$), independent of whether the first inequality is tight. \emph{Simultaneous} equality in both inequalities holds iff both conditions hold together. Rigidly translating non-precessing walls ($\mu=0,\lambda=\bar{v},\bar{P}_{\mathrm{top}}=0$, $\bar{v}=\Fcal_z/(\alpha s\bar{D}_x)$) saturate the first inequality alone, while in the 1D / local-demag uniaxial model ($\tau_\phi\equiv 0$, $\nabla_\perp u_z\equiv 0$) the explicit homogeneous-azimuth $\tanh$ Walker precessing family ($\phi=\omega t$ independent of $x$ with $\omega = \gamma_0 H_z/(1+\alpha^2)$ and uniform width $\Delta_{\mathrm{eff}}$) saturates both inequalities simultaneously at $\bar{v}=\frac{\alpha}{1+\alpha^2}\frac{\Fcal_z}{s\bar{D}_x}$ (whereas inhomogeneous rotating traveling walls in the same 1D model with $\omega_{\mathrm{rot}} \neq \gamma_0 H_z/(1+\alpha^2)$~\cite{siemer2020} have $s\bar{P}_{\mathrm{top}} = 2|S|s\omega_{\mathrm{rot}} \neq \Fcal_z/(1+\alpha^2)$ and strictly exceed the second inequality).
+\item \textbf{Pure adiabatic STT ceiling \& conditional zero-phase-slip pinning:} Set $H_z = \beta = 0$, $H_{\mathrm{DL}}\equiv 0$, $\Ecal_{\mathrm{pin}}\equiv 0$, $u_x\neq 0$, and assume a global solution on $[0,\infty)$ with $\lim_{T\to\infty}\Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}/T = 0$, existing Ces\`aro limits $\bar{v},\bar{D}_x,\bar{D}_t,\bar{P}_{\mathrm{top}}$, and finite mean width $\bar{W}_\perp := \frac{1}{|S|}\lim_{T\to\infty}\langle\int_\Omega(1-m_z^2)\dd^3x\rangle_T < \infty$ (or along any such subsequence $T_k\to\infty$). Then $u_x\bar{P}_{\mathrm{top}} \le 0$, $|\bar{P}_{\mathrm{top}}| \le \frac{\alpha}{1+\alpha^2}|u_x|\bar{D}_x$, and $\bar{P}_{\mathrm{top}} = 0 \implies \bar{D}_t = 0 \implies \bar{v} = 0$. (This proves the exact 3D conditional implication $\bar{P}_{\mathrm{top}}=0\Rightarrow\bar{v}=0$; unlike a perturbative threshold calculation~\cite{tatara2004}, it does not by itself establish a nonzero current interval on which $\bar{P}_{\mathrm{top}}=0$ holds.)
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact 3D All-Field Torque-Capacity Velocity Ceiling \& Nonlocal Stray-Field / DMI Bounds]
+\label{thm:walker}
+Under the pure-field hypotheses of Theorem~\ref{thm:mobility}(b) on $\Omega = \R_x\times\T_{L_y}\times(-h/2,h/2)$ ($H_z > 0$, $u_x = 0$, $H_{\mathrm{DL}}\equiv 0$, $\Ecal_{\mathrm{pin}}\equiv 0$; for weak solutions, assuming also the weak $U(1)$ azimuthal balance and pure-field dissipation inequality with defect $d_T\ge 0$, which still preserves \eqref{eq:thm2_quad_fin}--\eqref{eq:thm2_env}), let $R_z(\phi)$ denote global spin rotation about $\zhat$ ($J_\perp\m_\perp := \zhat\times\m = (-m_y, m_x, 0)$). Define the $U(1)$-breaking azimuthal torque and its finite-window averages on $[0,T]$:
+\begin{align}
+\tau_\phi[\m] &:= \left.\frac{\dd}{\dd\phi}\right|_{\phi=0}\Ecal_{\mathrm{int}}^{\mathrm{ex}}[R_z(\phi)\m], &
+v_{\tau,T} &:= \frac{\langle\tau_\phi[\m]\rangle_T}{2|S|s}, \quad
+W_{\perp,T} := \frac{1}{|S|}\left\langle\int_\Omega (1-m_z^2)\dd^3x\right\rangle_T > 0, \nonumber\\
+v_{0,T} &:= \frac{1}{2}\gamma_0 H_z W_{\perp,T}, &
+v_{\mathrm{corr},T} &:= v_T - \frac{\Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}}{\Fcal_z T},
+\label{eq:thm2_defs}
+\end{align}
+with corresponding long-time Ces\`aro limits $\bar{v},\bar{v}_\tau,\bar{W}_\perp,\bar{v}_0$ when $\m$ is global on $[0,\infty)$, $\lim_{T\to\infty}\Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}/T = 0$, and the averages converge. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item \textbf{All-regime quadratic torque-capacity ceiling (finite-time and long-time):} Exchange $\int A|\nabla\m|^2$, uniaxial anisotropy $\int K_u(1-m_z^2)$, and axial Zeeman energy contribute identically zero to $\tau_\phi$. The exact $U(1)$ balance $2|S|(v_T-v_{\tau,T}) = \alpha\langle\int_\Omega(\zhat\times\m)\cdot\partial_t\m\dd^3x\rangle_T$ yields the exact finite-time quadratic inequality
+\begin{equation}
+v_T^2 + \frac{(v_T - v_{\tau,T})^2}{\alpha^2} \le \frac{v_{0,T}}{\alpha}\,v_{\mathrm{corr},T} = \frac{v_{0,T}}{\alpha}\!\left(v_T - \frac{\Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}}{\Fcal_z T}\right),
+\label{eq:thm2_quad_fin}
+\end{equation}
+and, in the long-time limit $\Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}/T\to 0$,
+\begin{equation}
+\bar{v}^2 + \frac{(\bar{v}-\bar{v}_\tau)^2}{\alpha^2} \le \frac{\bar{v}_0}{\alpha}\bar{v}.
+\label{eq:thm2_quad}
+\end{equation}
+Consequently, for any valid torque-capacity bound $|\bar{v}_\tau|\le v_\tau^{\max}$, for every $H_z > 0$,
+\begin{equation}
+\bar{v} \le v_{\mathrm{env}}(\bar{v}_0,v_\tau^{\max},\alpha) := \begin{cases}
+\dfrac{\bar{v}_0}{\alpha}, & \bar{v}_0 \le \alpha v_\tau^{\max}, \\[8pt]
+\dfrac{2v_\tau^{\max} + \alpha \bar{v}_0 + \sqrt{\alpha^2 \bar{v}_0^2 + 4\alpha \bar{v}_0 v_\tau^{\max} - 4\alpha^2(v_\tau^{\max})^2}}{2(1+\alpha^2)}, & \bar{v}_0 > \alpha v_\tau^{\max}.
+\end{cases}
+\label{eq:thm2_env}
+\end{equation}
+(On finite $[0,T]$ with $|v_{\tau,T}|\le v_{\tau,T}^{\max}$ and energy-change shift $\delta_T := \Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}/(\Fcal_z T)$, minimizing \eqref{eq:thm2_quad_fin} over $|v_{\tau,T}|\le v_{\tau,T}^{\max}$ yields the corresponding exact finite-time upper envelope $v_{\mathrm{env}}^{\mathrm{fin}}(v_{0,T},v_{\tau,T}^{\max},\alpha,\delta_T)$: $v_T \le \frac{v_{0,T}+\sqrt{v_{0,T}^2 - 4\alpha v_{0,T}\delta_T}}{2\alpha}$ when this root does not exceed $v_{\tau,T}^{\max}$, and the larger root of $(1+\alpha^2)v_T^2 - (2v_{\tau,T}^{\max}+\alpha v_{0,T})v_T + (v_{\tau,T}^{\max})^2 + \alpha v_{0,T}\delta_T = 0$ otherwise.) The long-time envelope $v_{\mathrm{env}}$ is continuous at the branch point $\bar{v}_0 = \alpha v_\tau^{\max}$ (where $v_{\mathrm{env}}=v_\tau^{\max}$, recovering the 1D Schryer--Walker velocity scale when $v_\tau^{\max}=v_W$; note that \eqref{eq:thm2_env} is a velocity ceiling and does not by itself prove dynamical loss of steady solutions at $\bar{v}_0=\alpha v_\tau^{\max}$). Rigid non-precessing translation alone saturates the \emph{lower} bound of Theorem~\ref{thm:mobility}(b) ($\bar{v}=\Fcal_z/(\alpha s\bar{D}_x)$). On the sub-Walker branch $\bar{v}_0\le \alpha v_\tau^{\max}$, within the class of rigid aligned-phase walls ($\partial_t\m=-\bar{v}\partial_x\m$, $\bar{P}_{\mathrm{top}}=0$) one has $\bar{v}/(\bar{v}_0/\alpha) = 4|S|/(\bar{D}_x\bar{W}_\perp) \le 1$, saturating \eqref{eq:thm2_quad}--\eqref{eq:thm2_env} (with $d_T\to 0$ and $\delta_T\to 0$) iff the Modica--Mortola $\tanh$ profile of part~(e) holds (part~(e) proves that rigidity is also necessary for \emph{joint} lower--upper saturation); in the 1D / local-demag uniaxial model ($v_\tau^{\max}=0$), the explicit homogeneous-azimuth $\tanh$ precessing family ($\omega=\gamma_0 H_z/(1+\alpha^2)$) saturates \eqref{eq:thm2_quad}--\eqref{eq:thm2_env} at $\bar{v}=\frac{\alpha}{1+\alpha^2}\bar{v}_0$.
+\item \textbf{Universal 3D nonlocal stray-field operator bound (Term~I):} Splitting $\m = \m_\perp + m_z\zhat$ decomposes $\tau_\phi^{\mathrm{demag}} = \tau_\phi^{\mathrm{demag,I}} + \tau_\phi^{\mathrm{demag,II}}$, where
+\begin{equation}
+\tau_\phi^{\mathrm{demag,I}} := \mu_0 M_s^2\langle (J_\perp\m_\perp)\mathbf{1}_\Omega, \Pgrad(\m_\perp\mathbf{1}_\Omega)\rangle_{L^2(\Omega_{\mathrm{ext}})}, \qquad
+\tau_\phi^{\mathrm{demag,II}} := \mu_0 M_s^2\int_\Omega (J_\perp\m_\perp)\cdot\nabla_\perp u_z\dd^3x,
+\label{eq:thm2_split}
+\end{equation}
+and $u_z$ is defined physically by the distributional Poisson equation $\Delta u_z = \partial_z(m_z\mathbf{1}_\Omega)$ in $\mathcal{D}'(\Omega_{\mathrm{ext}})$ (i.e., $u_z = u_{\mathrm{ref},z}+\tilde{u}_z$ with $\nabla\tilde{u}_z = \Pgrad((m_z-m_{\mathrm{ref},z})\zhat\mathbf{1}_\Omega)\in L^2(\Omega_{\mathrm{ext}})$; on laterally periodic films $\nabla_\perp\mathbf{1}_\Omega\equiv\mathbf{0}$ so $\Delta(\nabla_\perp u_z)=\partial_z((\nabla_\perp m_z)\mathbf{1}_\Omega)$, whereas on domains with lateral faces the lateral surface-charge distribution $m_z\nabla_\perp\mathbf{1}_\Omega$ must be retained via $\Delta u_z=\partial_z(m_z\mathbf{1}_\Omega)$). For every 3D domain $\Omega$ and every $\m$ with $1-m_z^2\in L^1(\Omega)$,
+\begin{equation}
+\left|\tau_\phi^{\mathrm{demag,I}}\right| \le \frac{1}{2}\mu_0 M_s^2\int_\Omega (1-m_z^2)\dd^3x, \qquad \left|v_{\tau,T}^{\mathrm{demag,I}}\right| \le \frac{1}{4}\gamma_0 M_s W_{\perp,T}.
+\label{eq:thm2_term1}
+\end{equation}
+For a $y,z$-uniform PMA wall in a film of thickness $h$, the thickness-averaged longitudinal demagnetizing multiplier $N_{xx}(k) = 1 - \frac{1-e^{-|k|h}}{|k|h}$ tends to $0$ as $h/\Delta\to 0$ and to $1$ as $h/\Delta\to\infty$; hence the constant $1/2$ is asymptotically sharp in the \emph{thick-slab / bulk 1D Schryer--Walker limit $h/\Delta\to\infty$} ($W_\perp=2\Delta \implies v_W=\frac{1}{2}\gamma_0 M_s\Delta$), as well as in a thin in-plane easy-axis film with distinguished rotation axis $\yhat$ (out-of-plane demagnetizing factor $N_{zz}=1$). Strict equality is not attained by any nonzero $L^2(\R^3)$ field in full-space 3D PMA geometry because $\Pgrad\mathbf{f}=\frac{1}{2}(\mathbf{f}\pm J_\perp\mathbf{f})$ has vanishing $z$-component and hence forces $\mathbf{f}\equiv\mathbf{0}$.
+\item \textbf{Surface-charge cross-term~II classification, interior $L^2(\Omega)$ bound, \& thick-film $\ln 2$ limit:}
+(i) If $S$ is $z$-reflection symmetric and both $m_z$ and $\m_\perp$ are even in $z$ at time $t$, then $\nabla_\perp u_z$ is odd in $z$ and $\tau_\phi^{\mathrm{demag,II}}=0$ identically at that instant (full 3D LLG does not dynamically preserve $z$-evenness because $\nabla_\perp u_z$ is odd in $z$; $\tau_\phi^{\mathrm{demag,II}}\equiv 0$ holds dynamically in $z$-averaged/single-layer ultrathin-film models).
+(ii) In an in-plane easy-axis film $\R_x\times\T_{L_y}\times(-h/2,h/2)$ with easy axis $\yhat$ (where the distinguished rotation axis and domain endpoints change from $\pm\zhat$ to $\pm\yhat$, with transverse component $\m_\perp=(m_x,0,m_z)$ and $J_\perp\m_\perp=\yhat\times\m$) and $y$-uniform $m_y(x,z)$, $\tau_\phi^{\mathrm{demag,II}}\equiv 0$ for every thickness $h > 0$.
+(iii) Whenever $\tau_\phi^{\mathrm{demag,II}}\equiv 0$ and $D_i=D_b=0$ (uniaxial anisotropy), \eqref{eq:thm2_env} collapses to the universal dimensionless envelope $\bar{v}/(\frac{1}{4}\gamma_0 M_s \bar{W}_\perp)\le \Phi_\alpha(H_z/H_W)$ with $H_W := \frac{\alpha}{2}M_s$ and
+\begin{equation}
+\Phi_\alpha(\xi) := \begin{cases}
+\xi, & 0 < \xi \le 1, \\[4pt]
+\dfrac{2 + \alpha^2\xi + \alpha\sqrt{\alpha^2\xi^2 + 4\xi - 4}}{2(1+\alpha^2)}, & \xi > 1.
+\end{cases}
+\label{eq:thm2_phi_alpha}
+\end{equation}
+(iv) On $\Omega=\R_x\times\T_{L_y}\times(-h/2,h/2)$, \emph{inside the film} $|z|<h/2$ we have $\nabla_\perp u_z\in L^2(\Omega)$ unconditionally for every $\m\in\Acal_{\mathrm{DW}}$ (whereas globally on $\Omega_{\mathrm{ext}}$ the exterior tail $|z|>h/2$ exhibits a logarithmic $\int\dd k/k$ divergence as $k\to 0$), yielding $|\tau_\phi^{\mathrm{demag,II}}| \le \mu_0 M_s^2(\int_\Omega(1-m_z^2)\dd^3x)^{1/2}\|\nabla_\perp u_z\|_{L^2(\Omega)} < \infty$. For the configuration-level $\delta\to 0^+$ limit of smooth finite-energy twisted walls $m_z=-\tanh(x/\Delta)$, $m_y=\tanh(z/\delta)\sech(x/\Delta)$, $m_x=\sech(z/\delta)\sech(x/\Delta)$ (note that finite $\delta>0$ has $\partial_z m_y|_{z=\pm h/2}\neq 0$ and is therefore a static sharpness family rather than a Neumann-BC dynamical solution, though flattening the $z$-profile near $z=\pm h/2$ preserves the same limit),
+\begin{equation}
+\lim_{h/\Delta\to\infty}\frac{\tau_\phi^{\mathrm{demag,II}}}{\mu_0 M_s^2\int_\Omega(1-m_z^2)\dd^3x} = \ln 2 \approx 0.693147 > \frac{1}{2}.
+\label{eq:thm2_ln2}
+\end{equation}
+\item \textbf{Exact 3D interfacial and bulk DMI ceilings:} For constant $D_i,D_b\in\R$,
+\begin{align}
+\tau_\phi^{\mathrm{iDMI}} &= -2D_i\int_\Omega (J_\perp\m_\perp)\cdot\nabla_\perp m_z\dd^3x + D_i\int_{\R_x\times\partial S} m_z m_x \nu_y\dd\mathcal{H}^2, \label{eq:thm2_idmi}\\
+\tau_\phi^{\mathrm{bDMI}} &= -2D_b\int_\Omega \m_\perp\cdot\nabla_\perp m_z\dd^3x + D_b\int_{\R_x\times\partial S} m_z m_y \nu_y\dd\mathcal{H}^2. \label{eq:thm2_bdmi}
+\end{align}
+On the laterally periodic film, $\nu_y\equiv 0$ eliminates both boundary integrals. Because $|(D_i J_\perp + D_b I)\m_\perp| = \sqrt{D_i^2+D_b^2}\,|\m_\perp|$ pointwise on $\Omega$, the combined bulk DMI torque $\tau_\phi^{\mathrm{DMI,bulk}} := \tau_\phi^{\mathrm{iDMI,bulk}} + \tau_\phi^{\mathrm{bDMI,bulk}}$ obeys directly in 3D both the unconditional $L^2$ ceiling $|\tau_\phi^{\mathrm{DMI,bulk}}| \le 2\sqrt{D_i^2+D_b^2}(\int_\Omega(1-m_z^2)\dd^3x)^{1/2}(\int_\Omega|\nabla_\perp m_z|^2\dd^3x)^{1/2}$ and the directional coarea ceiling $|\tau_\phi^{\mathrm{DMI,bulk}}| \le 2\sqrt{D_i^2+D_b^2}\int_0^{\pi/2}\mathcal{H}^2_\perp(\{f(\theta)=t\})\dd t$, where $f(\theta):=\frac{1}{2}(\theta-\frac{1}{2}\sin 2\theta)$ ($\theta=\arccos m_z$) and $\mathcal{H}^2_\perp(\Sigma) := \int_\Sigma \frac{|\nabla_\perp m_z|}{|\nabla m_z|}\dd\mathcal{H}^2$ is the in-plane-gradient-weighted 2D Hausdorff measure of the level surface $\Sigma$, recovering $|v_\tau^{\mathrm{DMI}}|\le \frac{\pi\sqrt{D_i^2+D_b^2}}{2s} = \frac{\pi\gamma_e\sqrt{D_i^2+D_b^2}}{2M_s}$ (and $\frac{\pi|D|}{2s}$ for pure $D_i$ or pure $D_b$) for monotone walls with cross-sectional level-set area $|S|$. For a monotone constant-azimuth 1D wall with normal $\xhat$ and $\m_\perp = \sin\theta(\cos\phi,\sin\phi,0)$, $\tau_\phi^{\mathrm{iDMI}} = -\pi|S|D_i\sin\phi$ attains its algebraic maximum $\pi|S||D_i|$ on a \emph{Bloch} wall ($\phi=\pm\pi/2$, vanishing on N\'eel $\phi=0,\pi$), while $\tau_\phi^{\mathrm{bDMI}} = +\pi|S|D_b\cos\phi$ attains its algebraic maximum $\pi|S||D_b|$ on a \emph{N\'eel} wall ($\phi=0,\pi$, vanishing on Bloch $\phi=\pm\pi/2$), with combined algebraic maximum $\pi|S|\sqrt{D_i^2+D_b^2}$ when both $D_i,D_b\neq 0$. Under the 3D natural Robin BCs \eqref{eq:natbc} on $z=\pm h/2$, $z$-independent constant-azimuth profiles are compatible with \eqref{eq:natbc} iff $D_b=0$ (since $\nuvec_\perp=\mathbf{0}$, whereas $D_b\neq 0$ requires $2A\partial_z\m + D_b(\m\times\zhat)^\perp = \mathbf{0}$ and rules out nontrivial $z$-uniform walls); in $z$-even (symmetric) magnetic slabs without compensating odd-in-$z$ anisotropy, full 3D nonlocal stray fields ($M_s>0$) generate an odd-in-$z$ in-plane field $-\mu_0 M_s\nabla_\perp u_z$ that generically drives $z$-twisting dynamically even when $D_b=0$, separating algebraic DMI maxima from dynamical attainability under full 3D stray fields.
+\item \textbf{Modica--Mortola compatibility:} Every domain-wall trajectory obeys $\langle D_x\rangle_T(|S|W_{\perp,T})\ge 4|S|^2$ on $[0,T]$ (and $\bar{D}_x(|S|\bar{W}_\perp)\ge 4|S|^2$ in the long-time limit), so whenever $\bar{P}_{\mathrm{top}}=0$ and $\bar{v}_0\le \alpha v_\tau^{\max}$, Theorems~\ref{thm:mobility} and~\ref{thm:walker} yield the consistent bracket $\frac{\Fcal_z}{\alpha s\bar{D}_x} \le \bar{v} \le \frac{\gamma_0 H_z \bar{W}_\perp}{2\alpha}$. On finite $[0,T]$ (with zero dissipation defect $d_T=0$, $\Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}=0$, $\langle P_{\mathrm{top}}\rangle_T=0$, and $v_{0,T}\le \alpha v_{\tau,T}^{\max}$), both sides saturate simultaneously iff $\partial_t\m=-\lambda\partial_x\m$ a.e.\ and $m_z=-\tanh((x-x_0(y,z)-\lambda t)/\Delta)$ with common $\Delta$ and $(x,t)$-independent $\phi(y,z)$ (and in the long-time limit iff $d_T\to 0$, $\delta_T\to 0$, and the corresponding mean-square velocity and profile residuals vanish as $T\to\infty$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Ansatz-Free 2D/3D Deforming-Skyrmion Velocity--Dissipation \& Hall-Angle Law]
+\label{thm:skyrmion}
+Let $\Omega$ be either $\R^2\times(-h/2,h/2)$ or the periodic planar slab $\T_{L_x}\times\T_{L_y}\times(-h/2,h/2)$ ($h>0$; $h=1$ for 2D films), with $(x,y)$-translation-invariant $\Ecal_{\mathrm{int}}$, natural BCs \eqref{eq:natbc} on $z=\pm h/2$, and let $\m$ be a smooth solution of \eqref{eq:llg} on $[0,T]$. On $\R^2\times(-h/2,h/2)$, assume $\m(\xvec_\perp,z,t) - \m_\infty \in L^1(\Omega;\R^3)\cap H^1(\Omega;\R^3)$, $\nabla\m\in L^1(\Omega;\R^{3\times 3})\cap L^2(\Omega;\R^{3\times 3})$, $\partial_t\m\in L^2(\Omega;\R^3)$, spatially localized $H_{\mathrm{DL}}(\xvec)\in L^2(\Omega)$, $(\delta\Ecal_{\mathrm{pin}}/\delta\m)^\perp\in L^2(\Omega)$, $\int_\Omega|\xvec_\perp||q|\dd^3x<\infty$, space-time square-integrability $\nabla_\perp\m,\partial_t\m\in L^2(\Omega\times[0,T])$ (so the space-time averaged Gram entries $\langle D_t\rangle_T$ and $\langle\Dcal_{ab}\rangle_T$ are unconditionally finite, and $\int_0^T\!\!\int_\Omega|\nabla_\perp\m||\partial_t\m|\dd^3x\dd t<\infty$ holds automatically by Cauchy--Schwarz) with time-uniform radial tail control $\lim_{R\to\infty}\int_0^T\!\!\int_{R\le|\xvec_\perp|\le 2R}(1+|\xvec_\perp|/R)\,|\nabla_\perp\m||\partial_t\m|\dd^3x\dd t = 0$ (and uniformly in $t\in[0,T]$ with continuous $t\mapsto\int_\Omega\jvec_{\mathrm{top}}\dd^3x$ for pointwise differentiability, ruling out incoming textures from spatial infinity), and \emph{either} $\Hvec_a(t)\parallel\m_\infty$ (e.g., $\m_\infty=\pm\zhat$ and $\Hvec_a(t)=H_z(t)\zhat$) \emph{or} $\partial_t\m\in L^1(0,T;L^1(\Omega;\R^3))\cap L^2(\Omega\times[0,T];\R^3)$ (so that $t\mapsto\Ecal_Z^{\mathrm{ex}}[\m(t)] := -\mu_0 M_s\int_\Omega\Hvec_a\cdot(\m-\m_\infty)\dd^3x$ is absolutely continuous with $\frac{\dd}{\dd t}\Ecal_Z^{\mathrm{ex}}=-\mu_0 M_s\int_\Omega\Hvec_a\cdot\partial_t\m\dd^3x$ for static $\Hvec_a$; on the finite-volume periodic slab $\T_{L_x}\times\T_{L_y}\times(-h/2,h/2)$, $\Ecal_Z^{\mathrm{ex}}[\m] := -\mu_0 M_s\int_\Omega\Hvec_a\cdot\m\dd^3x$ is directly finite and differentiable, ensuring finite excess internal/Zeeman energies and integrable uniform-field and SOT pairings in \eqref{eq:thm3_balance}--\eqref{eq:thm3_power}). Define $D_t(t) := \int_\Omega|\partial_t\m|^2\dd^3x$, $q := \frac{1}{4\pi}\m\cdot(\partial_x\m\times\partial_y\m)$, conserved skyrmion number $Q := \frac{1}{h}\int_\Omega q\dd^3x\in\Z$, $g := 4\pi Qh$, $\Dcal_{ab} := \int_\Omega \partial_a\m\cdot\partial_b\m\dd^3x$, $C_a := -\int_\Omega \partial_a\m\cdot\partial_t\m\dd^3x$, and $P_{\mathrm{top},a} := \int_\Omega \m\cdot(\partial_a\m\times\partial_t\m)\dd^3x$ ($a,b\in\{x,y\}$). Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item \textbf{Topological continuity \& seam-free unfolded guiding-center velocity (building on~\cite{papanicolaou1991,komineas1996,komineas2015,komineas2015stt}):} Pointwise, $\partial_t q + \partial_x j_x + \partial_y j_y = 0$ with $\jvec_{\mathrm{top}} = (j_x,j_y) := (\frac{1}{4\pi}\m\cdot(\partial_y\m\times\partial_t\m),\; -\frac{1}{4\pi}\m\cdot(\partial_x\m\times\partial_t\m))$. For $Q\neq 0$, define the seam-free unfolded guiding-center velocity (valid identically on both $\R^2\times(-h/2,h/2)$ and $\T^2\times(-h/2,h/2)$) by
+\begin{equation}
+\vvec_G(t) := \frac{1}{hQ}\int_\Omega \jvec_{\mathrm{top}}(\xvec,t)\dd^3x, \qquad \Pvec_{\mathrm{top}}(t) = g(\zhat\times\vvec_G(t)) = -g\varepsilon\vvec_G(t), \qquad \varepsilon := \begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\label{eq:thm3_gc}
+\end{equation}
+On $\R^2\times(-h/2,h/2)$ with the space-time tail control above, $t\mapsto\int_\Omega\xvec_\perp q\dd^3x$ is absolutely continuous with $\frac{\dd}{\dd t}\int_\Omega \xvec_\perp q\dd^3x = \int_\Omega\jvec_{\mathrm{top}}\dd^3x$ (which equals $hQ\vvec_G(t)$ for $Q\neq 0$, holding pointwise when $t\mapsto\int_\Omega\jvec_{\mathrm{top}}$ is continuous and the cutoff boundary flux vanishes uniformly in $t$); on $\T^2\times(-h/2,h/2)$, integrating $\xvec_\perp q$ over a single periodic cell introduces the seam flux $-L_x\int_{x=L_x}j_x$, which the unfolded definition \eqref{eq:thm3_gc} cancels identically.
+\item \textbf{Exact $3\times 3$ Hermitian Gram--Schur law (both $Q\neq 0$ and $Q=0$ branches):} Setting $G := \Dcal + ig\varepsilon$ and $\wvec := \Cvec - i\Pvec_{\mathrm{top}}\in\C^2$ (instantaneously or space-time averaged), we have $G\succeq 0$, the anisotropic Belavin--Polyakov bound $\sqrt{\det\Dcal} \ge 4\pi|Q|h$, $\wvec\in\ran(G)$, and
+\begin{equation}
+D_t \ge \wvec^* G^+ \wvec.
+\label{eq:thm3_schur}
+\end{equation}
+For $Q\neq 0$ and $\det\Dcal > g^2$, decomposing $\Cvec = \Dcal\vvec_G + \delta\Cvec$ yields
+\begin{equation}
+D_t \ge \vvec_G^T\Dcal\vvec_G + 2\vvec_G^T\delta\Cvec + \frac{\det\Dcal}{\det\Dcal - g^2}\,\delta\Cvec^T\Dcal^{-1}\delta\Cvec,
+\label{eq:thm3_decomp}
+\end{equation}
+saturating at $D_t = \vvec_G^T\Dcal\vvec_G$ on rigid translation ($\delta\Cvec=\mathbf{0}$, and with time-independent constant velocity $\vvec_G$ for the space-time averaged bound), while at $\det\Dcal = g^2$ ($Q\neq 0$), $\wvec\in\ran(G)$ forces $\delta\Cvec\equiv\mathbf{0}$. For $Q=0$ ($g=0$), $G=\Dcal$ is real symmetric PSD, $\Cvec,\Pvec_{\mathrm{top}}\in\ran(\Dcal)$, and \eqref{eq:thm3_schur} reduces to
+\begin{equation}
+D_t \ge \Cvec^T\Dcal^+\Cvec + \Pvec_{\mathrm{top}}^T\Dcal^+\Pvec_{\mathrm{top}} \qquad \left(D_t \ge \Cvec^T\Dcal^{-1}\Cvec + \Pvec_{\mathrm{top}}^T\Dcal^{-1}\Pvec_{\mathrm{top}} \text{ when }\det\Dcal>0\right).
+\label{eq:thm3_q0}
+\end{equation}
+\item \textbf{Non-rigid STT/SOT balance \& adiabatic-STT velocity ellipse ($Q\neq 0$, static $\Hvec_a$):} Under planar STT $\uvec=(u_x,u_y)$, spatially weighted SOT $F_{\mathrm{SOT},a} := -\mu_0 M_s\int_\Omega H_{\mathrm{DL}}(\xvec)\,\pvec\cdot(\m\times\partial_a\m)\dd^3x$ and $\Pcal_{\mathrm{SOT}} := -\mu_0 M_s\int_\Omega H_{\mathrm{DL}}(\xvec)\,(\m\times\pvec)\cdot\partial_t\m\dd^3x$, pinning $F_{\mathrm{pin},a} := -\int_\Omega(\delta\Ecal_{\mathrm{pin}}/\delta\m)^\perp\cdot\partial_a\m\dd^3x$, and spatially uniform $\Hvec_a(t)$,
+\begin{align}
+s\Pvec_{\mathrm{top}} - s g\,\zhat\times\uvec + \alpha s\Cvec &= \beta s\Dcal\uvec + \Fvec_{\mathrm{SOT}} - \Fvec_{\mathrm{pin}}, \label{eq:thm3_balance}\\
+\frac{\dd}{\dd t}(\Ecal_{\mathrm{int}}^{\mathrm{ex}}+\Ecal_{\mathrm{pin}}) + \alpha s D_t + s\uvec\cdot\Pvec_{\mathrm{top}} - \beta s\uvec\cdot\Cvec &= \Pcal_{\mathrm{SOT}} + \mu_0 M_s\int_\Omega \Hvec_a(t)\cdot\partial_t\m\dd^3x, \label{eq:thm3_power}
+\end{align}
+where for $Q\neq 0$ the left-hand side of \eqref{eq:thm3_balance} simplifies via \eqref{eq:thm3_gc} to $s g\,\zhat\times(\vvec_G-\uvec)+\alpha s\Cvec$.
+Under planar pure adiabatic STT ($\uvec=(u_x,u_y,0)\neq\mathbf{0}$, $\beta = 0$, $H_{\mathrm{DL}}\equiv 0$, $\Ecal_{\mathrm{pin}}\equiv 0$), a global solution with existing Ces\`aro limits and finite $\bar{\Dcal}$, bounded $\Ecal_{\mathrm{int}}^{\mathrm{ex}}$, and a \emph{static} spatially uniform field $\Hvec_a$ with $\lim_{T\to\infty}\Delta(\Ecal_{\mathrm{int}}^{\mathrm{ex}}+\Ecal_Z^{\mathrm{ex}})/T = 0$ (eliminating the Zeeman power term in \eqref{eq:thm3_power}; time-dependent $\Hvec_a(t)$ breaks this identity), any $Q\neq 0$ skyrmion obeys $\alpha\bar{D}_t = g(\uvec\times\bar{\vvec}_G)_z \ge 0$, cannot be stalled ($\bar{\vvec}_G\neq\mathbf{0}$), must exhibit strictly nonzero Hall deflection $Q(\uvec\times\bar{\vvec}_G)_z > 0$, and has $\bar{\vvec}_G$ confined to the closed velocity ellipse (setting $b := g/\alpha$)
+\begin{equation}
+b^2(\bar{\vvec}_G-\uvec)^T\bar{\Dcal}(\bar{\vvec}_G-\uvec) + g^2\bar{\vvec}_G^T\bar{\Dcal}\bar{\vvec}_G - (\det\bar{\Dcal}+g^2)b(\uvec\times\bar{\vvec}_G)_z \le 0,
+\label{eq:thm3_ellipse}
+\end{equation}
+which strictly excludes $\mathbf{0}$ and contains the rigid Thiele velocity on its boundary for $\det\bar{\Dcal} > g^2$, collapsing to the unique rigid Thiele velocity at the singular limit $\det\bar{\Dcal}=g^2$.
+\item \textbf{Belavin--Polyakov geometric-mean Hall bound \& $Q=0$ branch (cf.~\cite{kuchkin2021}):} For steady rigid motion ($\delta\Cvec=\mathbf{0}$, $Q\neq 0$) under an in-plane force $\Fvec$ ($\uvec=\mathbf{0}$) with a \emph{common} dissipation tensor $\Dcal$ across both drives, let $\theta_1,\theta_2$ be the Hall angles for drives along the two principal axes of $\Dcal$ (eigenvalues $d_1 \ge d_2 > 0$). Then
+\begin{equation}
+\sqrt{|\tan\theta_1\,\tan\theta_2|} = \frac{4\pi|Q|h}{\alpha\sqrt{\det\Dcal}} \le \frac{1}{\alpha},
+\label{eq:thm3_hall}
+\end{equation}
+with equality iff $\det\Dcal = (4\pi Qh)^2$. For isotropic textures ($d_1=d_2$), $|\tan\theta_{\mathrm{SkH}}|\le 1/\alpha$; an elliptically stretched skyrmion ($d_2 < 4\pi|Q|h < d_1$) can exceed $1/\alpha$ when driven along its stiff principal axis (deflecting transversely along its soft axis) while obeying \eqref{eq:thm3_hall}. For $Q=0$ ($g=0$) on $\R^2\times(-h/2,h/2)$ with bounded topological dipole $\int_\Omega\xvec_\perp q\dd^3x$, $\bar{\Pvec}_{\mathrm{top}}=\mathbf{0}$, so planar pure adiabatic STT ($\uvec=(u_x,u_y,0)$) with static $\Hvec_a$ and $\lim_{T\to\infty}\Delta(\Ecal_{\mathrm{int}}^{\mathrm{ex}}+\Ecal_Z^{\mathrm{ex}})/T = 0$ enforces $\bar{D}_t=0$; under steady rigid $\beta\neq 0$ or SOT drive (with nondegenerate $\Dcal$), the topological Magnus force vanishes identically ($\theta_1=\theta_2=0$ along principal axes, while off-axis drives on an anisotropic $Q=0$ texture can still exhibit non-topological $\Dcal^{-1}\Fvec$ drift).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact 3D Switching Speed Limits: Spin-$U(1)$ Axial Law, 3D Spin-$U(1)$ Vector Floor \& Non-Axisymmetric Separation]
+\label{thm:switching}
+Let $\Omega\subset\R^3$ be any bounded Lipschitz magnet of volume $V=|\Omega|>0$, $T>0$, and let $\m:\Omega\times[0,T]\to S^2$ be a strong solution of \eqref{eq:llg} with $\m\in L^\infty(0,T;H^1(\Omega))$, $\partial_t\m\in L^2(0,T;H^1(\Omega))$, $\uvec=\mathbf{0}$, $H_{\mathrm{DL}}\equiv 0$, $\Ecal_{\mathrm{pin}}\equiv 0$, natural BCs \eqref{eq:natbc} (in the weak variational sense \eqref{eq:weak_natbc}, justifying the energy chain rule even for bounded measurable $A\in L^\infty(\Omega)$), and applied field $\Hvec_a(\xvec,t)$. Define $D_t(t) := \int_\Omega|\partial_t\m|^2\dd^3x$, $E_{\mathrm{diss}} := \alpha s\int_0^T D_t(t)\dd t$, $\Delta\Ecal_{\mathrm{int}} := \Ecal_{\mathrm{int}}[\m(T)]-\Ecal_{\mathrm{int}}[\m(0)]$, $M(t) := \frac{1}{V}\int_\Omega m_z(\xvec,t)\dd^3x\in[-1,1]$, $\Theta(t):=\arccos(M(t))\in[0,\pi]$, $\Delta\Theta := |\Theta(T)-\Theta(0)|$, and the space-time vector RMS field
+\begin{equation}
+(\mu_0 H_a)_{\mathrm{rms}} := \left(\frac{1}{VT}\int_0^T\!\!\int_\Omega |\mu_0\Hvec_a(\xvec,t)|^2\dd^3x\dd t\right)^{1/2}.
+\label{eq:thm4_rms_def}
+\end{equation}
+Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item \textbf{3D Gilbert dissipation--time floor (3D extension of~\cite{kikuchi1956,barros2011}):} For arbitrary $\Ecal_{\mathrm{int}}$ and $\Hvec_a(\xvec,t)$,
+\begin{equation}
+E_{\mathrm{diss}}\cdot T \ge \alpha s\int_\Omega d_{S^2}(\m(\xvec,0),\m(\xvec,T))^2\dd^3x \ge \alpha s V\langle d_{S^2}\rangle_\Omega^2,
+\label{eq:thm4_diss}
+\end{equation}
+where $d_{S^2}(\mathbf{a},\mathbf{b}) := \arccos(\mathbf{a}\cdot\mathbf{b})\in[0,\pi]$.
+\item \textbf{Exact 3D spin-$U(1)$-invariant axial switching law:} Suppose $\Ecal_{\mathrm{int}}$ is strictly spin-$U(1)$-invariant ($\tau_\phi[\m]\equiv 0$ for all $\m$, including arbitrary inhomogeneous 3D exchange $A(\xvec)$, inhomogeneous uniaxial anisotropy $K_u(\xvec)$, and local thin-film demagnetization), $\Delta\Ecal_{\mathrm{int}}\ge 0$, and $\Hvec_a(\xvec,t) = H_z(t)\zhat$. Then across every coherent or non-uniform 3D reversal pathway,
+\begin{equation}
+\int_0^T (\mu_0 H_z(t))^2\dd t \ge \int_0^T (\mu_0 H_z(t))^2\!\left(1-M(t)^2\right)\dd t \ge \left(\frac{1+\alpha^2}{\alpha\gamma_e}\right)^2\frac{(\Delta\Theta)^2}{T},
+\label{eq:thm4_axial_energy}
+\end{equation}
+and the RMS axial impulse obeys
+\begin{equation}
+(\mu_0 H_z)_{\mathrm{rms}}\cdot T \ge \frac{1+\alpha^2}{\alpha\gamma_e}\Delta\Theta.
+\label{eq:thm4_axial_rms}
+\end{equation}
+The \emph{weighted} pulse-energy bound in \eqref{eq:thm4_axial_energy} saturates with exact equality on every nonpolar interval $[\theta_0,\pi-\theta_0]$ ($0<\theta_0<\pi/2$) for uniform exchange-only ($K_u=0$, no stray field) reversal with $\mu_0 H_z(t) = \mp\frac{1+\alpha^2}{\alpha\gamma_e}\frac{\pi-2\theta_0}{T\sin\Theta(t)}$ (negative $H_z$ for increasing $\Theta$, i.e., $+\zhat\to-\zhat$; positive $H_z$ for decreasing $\Theta$, i.e., $-\zhat\to+\zhat$). (By contrast, for $\Delta\Theta > 0$ the unweighted RMS bound \eqref{eq:thm4_axial_rms} is not attained: for uniform $K_u=0$ on $[\theta_0,\pi-\theta_0]$, the unweighted minimum grows as $\frac{1+\alpha^2}{\alpha\gamma_e}\cdot 2\ln\cot(\theta_0/2)$ as $\theta_0\to 0$, and a purely axial field cannot initiate reversal from an exactly aligned pole; at $\Delta\Theta=0$, a stationary equilibrium with $H_z\equiv 0$ trivially attains $0=0$.)
+\item \textbf{Symmetry-breaking escape, 3D spin-$U(1)$ arbitrary-vector floor (extending~\cite{sun2006}), \& non-axisymmetric separation (cf.~\cite{badarneh2023}):}
+(i) For arbitrary 3D $\Ecal_{\mathrm{int}}$ and $\Hvec_a(\xvec,t)$, letting $\tau_\phi^{\mathrm{tot}}(t) := \tau_\phi[\m(t)] - \mu_0 M_s\int_\Omega (\zhat\times\m)\cdot\Hvec_a(\xvec,t)\dd^3x$, for a.e.\ $t\in[0,T]$ with $|M(t)|<1$,
+\begin{equation}
+\frac{V\dot{M}(t)^2}{1-M(t)^2} + \frac{1}{\alpha^2}\frac{(V\dot{M}(t) - \tau_\phi^{\mathrm{tot}}(t)/s)^2}{V(1-M(t)^2)} \le D_t(t).
+\label{eq:thm4_escape}
+\end{equation}
+(ii) For arbitrary 3D vector drives $\Hvec_a(\xvec,t)$ and arbitrary $\Ecal_{\mathrm{int}}$ with $\Delta\Ecal_{\mathrm{int}}\ge 0$, the universal dissipative lower bound obeys both $(\mu_0 H_a)_{\mathrm{rms}}\cdot T \ge \frac{\alpha}{\gamma_e}\langle d_{S^2}\rangle_\Omega$ and $(\mu_0 H_a)_{\mathrm{rms}}\cdot T \ge \frac{\alpha}{\gamma_e}\Delta\Theta$ (unconditional lower bounds not shown to be attained).
+(iii) For \emph{every} bounded 3D magnet with spin-$U(1)$-invariant internal energy ($\tau_\phi[\m]\equiv 0$, including arbitrary inhomogeneous 3D exchange $A(\xvec)$, inhomogeneous uniaxial anisotropy $K_u(\xvec)$, local thin-film demagnetization, and every axisymmetric macrospin $\Ecal_{\mathrm{int}}(\m)=Ve(\theta)$) and $\Delta\Ecal_{\mathrm{int}}\ge 0$, \emph{every} space-time vector pulse $\Hvec_a(\xvec,t)$ obeys
+\begin{equation}
+(\mu_0 H_a)_{\mathrm{rms}}\cdot T \ge \frac{\sqrt{1+\alpha^2}}{\gamma_e}\Delta\Theta,
+\label{eq:thm4_sunwang}
+\end{equation}
+extending the axisymmetric macrospin minimal-field floor of Sun and Wang~\cite{sun2006} (cf.~\cite{kwiatkowski2021}) to all 3D inhomogeneous spin-$U(1)$-invariant magnets, attained with exact equality for a uniform exchange-only ($K_u=0$, zero stray field) magnet along the meridian $\m(t)=(0,\sin\theta(t),-\cos\theta(t))$ with unit basis tangent $\hat{\evec}_\theta(t):=(0,\cos\theta(t),\sin\theta(t))$ ($\m\times\hat{\evec}_\theta=\xhat$) by the co-moving constant-magnitude transverse field $\Hvec_a(t) = \pm\frac{H_\perp}{\sqrt{1+\alpha^2}}(\xhat + \alpha\hat{\evec}_\theta(t))$ with $\mu_0 H_\perp = \frac{\sqrt{1+\alpha^2}}{\gamma_e}\frac{\pi}{T}$ ($+$ for the forward $-\zhat\to+\zhat$ traversal $\dot{\theta}=+\pi/T$, and $-$ reversing \emph{both} components for the reverse $+\zhat\to-\zhat$ traversal $\dot{\theta}=-\pi/T$; equivalently, $\frac{H_\perp}{\sqrt{1+\alpha^2}}(\m\times\hat{\evec}_s + \alpha\hat{\evec}_s)$ where $\hat{\evec}_s := \dot{\m}/|\dot{\m}|$ points along the direction of motion).
+(iv) Consequently, strictly beating \eqref{eq:thm4_sunwang} with $\Delta\Ecal_{\mathrm{int}}\ge 0$ \emph{requires breaking spin-$U(1)$ symmetry} ($\tau_\phi[\m]\not\equiv 0$, via non-axisymmetric anisotropy/shape or nonlocal 3D stray-field / DMI torques). While Badarneh, Kwiatkowski, and Bessarab~\cite{badarneh2023} established via perturbative and numerical optimal-control analysis that biaxial hard-axis anisotropy reduces the monodomain cost below $\sqrt{1+\alpha^2}\pi/\gamma_e$ (using the constant-speed $\pi/4$ meridian as the zeroth-order trajectory in Appendix~A of~\cite{badarneh2023}), our exact finite-time closed-form evaluation for a uniformly magnetized triaxial ellipsoid with demagnetizing tensor $N=\operatorname{diag}(N_x,N_y,N_z)$ ($N_y > N_x$, $K_u=0$, $\Delta\Ecal_{\mathrm{int}}=0$) along $\m(t)=\sin(\pi t/T)\frac{\xhat+\yhat}{\sqrt{2}}-\cos(\pi t/T)\zhat$ driven by $\Hvec_a(t)=\gamma_0^{-1}(\m\times\dot{\m}+\alpha\dot{\m})+M_s(N\m)^\perp$ satisfies \eqref{eq:llg} identically with exact closed-form cost
+\begin{multline}
+(\mu_0 H_a)_{\mathrm{rms}}^2 T^2 = \frac{1+\alpha^2}{\gamma_e^2}\pi^2 - \frac{2\mu_0 M_s T}{\gamma_e}(N_y-N_x) \\
++ \frac{(\mu_0 M_s T)^2}{8}\!\left[(N_y-N_x)^2 + \left(\frac{N_x+N_y}{2}-N_z\right)^2\right],
+\label{eq:thm4_triaxial}
+\end{multline}
+which drops strictly below $\frac{1+\alpha^2}{\gamma_e^2}\pi^2$ whenever $N_y > N_x$ and $T$ is sufficiently small (e.g., semiaxes $(2,1,3)$, $N=\operatorname{diag}(0.26715404,0.57654526,0.15630070)$, $\alpha=0.2$, $\gamma_0=M_s=T=1$: $H_{\mathrm{rms}}T = 3.10908122 < \pi\sqrt{1+\alpha^2}=3.20380845$, strictly above $\alpha\pi=0.62831853$). Together, whenever $\Delta\Theta > 0$, \eqref{eq:thm4_axial_rms}, \eqref{eq:thm4_sunwang}, and the dissipative floor establish the strict three-tier hierarchy
+\begin{equation}
+\underbrace{\frac{\alpha}{\gamma_e}\Delta\Theta}_{\text{Universal diss.\ floor}} \;<\; \underbrace{\frac{\sqrt{1+\alpha^2}}{\gamma_e}\Delta\Theta}_{\text{3D Spin-}U(1)\text{ vector}} \;<\; \underbrace{\frac{1+\alpha^2}{\alpha\gamma_e}\Delta\Theta}_{\text{3D Spin-}U(1)\text{ axial}} \qquad (\ll\text{ for }\alpha\ll 1),
+\label{eq:thm4_hierarchy}
+\end{equation}
+with exact floor ratios $\frac{\alpha}{\sqrt{1+\alpha^2}}$ and $\frac{\alpha^2}{1+\alpha^2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Two-Sublattice Ferrimagnetic Mobility, Canting Control \& $\sigma$-Model Lorentz Contraction]
+\label{thm:ferri}
+Let $\Omega = \R_x\times\T_{L_y}\times(-h/2,h/2)$ ($|S|=L_y h>0$) host a 3D two-sublattice ferrimagnet with unit sublattice magnetizations $\m_1,\m_2$ satisfying $\m_1\in\Acal_{\mathrm{DW}}^+ := \Acal_{\mathrm{DW}}$ ($\m_1(\pm\infty)=\mp\zhat$) and $\m_2\in\Acal_{\mathrm{DW}}^- := \{-\m : \m\in\Acal_{\mathrm{DW}}\}$ ($\m_2(\pm\infty)=\pm\zhat$), $M_a>0$, $\gamma_{e,a}>0$, $s_a := M_a/\gamma_{e,a}>0$, and $\alpha_a>0$ ($a\in\{1,2\}$; note that angular-momentum compensation $s_1=s_2$ is distinct from magnetization compensation $M_1=M_2$ whenever $\gamma_{e,1}\neq\gamma_{e,2}$), governed by
+\begin{equation}
+s_a(\m_a\times\partial_t\m_a + \alpha_a\partial_t\m_a) = -\left(\frac{\delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}}{\delta\m_a}\right)^\perp + \mu_0 M_a H_z\zhat^\perp, \qquad a\in\{1,2\},
+\label{eq:thm5_llg}
+\end{equation}
+where $\Ecal_{\mathrm{int}}^{\mathrm{ex}}[\m_1,\m_2]$ is $x$-translation-invariant with equal end-state energy density, containing $\int_\Omega[A_{11}|\nabla\m_1|^2 + A_{22}|\nabla\m_2|^2 + 2A_{12}\nabla\m_1\cdot\nabla\m_2 + J_{\mathrm{AF}}(1+\m_1\cdot\m_2)]\dd^3x$ ($J_{\mathrm{AF}}>0$), anisotropies, DMI, and the excess 3D nonlocal stray field of $M_1\m_1+M_2\m_2$. Assume coupled weak variational natural Robin BCs on $z=\pm h/2$,
+\begin{multline}
+\int_\Omega 2\Big[(A_{11}\nabla\m_1+A_{12}\nabla\m_2)\cdot\nabla\boldsymbol{\varphi}_1 + (A_{22}\nabla\m_2+A_{12}\nabla\m_1)\cdot\nabla\boldsymbol{\varphi}_2\Big]\dd^3x \\
++ \delta\Ecal_{\mathrm{AF+DMI+an+demag}}^{\mathrm{ex}}[\m_1,\m_2](\boldsymbol{\varphi}_1,\boldsymbol{\varphi}_2) = \sum_{a=1}^2\int_\Omega\left(\frac{\delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}}{\delta\m_a}\right)^\perp\cdot\boldsymbol{\varphi}_a\dd^3x
+\label{eq:thm5_weak_natbc}
+\end{multline}
+for all pointwise-tangent $\boldsymbol{\varphi}_a\in H^1(\Omega;\R^3)$ (with the $L^2\cdot L^2$ DMI forms \eqref{eq:dmi_l2} on each sublattice and bounded measurable $x$-independent $A_{ab}(y,z)\in L^\infty(S)$), together with longitudinal and time regularity $\partial_x\m_a\in L^\infty(0,T;H^1(\Omega))$ and $\partial_t\m_a\in L^2(0,T;H^1(\Omega))$ ($a\in\{1,2\}$, justifying both the coupled $x$-translation Noether identity of Lemma~\ref{lem:noether} and the coupled energy chain rule), a global solution with $\lim_{T\to\infty}\Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}/T = 0$ and existing Ces\`aro limits, bound sublattices ($\bar{v}_1=\bar{v}_2=:\bar{v}$, where $v_1 := \frac{1}{2|S|}\int_\Omega\partial_t m_{1,z}\dd^3x$ and $v_2 := -\frac{1}{2|S|}\int_\Omega\partial_t m_{2,z}\dd^3x$ reflect the opposite endpoint orientations $\m_1(\pm\infty)=\mp\zhat$, $\m_2(\pm\infty)=\pm\zhat$), and net Zeeman force $\Fcal_z := 2|S|\mu_0(M_1-M_2)H_z > 0$. For each sublattice $a\in\{1,2\}$, define $D_{x,a}:=\int_\Omega|\partial_x\m_a|^2\dd^3x$, $D_{t,a}:=\int_\Omega|\partial_t\m_a|^2\dd^3x$, $C_a:=-\int_\Omega\partial_x\m_a\cdot\partial_t\m_a\dd^3x$, and $P_a:=\int_\Omega\m_a\cdot(\partial_x\m_a\times\partial_t\m_a)\dd^3x$, together with $\bar{P}_{\mathrm{net}} := s_1\bar{P}_1 + s_2\bar{P}_2$, $\Dcal_\alpha := \alpha_1 s_1\bar{D}_{x,1} + \alpha_2 s_2\bar{D}_{x,2}$, $\Dcal_{1/\alpha} := \frac{s_1}{\alpha_1}\bar{D}_{x,1} + \frac{s_2}{\alpha_2}\bar{D}_{x,2}$, N\'eel vector $\n := \frac{1}{2}(\m_1-\m_2)$, and canting vector $\lv := \frac{1}{2}(\m_1+\m_2)$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item \textbf{Weighted two-sublattice mobility floor} (with $\Dcal_\alpha,\Dcal_{1/\alpha}>0$ automatic from $\Fcal_z>0$, finite $\bar{v}$, and the force balance):
+\begin{equation}
+\bar{v} \ge \frac{\Fcal_z}{\Dcal_\alpha + \Dcal_{1/\alpha}} + \frac{\Dcal_\alpha + \Dcal_{1/\alpha}}{\Fcal_z\,\Dcal_\alpha\,\Dcal_{1/\alpha}}\!\left(\bar{P}_{\mathrm{net}} - \frac{\Dcal_{1/\alpha}}{\Dcal_\alpha + \Dcal_{1/\alpha}}\Fcal_z\right)^2,
+\label{eq:thm5_mob}
+\end{equation}
+reducing identically to Theorem~\ref{thm:mobility}(b) in the single-sublattice limit $M_2,s_2\to 0$ with $s_2\bar{D}_{x,2}/\alpha_2,\;\alpha_2 s_2\bar{D}_{x,2},\; s_2\bar{P}_2\to 0$. (On finite $[0,T]$, replace $\bar{v}$ on the left by $\langle v_{\mathrm{eff}}\rangle_T - \Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}/(\Fcal_z T)$, where $v_{\mathrm{eff}}:=(M_1 v_1 - M_2 v_2)/(M_1-M_2)$, and replace all barred quantities by their $[0,T]$ averages.)
+\item \textbf{Canting-controlled gyrotropy decomposition \& compensation $U(1)$ balance:}
+The net gyrotropy satisfies $s_1 P_1 + s_2 P_2 = \frac{s_1-s_2}{2}(P_1-P_2) + \frac{s_1+s_2}{2}(P_1+P_2)$, where
+\begin{equation}
+P_1 + P_2 = 2\int_\Omega\!\left[\lv\cdot(\partial_x\n\times\partial_t\n) + \n\cdot(\partial_x\lv\times\partial_t\n) + \n\cdot(\partial_x\n\times\partial_t\lv) + \lv\cdot(\partial_x\lv\times\partial_t\lv)\right]\dd^3x
+\label{eq:thm5_canting}
+\end{equation}
+vanishes identically when $\lv\equiv\mathbf{0}$ and satisfies the explicit Cauchy--Schwarz canting bound
+\begin{multline}
+|P_1+P_2| \le 2\Big(\|\lv\|_{L^\infty}\|\partial_x\n\|_{L^2}\|\partial_t\n\|_{L^2} + \|\partial_x\lv\|_{L^2}\|\partial_t\n\|_{L^2} \\
++ \|\partial_x\n\|_{L^2}\|\partial_t\lv\|_{L^2} + \|\lv\|_{L^\infty}\|\partial_x\lv\|_{L^2}\|\partial_t\lv\|_{L^2}\Big).
+\label{eq:thm5_canting_bound}
+\end{multline}
+Moreover, with $\tau_\phi[\m_1,\m_2]$ denoting the simultaneous two-sublattice azimuthal torque
+$\left.\frac{\dd}{\dd\phi}\right|_{\phi=0}\Ecal_{\mathrm{int}}^{\mathrm{ex}}[R_z(\phi)\m_1, R_z(\phi)\m_2]$,
+the exact two-sublattice $U(1)$ balance reads
+\begin{equation}
+2|S|(s_1 - s_2)\bar{v} = \bar{\tau}_\phi + \lim_{T\to\infty}\left\langle\int_\Omega\!\left[\alpha_1 s_1(\zhat\times\m_1)\cdot\partial_t\m_1 + \alpha_2 s_2(\zhat\times\m_2)\cdot\partial_t\m_2\right]\dd^3x\right\rangle_T,
+\label{eq:thm5_u1}
+\end{equation}
+with $J_{\mathrm{AF}}(1+\m_1\cdot\m_2)$ contributing identically zero to $\tau_\phi$. At $s_1=s_2$, the gyrotropic term $2|S|(s_1-s_2)\bar{v}$ vanishes identically, reducing \eqref{eq:thm5_u1} to a balance between restoring torque and net azimuthal Gilbert drag (this alone does not force zero wall tilt or zero precession). For $s_1\neq s_2$, whenever the net azimuthal Gilbert drag vanishes and $|\tau_\phi|\le \tau_\phi^{\max}$ with fixed $\tau_\phi^{\max}>0$, the steady-flow torque ceiling $|\bar{v}| \le \tau_\phi^{\max}/(2|S|\,|s_1-s_2|)$ diverges as $|s_1-s_2|^{-1}$ as $s_1\to s_2$ while $\Fcal_z\neq 0$ whenever $\gamma_{e,1}\neq\gamma_{e,2}$ (cf.~\cite{jing2022}).
+\item \textbf{Separate conservative limits: spatially homogeneous undamped exchange-only dispersion \& reduced $\sigma$-model Lorentz contraction (cf.~\cite{kim2014}):}
+Distinct from the driven damped PDE of parts~(a)--(b), consider the \emph{spatially homogeneous} (constant-coefficient), undamped, zero-field ($\alpha_1=\alpha_2=0$, $H_z=0$) compensated case ($s_1=s_2=s>0$, spatially constant $A_{11}=A_{22}=A>0$, constant $A_{12}\in\R$ with coercive $|A_{12}|<A$, constant $J_{\mathrm{AF}}>0$, $A_{\mathrm{eff}} := 2(A-A_{12}) > 0$, $A_+ := 2(A+A_{12}) > 0$, no stray field, $D_i=D_b=0$). First, the exact linearized spin-wave dispersion of undamped homogeneous exchange-only \eqref{eq:thm5_llg} is
+\begin{equation}
+\omega(k) = c_{\mathrm{sw}} |k|\sqrt{1 + \frac{A_+}{2J_{\mathrm{AF}}}k^2}, \qquad c_{\mathrm{sw}} := \frac{\sqrt{2 A_{\mathrm{eff}} J_{\mathrm{AF}}}}{s}
+\label{eq:thm5_disp}
+\end{equation}
+(adding spatially constant uniaxial anisotropy $K(1-m_{a,z}^2)$ per sublattice, with constant $K>0$ and $K_{\mathrm{eff}} := 2K$, opens the gap $s\omega(0)=\sqrt{4K(J_{\mathrm{AF}}+K)}$; short-wavelength modes $k\gg\sqrt{2J_{\mathrm{AF}}/A_+}$ disperse quadratically as $\omega(k)\sim \frac{\sqrt{A_{\mathrm{eff}}A_+}}{s}k^2$). Second, for the spatially homogeneous conservative unit-vector ($\n:\Omega\to S^2$, $|\n|\equiv 1$) reduced $\sigma$-model traveling-wave action $\mathcal{L}_{\mathrm{trav}}[\n] := -\int_\Omega[A_{\mathrm{eff}}(1-v^2/c_{\mathrm{sw}}^2)|\partial_x\n|^2 + A_{\mathrm{eff}}|\nabla_{y,z}\n|^2 + K_{\mathrm{eff}}(1-n_z^2)]\dd^3x$ (with spatially constant $A_{\mathrm{eff}}, c_{\mathrm{sw}}, K_{\mathrm{eff}}>0$, motivated heuristically in the long-wavelength, small-canting regime without claiming a rigorous asymptotic passage from the driven damped PDE of parts~(a)--(b)), any finite-energy stationary 3D unit-vector N\'eel wall $\n(x-vt,y,z)$ (with $\nabla\n\in L^2(\Omega)$, $1-n_z^2\in L^1(\Omega)$, and regularity supporting the stationary longitudinal inner variation $\left.\frac{\dd}{\dd\lambda}\right|_{\lambda=1}\mathcal{L}_{\mathrm{trav}}[\n_\lambda]=0$ for $\n_\lambda(x,y,z) := \n(\lambda x,y,z)$, e.g., $x\partial_x\n\in L^2(\Omega)$ or smooth spatial cutoffs $\chi_R(x)$ as $R\to\infty$) on $\R_x\times\T_{L_y}\times(-h/2,h/2)$ with $\n(\pm\infty)=\mp\zhat$, Neumann BCs $\partial_z\n=\mathbf{0}$ on $z=\pm h/2$, and constant $K_{\mathrm{eff}}=2K>0$ obeys the Derrick--Pohozaev longitudinal rescaling identity
+\begin{equation}
+A_{\mathrm{eff}}\!\left(1 - \frac{v^2}{c_{\mathrm{sw}}^2}\right)\!\int_\Omega |\partial_x\n|^2\dd^3x = A_{\mathrm{eff}}\int_\Omega |\nabla_{y,z}\n|^2\dd^3x + K_{\mathrm{eff}}\int_\Omega (1-n_z^2)\dd^3x > 0,
+\label{eq:thm5_pohozaev}
+\end{equation}
+forcing $|v| < c_{\mathrm{sw}}$ strictly and mapping $\tilde{\n}(\xi,y,z) := \n(\sqrt{1-v^2/c_{\mathrm{sw}}^2}\,\xi,y,z)$ to the static ($v=0$) Euler--Lagrange equation, giving exact width contraction $\Delta(v) = \Delta_0\sqrt{1 - v^2/c_{\mathrm{sw}}^2}$ relative to the static profile width $\Delta_0$.
+\end{enumerate}
+\end{theorem}
+
+\section{Unified Geometric Engine: Standing Lemmas}
+\label{sec:engine}
+
+All five theorems flow from three elementary, exact lemmas exploiting the $S^2$ tangent-bundle complex structure $J\etavec = \m\times\etavec$ and exact variational symmetries.
+
+\begin{lemma}[Variational-Force Form and Pythagorean Norm Identity]
+\label{lem:force_form}
+Let $\m$ be a strong solution of \eqref{eq:llg} with $|\m|\equiv 1$. Then pointwise a.e.:
+\begin{enumerate}[label=(\arabic*),leftmargin=*,itemsep=2pt]
+\item $s(\m\times\partial_t\m + \alpha\partial_t\m) + s(\m\times(\uvec\cdot\nabla)\m + \beta(\uvec\cdot\nabla)\m) = -(\delta\Ecal^{\mathrm{ex}}/\delta\m)^\perp - \mu_0 M_s H_{\mathrm{DL}}(\xvec)(\m\times\pvec)$.
+\item When $\uvec=\mathbf{0}$ and $H_{\mathrm{DL}}\equiv 0$, $(1+\alpha^2)\partial_t\m = -\gamma_0\m\times\Hvec_{\mathrm{eff}} + \alpha\gamma_0\Hvec_{\mathrm{eff}}^\perp$ and $(1+\alpha^2)|\partial_t\m|^2 = \gamma_0^2|\Hvec_{\mathrm{eff}}^\perp|^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+1. Since $|\m|\equiv 1$, $\partial_t\m,(\uvec\cdot\nabla)\m\in T_{\m}S^2$, so $\m\times(\m\times\etavec)=-\etavec$ for $\etavec\in\{\partial_t\m,(\uvec\cdot\nabla)\m\}$ and $\m\times(\m\times\vvec)=-\vvec^\perp$ for any $\vvec\in\R^3$.
+2. Taking $\m\times\eqref{eq:llg}$ and using $\m\times(\m\times(\m\times\pvec))=-\m\times\pvec$ gives $\m\times\partial_t\m + \m\times(\uvec\cdot\nabla)\m = \gamma_0\Hvec_{\mathrm{eff}}^\perp - \alpha\partial_t\m - \beta(\uvec\cdot\nabla)\m - \gamma_0 H_{\mathrm{DL}}(\xvec)(\m\times\pvec)$. Rearranging and multiplying by $s = \mu_0 M_s/\gamma_0$ yields (1).
+3. For $\uvec=\mathbf{0}, H_{\mathrm{DL}}\equiv 0$, substituting $\m\times\partial_t\m = \gamma_0\Hvec_{\mathrm{eff}}^\perp - \alpha\partial_t\m$ into \eqref{eq:llg} gives $(1+\alpha^2)\partial_t\m = -\gamma_0\m\times\Hvec_{\mathrm{eff}} + \alpha\gamma_0\Hvec_{\mathrm{eff}}^\perp$. Orthogonality $(\m\times\Hvec_{\mathrm{eff}})\perp\Hvec_{\mathrm{eff}}^\perp$ with equal norms $|\Hvec_{\mathrm{eff}}^\perp|$ yields (2).
+\end{proof}
+
+\begin{lemma}[Complex-Structure $T_{\m}S^2$ Hermitian Gram--Schur Inequality]
+\label{lem:gram_schur}
+Let $(X,\mu)$ be any measure space, $\m:X\to S^2$ measurable, and $\Hcal := L^2(X,\mu;T_{\m}S^2)$ with real inner product $\langle\uvec,\vvec\rangle_{\Hcal} := \int_X \uvec\cdot\vvec\dd\mu$. Define $J\uvec := \m\times\uvec$ and
+\begin{equation}
+\langle\!\langle \uvec,\vvec\rangle\!\rangle_{\Hcal} := \langle\uvec,\vvec\rangle_{\Hcal} + i\langle J\uvec,\vvec\rangle_{\Hcal} = \int_X \uvec\cdot\vvec\dd\mu + i\int_X \m\cdot(\uvec\times\vvec)\dd\mu.
+\label{eq:hermitian_ip}
+\end{equation}
+Then:
+\begin{enumerate}[label=(\arabic*),leftmargin=*,itemsep=2pt]
+\item For any $\uvec_1,\dots,\uvec_k\in\Hcal$, the $k\times k$ matrix $M_{ab} := \langle\!\langle\uvec_a,\uvec_b\rangle\!\rangle_{\Hcal}$ is Hermitian positive semidefinite ($M^* = M\succeq 0$).
+\item ($k=2$, Bessel form) For any $\uvec,\etavec\in\Hcal$, $\langle\uvec,\etavec\rangle_{\Hcal}^2 + \langle J\uvec,\etavec\rangle_{\Hcal}^2 \le \|\uvec\|_{\Hcal}^2\|\etavec\|_{\Hcal}^2$, with equality (for $\uvec\neq\mathbf{0}$) iff $\etavec = \lambda\uvec + \mu J\uvec$ a.e.\ for constants $\lambda,\mu\in\R$.
+\item ($k=3$, Hermitian Schur complement) For any $\uvec_1,\uvec_2,\etavec\in\Hcal$, setting $G_{ab}:=\langle\!\langle\uvec_a,\uvec_b\rangle\!\rangle_{\Hcal}$ ($a,b\in\{1,2\}$) and $w_a:=\langle\!\langle\uvec_a,\etavec\rangle\!\rangle_{\Hcal}$ ($\wvec:=(w_1,w_2)^T\in\C^2$), we have $G\succeq 0$, $\wvec\in\ran(G)$, and $\|\etavec\|_{\Hcal}^2 \ge \wvec^* G^+\wvec$, with equality iff $\etavec\in\operatorname{span}_{\R}\{\uvec_1,J\uvec_1,\uvec_2,J\uvec_2\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+1. Pointwise on $T_{\m}S^2$, $J^2=-I$, $\uvec\cdot J\vvec = -(J\uvec)\cdot\vvec$, and $|J\uvec|=|\uvec|$, so $M^*=M$.
+2. For any $\mathbf{c}=(c_1,\dots,c_k)^T\in\C^k$ ($c_a = \alpha_a+i\beta_a$), setting $\mathbf{z}:=\sum_{a=1}^k(\alpha_a\uvec_a+\beta_a J\uvec_a)\in\Hcal$ gives $\mathbf{c}^* M\mathbf{c} = \|\mathbf{z}\|_{\Hcal}^2 \ge 0$, with equality iff $\mathbf{z}=\mathbf{0}$ a.e.
+3. For $k=2$, $\det M \ge 0$ gives (2)~\cite{rudin1987}. For $k=3$, $M = \bigl(\begin{smallmatrix} G & \wvec \\ \wvec^* & \|\etavec\|_{\Hcal}^2 \end{smallmatrix}\bigr)\succeq 0$ yields (3) by the Albert--Schur complement theorem~\cite{albert1969,horn2013}.
+\end{proof}
+
+\begin{lemma}[Natural Robin BCs and Exact $x$-Translation Noether Identity on $\Acal_{\mathrm{DW}}$]
+\label{lem:noether}
+Let $\Omega = \R_x\times\T_{L_y}\times(-h/2,h/2)$ with $x$-independent $A\in L^\infty(S)$ ($0<A_{\min}\le A\le A_{\max}<\infty$) and $\Phi_{\mathrm{an}},D_i,D_b$ satisfying equal end-state energy density \eqref{eq:equal_ends}. For any strong solution $\m\in\Acal_{\mathrm{DW}}$ with longitudinal regularity $\partial_x\m\in H^1(\Omega;\R^3)$ satisfying the weak variational natural Robin BC \eqref{eq:natbc} on $\partial\Omega$, we have $\Ecal_{\mathrm{int}}^{\mathrm{ex}}[\m_a]\equiv\Ecal_{\mathrm{int}}^{\mathrm{ex}}[\m]$ for every translation $\m_a(x,y,z):=\m(x+a,y,z)$ ($a\in\R$), and
+\begin{equation}
+\int_\Omega \left(\frac{\delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}}{\delta\m}\right)^\perp\cdot\partial_x\m\dd^3x = 0.
+\label{eq:noether_x}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+1. \emph{Exact $x$-translation invariance of $\Ecal_d^{\mathrm{ex}}$.} For any $a\in\R$, $\m_a - \m_{\mathrm{ref}} = (\delta\m)_a + (\m_{\mathrm{ref},a}-\m_{\mathrm{ref}})\in L^1(\Omega)\cap H^1(\Omega)$ since $\m_{\mathrm{ref},a}-\m_{\mathrm{ref}}$ is compactly supported. Expanding \eqref{eq:edemag} using $x$-translation invariance of $\Pgrad$ and $\Hvec_d[\m_{\mathrm{ref},a}] = (\Hvec_d[\m_{\mathrm{ref}}])_a$ gives $\Ecal_d^{\mathrm{ex}}[\m_a]-\Ecal_d^{\mathrm{ex}}[\m] = \Ecal_d^{\mathrm{ex}}[\m_{\mathrm{ref},a}]$. Differentiating in $a$ yields $\frac{\dd}{\dd a}\Ecal_d^{\mathrm{ex}}[\m_{\mathrm{ref},a}] = -\mu_0 M_s\int_\Omega\Hvec_d[\m_{\mathrm{ref}}]\cdot\partial_x\m_{\mathrm{ref}}\dd^3x$. Because $m_{\mathrm{ref},x}\equiv 0$, $\partial_y m_{\mathrm{ref},y}\equiv 0$, and $m_{\mathrm{ref},z}$ is odd in $x$, we have $H_{d,y}[\m_{\mathrm{ref}}]\equiv 0$ and $H_{d,z}[\m_{\mathrm{ref}}](-x,z)=-H_{d,z}[\m_{\mathrm{ref}}](x,z)$ (odd in $x$) while $\partial_x m_{\mathrm{ref},z}$ is even in $x$ and compactly supported. Hence $\frac{\dd}{\dd a}\Ecal_d^{\mathrm{ex}}[\m_{\mathrm{ref},a}]\equiv 0$, so $\Ecal_d^{\mathrm{ex}}[\m_{\mathrm{ref},a}]\equiv\Ecal_d^{\mathrm{ex}}[\m_{\mathrm{ref}}]=0$.
+2. \emph{Local terms and weak variational difference-quotient limit.} Every local density in \eqref{eq:eint} is $x$-independent and Lebesgue integrable on $\Acal_{\mathrm{DW}}$ by \eqref{eq:adw}--\eqref{eq:equal_ends} (in particular, $\nabla\m\in L^1(\Omega)$ guarantees $e_{\mathrm{iDMI}}, e_{\mathrm{bDMI}}\in L^1(\Omega)$), so $\Ecal_{\mathrm{int}}^{\mathrm{ex}}[\m_a]\equiv\Ecal_{\mathrm{int}}^{\mathrm{ex}}[\m]$ for every $a\in\R$. Form the $x$-translation difference quotient $D_x^a\m := (\m_a-\m)/a$ ($a\neq 0$). Because $x$-shifts commute with $\nabla$ and $\partial_x\m\in H^1(\Omega)$, we have $D_x^a\m\to\partial_x\m$ strongly in $H^1(\Omega)$ (in particular $\nabla(D_x^a\m) = D_x^a(\nabla\m)\to\nabla(\partial_x\m)$ in $L^2(\Omega)$ without requiring $\nabla\m\in H^1_{\mathrm{loc}}$ or differentiating $A(y,z)\in L^\infty(S)$), while $\nabla\m_a\to\nabla\m$ in $L^2(\Omega)$ and $\delta\m_a := \m_a - \m_{\mathrm{ref}}\to\delta\m$ in $L^2(\Omega)$. Expanding $0 = (\Ecal_{\mathrm{int}}^{\mathrm{ex}}[\m_a]-\Ecal_{\mathrm{int}}^{\mathrm{ex}}[\m])/a$ term by term:
+(i) Exchange gives $\int_\Omega A(y,z)\nabla(\m_a+\m)\cdot\nabla(D_x^a\m)\dd^3x \to \int_\Omega 2A(y,z)\nabla\m\cdot\nabla(\partial_x\m)\dd^3x$ by $L^2$ convergence.
+(ii) Anisotropy stays intrinsically on $S^2$: because $\partial_x\m\in H^1(\Omega)$ and $s\mapsto\m(x+s,y,z)\in S^2$ for all $s\in[0,a]$, the 1D Fundamental Theorem of Calculus gives $\tilde{\Phi}_{\mathrm{an}}(y,z,\m_a)-\tilde{\Phi}_{\mathrm{an}}(y,z,\m) = \int_0^a \nabla_{\m}\Phi_{\mathrm{an}}^\perp(y,z,\m(x+s,y,z))\cdot\partial_x\m(x+s,y,z)\dd s$; since $\Phi_{\mathrm{an}}\in C^\infty(\bar{S}\times S^2)$ with $\nabla_{\m}\Phi_{\mathrm{an}}^\perp(y,z,\pm\zhat)=\mathbf{0}$ bounds $|\nabla_{\m}\Phi_{\mathrm{an}}^\perp\cdot\partial_x\m|\le C\sqrt{1-m_z^2}|\partial_x\m|\in L^1(\Omega)$, Fubini and $x$-translation invariance yield $\frac{1}{a}\int_\Omega[\tilde{\Phi}_{\mathrm{an}}(y,z,\m_a)-\tilde{\Phi}_{\mathrm{an}}(y,z,\m)]\dd^3x = \int_\Omega\nabla_{\m}\Phi_{\mathrm{an}}^\perp(y,z,\m)\cdot\partial_x\m\dd^3x$ identically for every $a\neq 0$ without leaving $S^2$.
+(iii) Using the exact $L^2\cdot L^2$ DMI energy identities \eqref{eq:dmi_l2} (eliminating the non-$L^1$ divergence tails before taking variations), every difference quotient is a finite sum of $L^2\cdot L^2$ pairings of $(D_x^a\m_\perp,\nabla\m_a)$ and $(\m_\perp,\nabla(D_x^a\m))$; strong $H^1(\Omega)$ convergence $D_x^a\m\to\partial_x\m$ and $\nabla\m_a\to\nabla\m$ in $L^2(\Omega)$ yields directly $\delta\Ecal_{\mathrm{iDMI}}[\m](\partial_x\m)+\delta\Ecal_{\mathrm{bDMI}}[\m](\partial_x\m)$ without requiring $\nabla(\partial_x\m)\in L^1(\Omega)$.
+(iv) Excess stray field gives $\frac{\mu_0 M_s^2}{2}\langle\Pgrad((\delta\m_a+\delta\m)\mathbf{1}_\Omega),\Pgrad(D_x^a\m\,\mathbf{1}_\Omega)\rangle_{L^2(\Omega_{\mathrm{ext}})} - \mu_0 M_s\int_\Omega(H_{d,x}[\m_{\mathrm{ref}}]D_x^a m_x + H_{d,z}[\m_{\mathrm{ref}}]D_x^a m_z)\dd^3x$, which converges to $\delta\Ecal_d^{\mathrm{ex}}[\m](\partial_x\m)$ because $\delta\m_a\to\delta\m$ and $D_x^a\m\to\partial_x\m$ in $L^2(\Omega)$, $H_{d,x}[\m_{\mathrm{ref}}]\in L^2(\Omega)$ (by \eqref{eq:kernel_interior}), $H_{d,z}[\m_{\mathrm{ref}}]\in L^\infty(\Omega)$, and $D_x^a m_z = \frac{1}{a}\int_0^a T_s(\partial_x m_z)\dd s\to\partial_x m_z$ strongly in $L^1(\Omega)$ (as $\partial_x m_z\in L^1(\Omega)$ on $\Acal_{\mathrm{DW}}$).
+Combining (i)--(iv) gives $0 = \int_\Omega 2A(y,z)\nabla\m\cdot\nabla(\partial_x\m)\dd^3x + \delta\Ecal_{\mathrm{DMI+an+demag}}^{\mathrm{ex}}[\m](\partial_x\m)$. Testing the weak variational natural-Robin-BC pairing \eqref{eq:weak_natbc} directly against the pointwise-tangent field $\boldsymbol{\varphi} = \partial_x\m\in H^1(\Omega;\R^3)$ identifies this limit with $\int_\Omega(\delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}/\delta\m)^\perp\cdot\partial_x\m\dd^3x$, proving \eqref{eq:noether_x} without boundary integrals or transverse second derivatives.
+\end{proof}
+
+\begin{remark}[Finite-width strips with lateral edges]
+\label{rem:finite_strip}
+On a finite-width strip $\Omega_w = \R_x\times(-w/2,w/2)\times(-h/2,h/2)$, nonzero DMI ($D_i$ or $D_b$) or 3D stray field renders uniform $\pm\zhat$ incompatible with the natural lateral Robin condition \eqref{eq:natbc} ($\nu_y=\pm 1$) and lateral demagnetizing fields, producing edge-canted cross-sectional equilibria $\m_\pm(y,z)$ along the strip. Because $1-m_{\pm,z}^2 > 0$ near the lateral edges, $W_\perp$ diverges and $\zhat\times\m\notin L^2(\Omega_w)$; consequently, the identities of Theorems~\ref{thm:mobility} and~\ref{thm:walker} do \emph{not} extend verbatim to finite-width strips and require a separate excess formulation relative to $\m_\pm(y,z)$ accounting for non-vanishing transverse tails, background torque, lateral DMI boundary integrals in \eqref{eq:thm2_idmi}--\eqref{eq:thm2_bdmi}, and lateral surface charges in $\Delta u_z = \partial_z(m_z\mathbf{1}_{\Omega_w})$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:mobility}: 3D Topological-Gyrotropic Mobility}
+\label{sec:thm1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mobility}]
+\textbf{Step 1 (Noether--Thiele force balance \eqref{eq:thm1_force}).} Take the inner product of Lemma~\ref{lem:force_form}(1) ($\uvec = u_x\xhat$) with $-\partial_x\m\in T_{\m}S^2$ and integrate over $\Omega$. On the left-hand side: $s P_{\mathrm{top}}(t) + \alpha s C(t) - \beta s u_x D_x(t)$ (the term $s u_x(\m\times\partial_x\m)\cdot(-\partial_x\m)$ vanishes pointwise). On the right-hand side: internal energy vanishes by Lemma~\ref{lem:noether}; pinning gives $-\Fcal_{\mathrm{pin}}(t)$; Zeeman gives $\mu_0 M_s H_z\int_S[m_z(-\infty)-m_z(+\infty)] = \Fcal_z$; and $-\mu_0 M_s\int_\Omega H_{\mathrm{DL}}(\xvec)(\m\times\pvec)\cdot(-\partial_x\m) = \Fcal_{\mathrm{SOT}}(t)$. Moving $-\beta s u_x D_x(t)$ right yields \eqref{eq:thm1_force}.
+
+\textbf{Step 2 (Power balance \eqref{eq:thm1_power}).} Dot Lemma~\ref{lem:force_form}(1) with $\partial_t\m\in T_{\m}S^2$ and integrate over $\Omega$: by the $W^{1,2}(0,T;H^1(\Omega))$ weak-variational energy chain rule of Section~\ref{sec:setup} (testing \eqref{eq:weak_natbc} at $\boldsymbol{\varphi}=\partial_t\m(\cdot,t)\in H^1(\Omega;\R^3)$), $\int_\Omega(\delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}/\delta\m)^\perp\cdot\partial_t\m\dd^3x = \frac{\dd}{\dd t}\Ecal_{\mathrm{int}}^{\mathrm{ex}}[\m(t)]$ a.e.\ on $[0,T]$, yielding $\alpha s D_t(t) + s u_x P_{\mathrm{top}}(t) - \beta s u_x C(t) = -\frac{\dd}{\dd t}(\Ecal_{\mathrm{int}}^{\mathrm{ex}}+\Ecal_{\mathrm{pin}}) + \Fcal_z v(t) + \Pcal_{\mathrm{SOT}}(t)$, giving \eqref{eq:thm1_power}.
+
+\textbf{Step 3 (Space-time Bessel inequality and completing the square).} Apply Lemma~\ref{lem:gram_schur}(2) on $(\Omega\times[0,T],\frac{1}{T}\dd^3x\dd t)$ to $\uvec = -\partial_x\m$ and $\etavec = \partial_t\m$:
+\begin{equation}
+\langle C\rangle_T^2 + \langle P_{\mathrm{top}}\rangle_T^2 \le \langle D_x\rangle_T \langle D_t\rangle_T.
+\label{eq:thm1_bessel}
+\end{equation}
+Substituting time-averaged \eqref{eq:thm1_force}, $\langle C\rangle_T = (\langle\Fcal_{\mathrm{net}}\rangle_T - s\langle P_{\mathrm{top}}\rangle_T)/(\alpha s)$, into \eqref{eq:thm1_bessel} and completing the square in $s\langle P_{\mathrm{top}}\rangle_T$ yields \eqref{eq:thm1_master}.
+
+\textbf{Step 4 (Part (b) and dual saturation).} Setting $u_x=0, H_{\mathrm{DL}}\equiv 0, \Ecal_{\mathrm{pin}}\equiv 0$, time-averaged \eqref{eq:thm1_power} gives $\alpha s\langle D_t\rangle_T = \Fcal_z(v_T - \delta_T - d_T)$, with dissipation defect $d_T=0$ for strong solutions and $d_T\ge 0$ for energy-dissipative weak solutions. Dividing \eqref{eq:thm1_master} by $\Fcal_z > 0$ yields \eqref{eq:thm1_field_finite}, and taking the long-time limit (with $\delta_T\to 0$ and converging Ces\`aro averages) yields \eqref{eq:thm1_field}. On finite $[0,T]$, equality in the first inequality alone holds iff $d_T=0$ and equality holds in \eqref{eq:thm1_bessel}, i.e., $\partial_t\m = -\lambda\partial_x\m + \mu J\partial_x\m$ a.e.\ (and in \eqref{eq:thm1_field} iff both $d_T\to 0$ and the mean-square Bessel residual $\langle\|\partial_t\m+\lambda\partial_x\m-\mu J\partial_x\m\|_{L^2(\Omega)}^2\rangle_T\to 0$). Equality in the second inequality alone holds iff the completed square vanishes, $s\langle P_{\mathrm{top}}\rangle_T = \Fcal_z/(1+\alpha^2)$ (resp.\ $s\bar{P}_{\mathrm{top}} = \Fcal_z/(1+\alpha^2)$), and simultaneous equality holds iff both hold together. Rigid translation ($\mu=0,\lambda=\bar{v}$) saturates the first inequality alone at $\bar{v}=\Fcal_z/(\alpha s\bar{D}_x)$, while in the 1D / local-demag uniaxial model ($\tau_\phi\equiv 0, \nabla_\perp u_z\equiv 0$) the explicit homogeneous-azimuth $\tanh$ precessing family $\m = (\sech\frac{x-\bar{v}t}{\Delta}\cos\omega t, \sech\frac{x-\bar{v}t}{\Delta}\sin\omega t, -\tanh\frac{x-\bar{v}t}{\Delta})$ with $\omega = \gamma_0 H_z/(1+\alpha^2)$ and $\bar{v}=\frac{\alpha}{1+\alpha^2}\gamma_0 H_z\Delta$ saturates both inequalities simultaneously at $\bar{v}=\frac{\alpha}{1+\alpha^2}\frac{\Fcal_z}{s\bar{D}_x}$ (note that the inhomogeneous rotating traveling walls constructed by Siemer, Ovsyannikov, and Rademacher~\cite{siemer2020} in the high-field regime of the same 1D model have $s\bar{P}_{\mathrm{top}} = 2|S|s\omega_{\mathrm{rot}}$ with independently adjustable $\omega_{\mathrm{rot}} \neq \gamma_0 H_z/(1+\alpha^2)$, leaving the completed square strictly positive and thus not saturating the second inequality).
+
+\textbf{Step 5 (Part (c), conditional zero-phase-slip pinning).} At $H_z=\beta=0, H_{\mathrm{DL}}\equiv 0, \Ecal_{\mathrm{pin}}\equiv 0$, time-averaged \eqref{eq:thm1_power} (or the driven dissipation inequality for weak solutions) gives $0 \le \alpha\bar{D}_t \le -u_x\bar{P}_{\mathrm{top}}$ (equality for strong solutions), hence immediately $u_x\bar{P}_{\mathrm{top}}\le 0$. Since $|\partial_t m_z| \le \sqrt{1-m_z^2}|\partial_t\m|$, Cauchy--Schwarz yields $2|S||\bar{v}| \le (|S|\bar{W}_\perp)^{1/2}\bar{D}_t^{1/2}$, so $\bar{P}_{\mathrm{top}}=0 \implies \bar{D}_t=0 \implies \bar{v}=0$ (requiring only the driven dissipation inequality). Combining the driven inner-variation force balance $\bar{C} = -\bar{P}_{\mathrm{top}}/\alpha$ with \eqref{eq:thm1_bessel} and $\bar{D}_t \le -(u_x/\alpha)\bar{P}_{\mathrm{top}}$ yields $\frac{1+\alpha^2}{\alpha^2}\bar{P}_{\mathrm{top}}^2 = \bar{C}^2 + \bar{P}_{\mathrm{top}}^2 \le \bar{D}_x\bar{D}_t \le -(u_x/\alpha)\bar{P}_{\mathrm{top}}\bar{D}_x$, proving $|\bar{P}_{\mathrm{top}}|\le \frac{\alpha}{1+\alpha^2}|u_x|\bar{D}_x$ (trivial when $\bar{P}_{\mathrm{top}}=0$).
+\end{proof}
+
+\begin{remark}[Bloch-point regularity and 2D space-time slice quantization]
+\label{rem:bloch_point}
+A moving 3D Bloch point carries $|\nabla\m|\sim r^{-1}$ and $|\partial_t\m|\sim v_{\mathrm{BP}}r^{-1}$, both belonging to $L^2_{\mathrm{loc}}(\R^3)$, so $P_{\mathrm{top}}\in L^1(\Omega)$ remains well-defined and finite. The pulled-back solid-angle integrand $\m\cdot(\partial_x\m\times\partial_t\m)\dd x\wedge\dd t$ is a \emph{2-form}, whose integral is quantized in integer multiples of $4\pi$ over closed \emph{2D} space-time slices $\R_x\times\T_T$ at fixed transverse point $(y,z)\in S$ where $\m$ is regular. For a smooth $T$-periodic wall without Bloch points, the slice degree $k(y,z)\in\Z$ is constant across connected $S$, giving $\int_0^T P_{\mathrm{top}}\dd t = 4\pi k|S|$. Across a moving Bloch point, the 2D slice degree jumps across the defect's projected track in $S$, so the cross-section-integrated flux varies continuously with the swept area of $S$ and need not be an integer multiple of $4\pi|S|$ unless the defect sweeps all of $S$ uniformly.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:walker}: All-Field Ceiling \& Nonlocal Bounds}
+\label{sec:thm2}
+
+\begin{proof}[Proof of Theorem~\ref{thm:walker}]
+\textbf{Step 1 (Exact $U(1)$ torque balance and quadratic envelope \eqref{eq:thm2_quad_fin}--\eqref{eq:thm2_env}).} Dotting \eqref{eq:llg} ($\uvec=\mathbf{0}, H_{\mathrm{DL}}\equiv 0$) with $\zhat$ and integrating over $\Omega$ yields $2|S|v(t) = \frac{1}{s}\tau_\phi[\m(t)] + \alpha\int_\Omega(\zhat\times\m)\cdot\partial_t\m\dd^3x$ (boundary terms vanish by \eqref{eq:natbc}, axial Zeeman vanishes since $(\zhat\times\m)\perp\zhat$, and $R_z(\phi)$ preserves $|\nabla\m|^2$ and $m_z$). Applying Lemma~\ref{lem:gram_schur}(2) on $\Omega\times[0,T]$ to $\evec_1 = \zhat\times\m$ and $\etavec=\partial_t\m$ (with $\evec_2 = J\evec_1 = \zhat-m_z\m$, $|\evec_1|^2=|\evec_2|^2=1-m_z^2$, $\evec_2\cdot\partial_t\m=\partial_t m_z$) and substituting $\langle D_t\rangle_T = \frac{2|S|\gamma_0 H_z}{\alpha}(v_{\mathrm{corr},T}-d_T) \le \frac{2|S|\gamma_0 H_z}{\alpha}v_{\mathrm{corr},T}$ ($d_T=0$ for strong solutions and $d_T\ge 0$ for weak solutions satisfying the pure-field dissipation inequality) gives the finite-time quadratic law \eqref{eq:thm2_quad_fin}, and letting $T\to\infty$ with $\Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}/T\to 0$ gives \eqref{eq:thm2_quad}. For fixed $v_T\in\R$ and $|v_{\tau,T}|\le v_{\tau,T}^{\max}$, $(v_T-v_{\tau,T})^2$ is minimized at $v_{\tau,T}^* = \operatorname{clamp}(v_T,-v_{\tau,T}^{\max},v_{\tau,T}^{\max})$, yielding the convex piecewise-quadratic constraint $g(v) := \alpha^2 v^2 + \max(|v|-v_{\tau,T}^{\max},0)^2 - \alpha v_{0,T}(v-\delta_T) \le 0$. Because $g'(v) < 0$ for all $v\le 0$, the upper feasible root (when the feasible set is nonempty) satisfies $v_{\max}>0$. Writing $f_1(v):=\alpha^2 v^2 - \alpha v_{0,T}(v-\delta_T)$ (with larger root $r_1^+ = \frac{v_{0,T}+\sqrt{v_{0,T}^2-4\alpha v_{0,T}\delta_T}}{2\alpha} > 0$) and $f_2(v) := f_1(v)+(v-v_{\tau,T}^{\max})^2$, we have $g(v)=f_1(v)$ on $[0,v_{\tau,T}^{\max}]$ and $g(v)=f_2(v)\ge f_1(v)$ on $[v_{\tau,T}^{\max},\infty)$ with $C^1$ tangency at $v=v_{\tau,T}^{\max}$. If $r_1^+\le v_{\tau,T}^{\max}$, then $g(r_1^+)=f_1(r_1^+)=0$ and $g(v)\ge f_1(v)>0$ for all $v>r_1^+$, so $v_{\max}=r_1^+$; if $r_1^+>v_{\tau,T}^{\max}$, then $g(v)=f_2(v)$ attains its upper root on $[v_{\tau,T}^{\max}, r_1^+)$ (whenever $f_2$ has real roots), giving the exact finite-time branch selector $r_1^+\le v_{\tau,T}^{\max}$ for all signs of $\delta_T$, and specializing to $\delta_T=0$ gives \eqref{eq:thm2_env}.
+
+\textbf{Step 2 (Nonlocal stray-field operator bound \eqref{eq:thm2_term1}).} Differentiating \eqref{eq:edemag} under $R_z(\phi)$ at $\phi=0$ gives $\tau_\phi^{\mathrm{demag}} = -\mu_0 M_s\int_\Omega(J_\perp\m_\perp)\cdot\Hvec_d[\m]\dd^3x = \tau_\phi^{\mathrm{demag,I}} + \tau_\phi^{\mathrm{demag,II}}$, since $\Hvec_d[\m_{\mathrm{ref}}]=-M_s\nabla u_{\mathrm{ref},z}$ and $\delta\m=(\m_\perp - \m_{\mathrm{ref},\perp})+(m_z-m_{\mathrm{ref},z})\zhat$, where $\m_{\mathrm{ref},\perp}(x)\mathbf{1}_\Omega$ points along $\yhat$ and is independent of $y$ so $\nabla\cdot(\m_{\mathrm{ref},\perp}\mathbf{1}_\Omega)\equiv 0\implies \Pgrad(\m_{\mathrm{ref},\perp}\mathbf{1}_\Omega)=\mathbf{0}$, leaving $\Pgrad(\delta\m\,\mathbf{1}_\Omega) = \Pgrad(\m_\perp\mathbf{1}_\Omega)+\nabla\tilde{u}_z$ and total $\nabla u_z = \nabla u_{\mathrm{ref},z}+\nabla\tilde{u}_z$ solving $\Delta u_z = \partial_z(m_z\mathbf{1}_\Omega)$ in $\mathcal{D}'(\Omega_{\mathrm{ext}})$. By skew-adjointness of $J_\perp$, $\tau_\phi^{\mathrm{demag,I}} = \mu_0 M_s^2\langle J_\perp\m_\perp, (\Pgrad-\frac{1}{2}I)(\m_\perp\mathbf{1}_\Omega)\rangle_{L^2(\Omega_{\mathrm{ext}})}$, and $\|\Pgrad-\frac{1}{2}I\|_{L^2\to L^2}=\frac{1}{2}$~\cite{temam2001} yields \eqref{eq:thm2_term1}. For a $y,z$-uniform PMA wall $\m_\perp=f(x)(\cos\phi,\sin\phi,0)$ in a film of thickness $h$, thickness averaging the longitudinal Fourier multiplier gives $N_{xx}(k) = 1 - \frac{1-e^{-|k|h}}{|k|h}$, which vanishes as $h/\Delta\to 0$ and approaches $1$ as $h/\Delta\to\infty$, establishing asymptotic sharpness of $1/2$ in the bulk 1D Schryer--Walker limit $h/\Delta\to\infty$ (and in thin in-plane easy-axis $\yhat$ films where the out-of-plane factor $N_{zz}=1$). In full-space 3D PMA geometry, strict equality requires $\Pgrad\mathbf{f}=\frac{1}{2}(\mathbf{f}\pm J_\perp\mathbf{f})$ for $\mathbf{f}=\m_\perp\mathbf{1}_\Omega$, whose $z$-component vanishes identically; a curl-free $L^2(\R^3)$ field with zero $z$-component is identically zero.
+
+\textbf{Step 3 (Cross-term~II classification, interior $L^2(\Omega)$ bound, and $\ln 2$ limit \eqref{eq:thm2_ln2}).}
+(i) Under $z\mapsto -z$, even $m_z$ makes $\partial_z(m_z\mathbf{1}_\Omega)$ and hence $\nabla_\perp u_z$ odd in $z$, pairing to zero with even $\m_\perp$. (ii) For in-plane easy axis $\yhat$ (rotating about $\yhat$) with $m_y=m_y(x,z)$, $\partial_y(m_y\mathbf{1}_\Omega)\equiv 0\implies u_\parallel\equiv 0$. (iii) Setting $v_\tau^{\max}=\frac{1}{4}\gamma_0 M_s \bar{W}_\perp$ and $\xi = \bar{v}_0/(\alpha v_\tau^{\max}) = H_z/H_W$ in \eqref{eq:thm2_env} gives \eqref{eq:thm2_phi_alpha}.
+(iv) \emph{Interior $L^2(\Omega)$ proof:} Write $\nabla_\perp u_z = \nabla_\perp u_{\mathrm{ref},z} + \nabla_\perp\tilde{u}_z$, where $\nabla_\perp\tilde{u}_z\in L^2(\Omega_{\mathrm{ext}})\subset L^2(\Omega)$. For the smooth $x$-only reference $m_{\mathrm{ref},z}$ ($\partial_x m_{\mathrm{ref},z}\in C_c^\infty(\R)$), solving $(\partial_z^2-k^2)\widehat{\partial_x u_{\mathrm{ref},z}}(k,z) = \widehat{\partial_x m_{\mathrm{ref},z}}(k)[\delta(z+h/2)-\delta(z-h/2)]$ inside $|z|<h/2$ gives
+\begin{equation}
+\widehat{\partial_x u_{\mathrm{ref},z}}(k,z) = \widehat{\partial_x m_{\mathrm{ref},z}}(k)\,K(k,z), \qquad K(k,z) := e^{-|k|h/2}\frac{\sinh(|k|z)}{|k|}.
+\label{eq:kernel_interior}
+\end{equation}
+For all $k\in\R$ and $|z|\le h/2$, $|K(k,z)| \le \frac{1-e^{-2|k||z|}}{2|k|} \le |z| \le h/2$, so by Plancherel inside $|z|<h/2$, $\|\partial_x u_{\mathrm{ref},z}\|_{L^2(\Omega)} \le \frac{h}{2}\|\partial_x m_{\mathrm{ref},z}\|_{L^2(\Omega)} < \infty$. Thus $\nabla_\perp u_z\in L^2(\Omega)$ unconditionally on $\Acal_{\mathrm{DW}}$ (whereas for $|z|>h/2$, $|\widehat{\partial_x u_{\mathrm{ref},z}}|$ decays as $e^{-|k|(|z|-h/2)}$ with $z$-norm squared $\sim 1/|k|$, giving a logarithmic exterior divergence). Cauchy--Schwarz on $L^2(\Omega)$ bounds $\tau_\phi^{\mathrm{demag,II}}$. For the $\delta\to 0^+$ limit of smooth twisted walls $m_z=-\tanh(x/\Delta)$, $m_y=\tanh(z/\delta)\sech(x/\Delta)$, $m_x=\sech(z/\delta)\sech(x/\Delta)$, integrating \eqref{eq:kernel_interior} over $z\in[-h/2,h/2]$ gives $2\int_0^{h/2}K(k,z)\dd z = (1-e^{-|k|h/2})^2/k^2$, and Plancherel~\cite{rudin1987} plus dominated convergence ($u=kh/2$, $h/\Delta\to\infty$) yields $\frac{1}{2}\int_0^\infty\frac{(1-e^{-u})^2}{u^2}\dd u = \int_0^\infty\frac{e^{-u}-e^{-2u}}{u}\dd u = \ln 2$, proving \eqref{eq:thm2_ln2}.
+
+\textbf{Step 4 (3D DMI ceilings and Modica--Mortola compatibility).} Differentiating \eqref{eq:dmi_dens} under $R_z(\phi)$ at $\phi=0$ gives $\left.\frac{\dd}{\dd\phi}\right|_0 e_{\mathrm{iDMI}} = -2D_i(J_\perp\m_\perp)\cdot\nabla_\perp m_z + D_i\nabla_\perp\cdot(m_z J_\perp\m_\perp)$ and $\left.\frac{\dd}{\dd\phi}\right|_0 e_{\mathrm{bDMI}} = -2D_b\m_\perp\cdot\nabla_\perp m_z + D_b\nabla_\perp\cdot(m_z\m_\perp)$. Since $J_\perp\m_\perp\perp\m_\perp$ with $|J_\perp\m_\perp|=|\m_\perp|$, $|(D_i J_\perp + D_b I)\m_\perp| = \sqrt{D_i^2+D_b^2}\,|\m_\perp|$ pointwise; the divergence theorem, Cauchy--Schwarz, and Federer's coarea formula~\cite{evans2015} (applied to $g=f(\theta)$ with $|\nabla_\perp g|=\sqrt{1-m_z^2}|\nabla_\perp m_z|$ and $\dd\mathcal{H}^2_\perp = \frac{|\nabla_\perp m_z|}{|\nabla m_z|}\dd\mathcal{H}^2$) yield \eqref{eq:thm2_idmi}--\eqref{eq:thm2_bdmi} and the joint 3D ceiling. For a monotone 1D constant-$\phi$ wall with normal $\xhat$, $\tau_\phi^{\mathrm{iDMI}}=-\pi|S|D_i\sin\phi$ (peaking at Bloch $\phi=\pm\pi/2$) and $\tau_\phi^{\mathrm{bDMI}}=+\pi|S|D_b\cos\phi$ (peaking at N\'eel $\phi=0,\pi$), whose combined algebraic maximum over $\phi$ is $\pi|S|\sqrt{D_i^2+D_b^2}$; on $z=\pm h/2$, \eqref{eq:natbc} reduces to $2A\partial_z\m+D_b(\m\times\zhat)^\perp=\mathbf{0}$, which is compatible with $z$-uniform constant-$\phi$ profiles iff $D_b=0$ (while in $z$-even symmetric slabs without compensating odd-in-$z$ anisotropy, odd-in-$z$ $\nabla_\perp u_z$ generically drives $z$-twisting dynamically even when $D_b=0$). Finally, $|\partial_x m_z| = \sin\theta|\partial_x\theta|\le\sqrt{1-m_z^2}|\partial_x\m|$ gives $\langle D_x\rangle_T(|S|W_{\perp,T})\ge 4|S|^2$~\cite{modica1987}; expanding $\int_0^T\!\!\int_\Omega|\partial_x\m + \frac{2}{W_{\perp,T}}(\zhat-m_z\m)|^2\dd^3x\dd t = T(\langle D_x\rangle_T - \frac{4|S|}{W_{\perp,T}})$ together with the velocity residual $\partial_t\m+\lambda\partial_x\m=\mathbf{0}$, $d_T=0$, $\Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}=0$, and $\langle P_{\mathrm{top}}\rangle_T=0$ characterizes simultaneous finite-time saturation as $m_z=-\tanh((x-x_0(y,z)-\lambda t)/\Delta)$ with common $\Delta=W_{\perp,T}/2$ and $(x,t)$-independent $\phi(y,z)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:skyrmion}: Deforming Skyrmions \& Hall-Angle Bounds}
+\label{sec:thm3}
+
+\begin{proof}[Proof of Theorem~\ref{thm:skyrmion}]
+\textbf{Step 1 (Topological continuity and seam-free unfolding \eqref{eq:thm3_gc}).} Differentiating $4\pi q = \m\cdot(\partial_x\m\times\partial_y\m)$ uses $\partial_t\m\cdot(\partial_x\m\times\partial_y\m)=0$ (all three tangent to $S^2$), while $\partial_x[\m\cdot(\partial_y\m\times\partial_t\m)] - \partial_y[\m\cdot(\partial_x\m\times\partial_t\m)] = -4\pi\partial_t q$, proving $\partial_t q + \partial_x j_x + \partial_y j_y = 0$~\cite{papanicolaou1991,komineas1996,komineas2015}. Directly from the unfolded definition $\vvec_G(t) = \frac{1}{hQ}\int_\Omega\jvec_{\mathrm{top}}\dd^3x$ ($Q\neq 0$), $4\pi hQ v_{G,x} = P_{\mathrm{top},y}$ and $4\pi hQ v_{G,y} = -P_{\mathrm{top},x}$, proving \eqref{eq:thm3_gc} identically on both $\R^2\times(-h/2,h/2)$ and $\T^2\times(-h/2,h/2)$. On $\R^2\times(-h/2,h/2)$, testing $\partial_t q + \nabla_\perp\cdot\jvec_{\mathrm{top}}=0$ against $\chi_R(\xvec_\perp)\xvec_\perp$ (for a smooth radial cutoff $\chi_R(\xvec_\perp)=\chi(|\xvec_\perp|/R)$ supported in $|\xvec_\perp|\le 2R$ with $\chi\equiv 1$ on $|\xvec_\perp|\le R$ and $|\nabla_\perp\chi_R|\le C/R$), integrating in time over $[t_1,t_2]\subset[0,T]$, and letting $R\to\infty$ eliminates the cutoff boundary integral $\int_{t_1}^{t_2}\!\!\int_{R\le|\xvec_\perp|\le 2R}(\xvec_\perp\nabla_\perp\chi_R)\cdot\jvec_{\mathrm{top}}\dd^3x\dd t$ by the assumed space-time tail control, yielding $\int_\Omega\xvec_\perp q(t_2)-\int_\Omega\xvec_\perp q(t_1)=\int_{t_1}^{t_2}\!\!\int_\Omega\jvec_{\mathrm{top}}\dd^3x\dd t$ (absolute continuity in $t$, and pointwise differentiability $\frac{\dd}{\dd t}\int_\Omega\xvec_\perp q = hQ\vvec_G$ when $t\mapsto\int_\Omega\jvec_{\mathrm{top}}$ is continuous and the cutoff boundary flux vanishes uniformly in $t$); on $\T^2\times(-h/2,h/2)$, integrating over a single cell yields $\frac{\dd}{\dd t}\int_{\mathrm{cell}} xq = \int_{\mathrm{cell}}j_x - L_x\int_{x=L_x}j_x$, showing why \eqref{eq:thm3_gc} eliminates the torus seam flux.
+
+\textbf{Step 2 ($3\times 3$ Hermitian Gram--Schur law \eqref{eq:thm3_schur}--\eqref{eq:thm3_q0}).} Applying Lemma~\ref{lem:gram_schur}(3) (instantaneously on $\Omega$, or on $\Omega\times[0,T]$ under $\nabla_\perp\m,\partial_t\m\in L^2(\Omega\times[0,T])$) to $\uvec_1=\partial_x\m$, $\uvec_2=\partial_y\m$, $\etavec=-\partial_t\m$ gives $G=\Dcal+ig\varepsilon\succeq 0$ ($\sqrt{\det\Dcal}\ge 4\pi|Q|h$, sharpening~\cite{belavin1975}; note that $\sqrt{\det\Dcal}\ge 4\pi|Q|h$ also follows directly from the isotropic Belavin--Polyakov bound via an area-preserving linear coordinate rescaling of $(x,y)$), $\wvec=\Cvec-i\Pvec_{\mathrm{top}}\in\ran(G)$, and \eqref{eq:thm3_schur}. For $Q\neq 0$ and $\det\Dcal>g^2$, substituting $\Cvec=\Dcal\vvec_G+\delta\Cvec$ and $\Pvec_{\mathrm{top}}=-g\varepsilon\vvec_G$ gives $\wvec=G\vvec_G+\delta\Cvec$ and expands via $\operatorname{Re}(G^{-1})=\frac{\det\Dcal}{\det\Dcal-g^2}\Dcal^{-1}$ to \eqref{eq:thm3_decomp} (at $\det\Dcal=g^2$, $\R^2\cap\ran(G)=\{\mathbf{0}\}$ forces $\delta\Cvec=\mathbf{0}$). For $Q=0$ ($g=0$), $G=\Dcal$ is real symmetric PSD, so $\wvec^*\Dcal^+\wvec = \Cvec^T\Dcal^+\Cvec + \Pvec_{\mathrm{top}}^T\Dcal^+\Pvec_{\mathrm{top}}$, giving \eqref{eq:thm3_q0}.
+
+\textbf{Step 3 (STT/SOT balance, static-$\Hvec_a$ velocity ellipse, and Hall law \eqref{eq:thm3_balance}--\eqref{eq:thm3_hall}).} Dotting Lemma~\ref{lem:force_form}(1) with $-\partial_a\m$ ($a\in\{x,y\}$; spatial uniformity of $\Hvec_a$ eliminates $\int\Hvec_a\cdot\partial_a\m$) yields \eqref{eq:thm3_balance}; dotting with $\partial_t\m$ yields \eqref{eq:thm3_power} (retaining $\mu_0 M_s\int\Hvec_a(t)\cdot\partial_t\m$). When $\Hvec_a$ is \emph{static} with $\lim_{T\to\infty}\Delta(\Ecal_{\mathrm{int}}^{\mathrm{ex}}+\Ecal_Z^{\mathrm{ex}})/T = 0$, the combined internal and Zeeman energy-change rate $\frac{1}{T}\int_0^T(\frac{\dd}{\dd t}\Ecal_{\mathrm{int}}^{\mathrm{ex}} - \mu_0 M_s\int_\Omega\Hvec_a\cdot\partial_t\m)\dd t = \Delta(\Ecal_{\mathrm{int}}^{\mathrm{ex}}+\Ecal_Z^{\mathrm{ex}})/T$ vanishes as $T\to\infty$, so pure adiabatic STT yields $\alpha\bar{D}_t = -\uvec\cdot\bar{\Pvec}_{\mathrm{top}} = g(\uvec\times\bar{\vvec}_G)_z \ge 0$ for $Q\neq 0$. Substituting $\bar{\Cvec}=b\varepsilon(\bar{\vvec}_G-\uvec)$ ($b=g/\alpha$) and $\bar{\Pvec}_{\mathrm{top}}=-g\varepsilon\bar{\vvec}_G$ into \eqref{eq:thm3_schur} (clearing $\det\langle\Dcal\rangle_T - g^2 \ge 0$ on finite windows and passing to $T\to\infty$, which yields \eqref{eq:thm3_ellipse} continuously even at the rank-drop limit $\det\bar{\Dcal}=g^2$ without invoking continuity of $G^+$) yields \eqref{eq:thm3_ellipse} with the rigid Thiele velocity on its boundary. For \emph{any} collinear velocity $(\uvec\times\bar{\vvec}_G)_z = 0$ (including $\bar{\vvec}_G=\mathbf{0}$), the left-hand side of \eqref{eq:thm3_ellipse} equals $b^2(\bar{\vvec}_G-\uvec)^T\bar{\Dcal}(\bar{\vvec}_G-\uvec) + g^2\bar{\vvec}_G^T\bar{\Dcal}\bar{\vvec}_G > 0$ for $\uvec\neq\mathbf{0}$ (equivalently $\bar{D}_t=0$ against $\bar{\wvec}^*\bar{G}^{-1}\bar{\wvec} > 0$, or $\bar{\wvec}\notin\ran(\bar{G})$ when $\det\bar{\Dcal}=g^2$), strictly excluding $\mathbf{0}$ and forcing $Q(\uvec\times\bar{\vvec}_G)_z > 0$. For rigid motion ($\delta\Cvec=\mathbf{0}$, $\uvec=\mathbf{0}$) in principal axes $\Dcal=\operatorname{diag}(d_1,d_2)$, $(-g\varepsilon+\alpha\Dcal)\vvec_G=\Fvec/s$ yields $\tan\theta_1=-g/(\alpha d_2)$ and $\tan\theta_2=-g/(\alpha d_1)$, proving \eqref{eq:thm3_hall}. For $Q=0$ ($g=0$), $\bar{\Pvec}_{\mathrm{top}}=\mathbf{0}$ on $\R^2\times(-h/2,h/2)$ with bounded dipole, together with $\lim_{T\to\infty}\Delta(\Ecal_{\mathrm{int}}^{\mathrm{ex}}+\Ecal_Z^{\mathrm{ex}})/T=0$, forces $\bar{D}_t=0$ under pure adiabatic STT, and rigid motion has zero Magnus deflection along principal axes.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:switching}: 3D Switching Speed Limits}
+\label{sec:thm4}
+
+\begin{proof}[Proof of Theorem~\ref{thm:switching}]
+\textbf{Step 1 (Parts (a)--(b) and escape bound \eqref{eq:thm4_escape}).} Arc length $\int_0^T|\partial_t\m|\dd t \ge d_{S^2}(\m(\xvec,0),\m(\xvec,T))$, Cauchy--Schwarz in $t$, and Jensen on $\Omega$ yield \eqref{eq:thm4_diss}. Dotting \eqref{eq:llg} with $\zhat$ gives $V\dot{M}(t)=\frac{1}{s}\tau_\phi^{\mathrm{tot}}(t)+\alpha\int_\Omega(\zhat\times\m)\cdot\partial_t\m\dd^3x$; applying Lemma~\ref{lem:gram_schur}(2) to $\evec_1=\zhat\times\m$ and $\etavec=\partial_t\m$ with Jensen $\int_\Omega(1-m_z^2)\le V(1-M^2)$ proves \eqref{eq:thm4_escape}. Setting $\tau_\phi^{\mathrm{tot}}\equiv 0$, integrating $\alpha s D_t$ over $[0,T]$ with $\Delta\Ecal_{\mathrm{int}}\ge 0$, applying Cauchy--Schwarz in $t$ to $\int_0^T H_z\dot{M}\dd t$ via $|\dot{M}|/\sqrt{1-M^2}=|\dot{\Theta}|$ (regularized at $|M|=1$ via $\Theta_\epsilon(t):=\arccos(M(t)/(1+\epsilon))$ as $\epsilon\to 0^+$, since $|\dot{\Theta}_\epsilon|\le|\dot{M}|/\sqrt{1-M^2}\le\sqrt{D_t/V}\in L^2(0,T)$ establishes absolute continuity of $\Theta$), and noting $1-M^2\le 1$ yields \eqref{eq:thm4_axial_energy}--\eqref{eq:thm4_axial_rms}. Direct substitution of $\mu_0 H_z(t)=\mp\frac{1+\alpha^2}{\alpha\gamma_e}\frac{\pi-2\theta_0}{T\sin\Theta(t)}$ (negative for increasing $\Theta$, positive for decreasing $\Theta$) into uniform $K_u=0$ LLG verifies exact saturation of the weighted bound in \eqref{eq:thm4_axial_energy} on $[\theta_0,\pi-\theta_0]$.
+
+\textbf{Step 2 (Universal dissipative floor, 3D spin-$U(1)$ arbitrary-vector floor \eqref{eq:thm4_sunwang}, and triaxial separation \eqref{eq:thm4_triaxial}).}
+Dotting Lemma~\ref{lem:force_form}(1) with $\partial_t\m$, integrating over $\Omega\times[0,T]$ with $\Delta\Ecal_{\mathrm{int}}\ge 0$, and applying Cauchy--Schwarz on $\Omega\times[0,T]$ yields $\alpha^2\int_0^T D_t\dd t \le \gamma_0^2\int_0^T\|\Hvec_a\|_{L^2(\Omega)}^2\dd t$. Combining this with \eqref{eq:thm4_diss} gives $(\mu_0 H_a)_{\mathrm{rms}}T \ge \frac{\alpha}{\gamma_e}\langle d_{S^2}\rangle_\Omega$; combining it instead with the first term of \eqref{eq:thm4_escape}, $D_t \ge \frac{V\dot{M}^2}{1-M^2} = V\dot{\Theta}^2$, and Cauchy--Schwarz in $t$ gives $(\mu_0 H_a)_{\mathrm{rms}}T \ge \frac{\alpha}{\gamma_e}\Delta\Theta$.
+
+Now let $\Ecal_{\mathrm{int}}$ be any spin-$U(1)$-invariant internal energy on a bounded 3D magnet $\Omega$ ($\tau_\phi[\m]\equiv 0$) with $\Delta\Ecal_{\mathrm{int}}\ge 0$, and let $\Hvec_a(\xvec,t)$ be any space-time vector drive. Set $\pvec:=\partial_t\m$, $\mathbf{h}:=\gamma_0\Hvec_{\mathrm{int}}^\perp$, and $\etavec:=\zhat\times\m$ in $L^2(\Omega;T_{\m}S^2)$. Spin-$U(1)$ invariance gives $\langle\mathbf{h},\etavec\rangle_{L^2(\Omega)} = -\frac{\gamma_0}{\mu_0 M_s}\tau_\phi[\m] = 0$. From Lemma~\ref{lem:force_form}(1), $\gamma_0\Hvec_a^\perp = J\pvec - \mathbf{h} + \alpha\pvec$. Expanding the $L^2(\Omega)$ norm using $\langle J\pvec,\pvec\rangle_{L^2(\Omega)}=0$ and $-\langle\mathbf{h},\pvec\rangle_{L^2(\Omega)} = \frac{1}{s}\frac{\dd}{\dd t}\Ecal_{\mathrm{int}}$ yields
+\begin{equation}
+\gamma_0^2\|\Hvec_a\|_{L^2(\Omega)}^2 \ge \gamma_0^2\|\Hvec_a^\perp\|_{L^2(\Omega)}^2 = \|J\pvec - \mathbf{h}\|_{L^2(\Omega)}^2 + \alpha^2 D_t + \frac{2\alpha}{s}\frac{\dd}{\dd t}\Ecal_{\mathrm{int}}.
+\label{eq:thm4_3du1_expand}
+\end{equation}
+Because $\langle\mathbf{h},\etavec\rangle_{L^2(\Omega)}=0$, $\langle J\pvec,\etavec\rangle_{L^2(\Omega)} = -\langle\pvec,\zhat-m_z\m\rangle_{L^2(\Omega)} = -V\dot{M}$, and $\|\etavec\|_{L^2(\Omega)}^2 = \int_\Omega(1-m_z^2)\dd^3x \le V(1-M^2)$ (note that if $\|\etavec\|_{L^2(\Omega)}=0$ while $|M|<1$, which can occur on a disconnected domain with $\m=\pm\zhat$ on each component, then $\partial_t m_z=0$ a.e.\ so $\dot{M}=\tau_\phi^{\mathrm{tot}}=0$ and both \eqref{eq:thm4_escape} and the bound below hold trivially without dividing by $\|\etavec\|_{L^2(\Omega)}^2$), projecting onto $\etavec$ via Cauchy--Schwarz bounds $\|J\pvec-\mathbf{h}\|_{L^2(\Omega)}^2 \ge \frac{V\dot{M}^2}{1-M^2}$ alongside $D_t \ge \frac{V\dot{M}^2}{1-M^2}$ from \eqref{eq:thm4_escape}. Hence
+\begin{equation}
+\gamma_0^2\|\Hvec_a\|_{L^2(\Omega)}^2 \ge (1+\alpha^2)\frac{V\dot{M}^2}{1-M^2} + \frac{2\alpha}{s}\frac{\dd}{\dd t}\Ecal_{\mathrm{int}} = (1+\alpha^2)V\dot{\Theta}^2 + \frac{2\alpha}{s}\frac{\dd}{\dd t}\Ecal_{\mathrm{int}}.
+\end{equation}
+Integrating over $[0,T]$ with $\Delta\Ecal_{\mathrm{int}}\ge 0$ and applying Cauchy--Schwarz in $t$ proves \eqref{eq:thm4_sunwang} for every 3D inhomogeneous spin-$U(1)$-invariant magnet (specializing to uniform axisymmetric macrospins $\Ecal_{\mathrm{int}}(\m)=Ve(\theta)$ recovers an integrated RMS consequence of~\cite{sun2006}, Eq.~(5), which retains an additional anisotropy-dependent term). At $K_u=0$ (uniform exchange-only, zero stray field), along $\m(t)=(0,\sin\theta(t),-\cos\theta(t))$ with $\hat{\evec}_\theta(t):=(0,\cos\theta(t),\sin\theta(t))$ ($\m\times\hat{\evec}_\theta=\xhat$), choosing the Sun--Wang co-moving field $\Hvec_a(t)=\pm\frac{H_\perp}{\sqrt{1+\alpha^2}}(\xhat+\alpha\hat{\evec}_\theta(t))$ ($+$ for $\dot{\theta}=+\pi/T$, $-$ for $\dot{\theta}=-\pi/T$) gives $|\dot{\theta}|=\frac{\gamma_0 H_\perp}{\sqrt{1+\alpha^2}}$ and exact equality $(\mu_0 H_\perp)T=\frac{\sqrt{1+\alpha^2}}{\gamma_e}\pi$.
+
+Finally, for the uniformly magnetized triaxial ellipsoid ($N=\operatorname{diag}(N_x,N_y,N_z)$, $K_u=0$) along $\m(t)=\sin(\pi t/T)\frac{\xhat+\yhat}{\sqrt{2}}-\cos(\pi t/T)\zhat$ with $\Hvec_a(t)=\gamma_0^{-1}(\m\times\dot{\m}+\alpha\dot{\m})+M_s(N\m)^\perp$, direct substitution confirms \eqref{eq:llg} identically and $\Delta\Ecal_{\mathrm{int}} = \frac{1}{2}\mu_0 M_s^2 V(N_z-N_z)=0$. Expanding $|\Hvec_a(t)|^2$ using $\dot{\m}\cdot(N\m)^\perp = \frac{\dd}{\dd t}(\frac{1}{2}\m^T N\m)$ (whose integral vanishes) and $(\m\times\dot{\m})\cdot(N\m)^\perp = -\frac{\pi}{2T}(N_y-N_x)\sin(\pi t/T)$ (whose integral over $[0,T]$ is $-(N_y-N_x)$, so the cross term $\frac{2}{T}\int_0^T \gamma_0^{-1}(\m\times\dot{\m})\cdot M_s(N\m)^\perp\dd t$ equals $-\frac{2M_s}{\gamma_0 T}(N_y-N_x)$) while $\frac{1}{T}\int_0^T|(N\m)^\perp|^2\dd t = \frac{1}{8}[(N_y-N_x)^2+(\frac{N_x+N_y}{2}-N_z)^2]$ yields \eqref{eq:thm4_triaxial} and, for $\Delta\Theta>0$, establishes \eqref{eq:thm4_hierarchy}.
+\end{proof}
+
+\begin{remark}[Intrinsic 3D stray-field symmetry breaking]
+\label{rem:vortex_escape}
+In a bounded 3D magnet with nonlocal stray field $\Ecal_d$, global spin rotation $R_z(\phi)$ maps a divergence-free vortex texture ($\m_\perp\parallel\hat{\boldsymbol{\phi}}$) to a charged monopole texture ($\m_\perp\parallel\hat{\mathbf{r}}$), demonstrating that $\Ecal_d$ is \emph{not} globally spin-$U(1)$-invariant ($\tau_\phi^{\mathrm{demag}}\not\equiv 0$ as a functional) even in an axisymmetric cylinder or sphere. Note that at an exact $z$-independent reflection-symmetric vortex itself, $\tau_\phi^{\mathrm{demag}}=0$ instantaneously; rather, broken global spin-$U(1)$ symmetry removes the hypothesis of Theorem~\ref{thm:switching}(c)(iii), so non-axisymmetric or nonlocal 3D textures \emph{can} generate nonzero internal azimuthal torques $\tau_\phi^{\mathrm{demag}}$ entering \eqref{eq:thm4_escape} (whose sign and whether they assist or oppose reversal depend on the pathway).
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:ferri}: Two-Sublattice Ferrimagnetic Compensation}
+\label{sec:thm5}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ferri}]
+\textbf{Step 1 (Weighted mobility floor \eqref{eq:thm5_mob}).} Testing the coupled weak natural-BC pairing \eqref{eq:thm5_weak_natbc} at $(\partial_x\m_1,\partial_x\m_2)\in H^1(\Omega)^2$ via the $x$-translation difference-quotient argument of Lemma~\ref{lem:noether} eliminates the internal-energy variation; dotting \eqref{eq:thm5_llg} ($a=1,2$) with $-\partial_x\m_a$, summing, and integrating over $\Omega$ therefore gives $(s_1 P_1+s_2 P_2)+(\alpha_1 s_1 C_1+\alpha_2 s_2 C_2)=\Fcal_z$. Likewise, testing \eqref{eq:thm5_weak_natbc} at $(\partial_t\m_1,\partial_t\m_2)\in H^1(\Omega)^2$ justifies the coupled energy chain rule $\sum_{a=1}^2\int_\Omega(\delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}/\delta\m_a)^\perp\cdot\partial_t\m_a\dd^3x = \frac{\dd}{\dd t}\Ecal_{\mathrm{int}}^{\mathrm{ex}}[\m_1(t),\m_2(t)]$ a.e., so dotting \eqref{eq:thm5_llg} with $\partial_t\m_a$, summing, and time-averaging ($\Delta\Ecal_{\mathrm{int}}^{\mathrm{ex}}/T\to 0$, $\bar{v}_1=\bar{v}_2=\bar{v}$) gives $\alpha_1 s_1\bar{D}_{t,1}+\alpha_2 s_2\bar{D}_{t,2}=\Fcal_z\bar{v}$. Equipping $\Hcal_{12} := L^2(\Omega\times[0,T];T_{\m_1}S^2)\oplus L^2(\Omega\times[0,T];T_{\m_2}S^2)$ with $\alpha_1 s_1\langle\cdot,\cdot\rangle_1 + \alpha_2 s_2\langle\cdot,\cdot\rangle_2$ and applying Bessel's inequality~\cite{rudin1987} to the orthogonal pair $\mathbf{U}=(-\partial_x\m_1,-\partial_x\m_2)$, $\mathbf{V}=(\alpha_1^{-1}J_1(-\partial_x\m_1),\alpha_2^{-1}J_2(-\partial_x\m_2))$ and $\mathbf{W}=(\partial_t\m_1,\partial_t\m_2)$ gives $\frac{(\Fcal_z-\bar{P}_{\mathrm{net}})^2}{\Dcal_\alpha} + \frac{\bar{P}_{\mathrm{net}}^2}{\Dcal_{1/\alpha}} \le \Fcal_z\bar{v}$; completing the square proves \eqref{eq:thm5_mob}.
+
+\textbf{Step 2 (Canting decomposition \eqref{eq:thm5_canting}--\eqref{eq:thm5_canting_bound} and $U(1)$ balance \eqref{eq:thm5_u1}).} Substituting $\m_1=\n+\lv$ and $\m_2=-\n+\lv$ into $P_1+P_2$ cancels all terms odd in $\n$ identically, yielding \eqref{eq:thm5_canting}; applying $|\mathbf{a}\cdot(\mathbf{b}\times\mathbf{c})|\le|\mathbf{a}||\mathbf{b}||\mathbf{c}|$, $|\n|\le 1$, and Cauchy--Schwarz on $L^2(\Omega)$ gives \eqref{eq:thm5_canting_bound}. Dotting the Gilbert form of \eqref{eq:thm5_llg} with $\zhat$, summing over $a=1,2$, integrating over $\Omega$, and time-averaging yields \eqref{eq:thm5_u1} (with $SO(3)$-invariant $J_{\mathrm{AF}}(1+\m_1\cdot\m_2)$ contributing zero to $\tau_\phi$).
+
+\textbf{Step 3 (Exact spatially homogeneous undamped exchange-only dispersion \eqref{eq:thm5_disp} and conservative reduced $\sigma$-model Lorentz contraction \eqref{eq:thm5_pohozaev}).} With spatially constant (homogeneous) $s_1=s_2=s>0$, $A_{11}=A_{22}=A>0$, $|A_{12}|<A$, and $J_{\mathrm{AF}}>0$, linearizing exchange-only undamped \eqref{eq:thm5_llg} around $\m_1=+\zhat, \m_2=-\zhat$ on plane waves $e^{i(kx-\omega t)}$ yields the $2\times 2$ secular matrix $\bigl(\begin{smallmatrix} -(2Ak^2+J_{\mathrm{AF}}) & -(J_{\mathrm{AF}}+2A_{12}k^2) \\ J_{\mathrm{AF}}+2A_{12}k^2 & 2Ak^2+J_{\mathrm{AF}} \end{smallmatrix}\bigr)$, whose eigenvalues satisfy $s^2\omega^2 = 2A_{\mathrm{eff}}k^2(J_{\mathrm{AF}}+\frac{1}{2}A_+ k^2)$, proving \eqref{eq:thm5_disp} (spatially constant uniaxial $K(1-m_{a,z}^2)$ per sublattice, with $K_{\mathrm{eff}}:=2K>0$, shifts the diagonal by $\mp 2K$, giving $s\omega(0)=\sqrt{4K(J_{\mathrm{AF}}+K)}$). Separately, for the spatially homogeneous conservative unit-vector ($\n:\Omega\to S^2$) reduced $\sigma$-model traveling-wave action $\mathcal{L}_{\mathrm{trav}}[\n] = -\int_\Omega[A_{\mathrm{eff}}(1-v^2/c_{\mathrm{sw}}^2)|\partial_x\n|^2 + A_{\mathrm{eff}}|\nabla_{y,z}\n|^2 + K_{\mathrm{eff}}(1-n_z^2)]\dd^3x$ (with constant $A_{\mathrm{eff}}, c_{\mathrm{sw}}, K_{\mathrm{eff}}>0$, motivated heuristically by eliminating $\lv\approx\frac{s}{2J_{\mathrm{AF}}}(\partial_t\n\times\n)$ at long wavelengths), stationarity under longitudinal rescaling $\n_\lambda(x,y,z):=\n(\lambda x,y,z)$ at $\lambda=1$ (valid under Neumann BCs on $z=\pm h/2$, periodicity in $y$, and the stated finite-energy inner-variation regularity) yields \eqref{eq:thm5_pohozaev}, forcing $1-v^2/c_{\mathrm{sw}}^2 > 0$ (i.e., $|v|<c_{\mathrm{sw}}$), and the Lorentz coordinate map $\xi=\gamma_v x$ ($\gamma_v=(1-v^2/c_{\mathrm{sw}}^2)^{-1/2}$) sends $\mathcal{L}_{\mathrm{trav}}[\n]$ to $-\gamma_v^{-1}\Ecal_{\mathrm{stat}}[\tilde{\n}]$, proving $\Delta(v)=\Delta_0\sqrt{1-v^2/c_{\mathrm{sw}}^2}$~\cite{kim2014}.
+\end{proof}
+
+\section{GPU Micromagnetic Simulations and Experimental Benchmarks}
+\label{sec:numerics}
+
+\subsection{Direct Double-Precision GPU Micromagnetic Simulations}
+\label{sec:gpu}
+To test Theorems~\ref{thm:mobility}--\ref{thm:ferri} directly against the nonlinear LLG PDE without collective-coordinate reductions---while explicitly distinguishing directly verified finite-time/instantaneous PDE inequalities from illustrative finite-window or reduced-model comparisons---we solved \eqref{eq:llg} and \eqref{eq:thm5_llg} in double precision (\texttt{float64}) on a GPU across four tailored simulation suites (Table~\ref{tab:gpu}), matching each suite's geometry and magnetostatic kernel to the corresponding theorem: (i) laterally periodic-$y$ thickness-averaged single-layer strips ($96\times 8\times 1$, film thickness $h = \Delta z = 0.35$, cell size $\Delta x = \Delta y = 0.35 = 0.495\Delta_0$ with $A=0.5, K_u=1.0, \Delta_0=\sqrt{A/K_u}=\sqrt{0.5}$, transversely uniform initialization and forcing, thus testing thickness-averaged dynamics rather than general $k_y\neq 0$ or $z$-resolved evolution) using an exact closed-form infinite-$y$ slab Newell kernel~\cite{newell1993} for the $k_y=0$ mode, a 65-image ($-32,\dots,+32$) truncated periodic-$y$ Newell FFT for $k_y\neq 0$, cell-center analytical semi-infinite $x$-tail field evaluation (distinct from the cell-averaged interior Newell kernel), exact affine-boundary discrete exchange energy $-A\sum\m\cdot(L(\m)+L(\mathbf{0}))$, and in Suite~1c variationally exact affine-ghost discrete iDMI energy $-2D\sum[m_x(G_x m_z+b_z)+m_y G_y m_z]\dd V$ (zero boundary discrepancy on uniform $+\zhat$ and $< 1.8\times 10^{-12}$ random-field finite-difference variational error) in Suites~1a ($\Delta t = 0.018$) and 1c ($\Delta t = 0.012$) (plus an infinite-in-$y$ slab Newell kernel for the thick in-plane check and Suite~1b); (ii) periodic 2D chiral films without stray fields ($96\times 96$, $L=24.0$, $A=1.0, K_u=1.0, D=1.15$, SOT effective fields $0.03$ circular / $0.025$ elliptical, AC amplitude $0.08$, $\Delta t=0.004$ for circular/obstacle/breathing/skyrmionium runs and $\Delta t=0.003$ for elliptical runs with anisotropic exchange and DMI factor $2.2$, with per-run burn-in lengths of $1{,}200$ steps for circular STT, obstacle-deflected STT, and the unpinned $Q=1$ STT control, $4{,}500$ steps for circular SOT, $5{,}236$ steps [two AC periods] for AC breathing, $6{,}000$ steps for elliptical SOT, and $8{,}500$ steps for the $Q=0$ skyrmionium) in Suite~2; (iii) a 3D cylindrical nanodisk ($12\times 12\times 6$) comparing spin-$U(1)$-symmetric local-demag axial drives against full 3D Newell-demag transverse drives in Suite~3, augmented by high-precision macrospin quadrature and trajectory verification (Suite~3b) contrasting axisymmetric uniaxial ($K_u\in\{0,0.5,2.0\}$) and triaxial-ellipsoid ($K_u=0$) reversals with full 3D rotating azimuth $\phi(t)$; and (iv) a 1D coupled two-sublattice ferrimagnet ($N=240$, $\Delta x = 0.1333$, $\Delta t = 0.002$, $A_1=A_2=0.5$, $A_{12}=0$, easy-axis $K_1=K_2=0.5$, local hard-axis $K_\perp=0.4$, $J_{\mathrm{AF}}=25$, $\alpha_1=\alpha_2=0.05$, $\gamma_2/\gamma_1=1.40$, exact affine-boundary exchange energy) in Suite~4. Dynamic runs use fourth-order Runge--Kutta stepping with unit-sphere renormalization, while Suite~1b relaxes thick-film N\'eel-cap walls to the explicit torque residual criterion $\max|\m\times\Hvec_{\mathrm{eff}}| < 10^{-5}$. All finite-time domain-wall and ferrimagnet runs record signed $\Delta\Ecal_{\mathrm{int}} = \Ecal_{\mathrm{int}}(T)-\Ecal_{\mathrm{int}}(0)$ and test both the exact finite-time power balance and the finite-time inequality \eqref{eq:thm1_field_finite} (finite-time power residuals normalized to dissipated power $\alpha s D_t$ are $\le 0.000050\%$ across all 36 dynamic runs in Suites~1a, 1c, and~4---or $\le 0.000076\%$ normalized to Zeeman work; discrete-grid spatial Noether residuals $\le 0.199\%$ and finite-difference gradient tolerances $\le 0.40\%$ at $\Delta x = 0.495\Delta_0$ and $\le 0.037\%$ in Suite~4; all summary inequality bounds below are rounded conservatively):
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Suite 1a--c: Periodic-$y$ 3D nonlocal Walker dynamics, thick-film surface twist, and chiral iDMI (Theorems~\ref{thm:mobility}(b) \& \ref{thm:walker}(a--e); Fig.~\ref{fig:walker}).}
+In the laterally periodic-$y$ single-layer 3D PMA film ($96\times 8\times 1$, $h=0.35$, $\Delta x = 0.495\Delta_0$, $\Delta t = 0.018$, $\alpha=0.25$; using identical every-step trapezoidal accumulation for all core and decomposed torque integrals) driven across ten fields $H_z/M_s \in [0.005, 0.500]$ (Fig.~\ref{fig:walker}(a)), the signed finite-time power balance closes to $\le 0.000007\%$ and discrete Noether residuals stay $\le 0.187\%$ across all ten runs. The two lowest fields ($H_z/M_s = 0.005, 0.008$, measurement window $T_{\mathrm{meas}}=7.2$) settle into steady sub-Walker translation ($|P_{\mathrm{top}}/\Fcal_z|\le 4.0\times 10^{-4}$, $\Delta\phi < 2\times 10^{-5}\;\mathrm{rad}$), climbing linearly to the highest sampled sub-Walker velocity $v_T = 0.03031$ ($v_T/\Delta_0 = 0.04286$ at $H_z/M_s=0.008$). All eight higher fields ($H_z/M_s \in [0.015, 0.500]$, windows $T_{\mathrm{meas}} \in [13.68, 574.20]$) are integrated over a measured $2\pi$ azimuthal precession cycle ($\Delta\phi = P_{\mathrm{top}} T_{\mathrm{meas}}/(2|S|) \in [6.27, 6.43]\;\mathrm{rad}$ in every run; adaptive stopping captures one measured cycle rather than proving multi-cycle convergence), exhibiting a Walker-breakdown velocity drop from $0.03031$ ($0.008$) down to $0.01534$ ($0.015$) and trough $0.01245$ ($0.035$) before high-field precessional rebound ($0.11229$, $v_T/\Delta_0=0.15880$ at $0.500$). Across all ten runs, $v_{\mathrm{corr},T}/v_{\mathrm{LB},1} \ge 0.9963$ (the two steady runs sit within $0.37\%$ discrete-grid tolerance at $[0.99632, 0.99639]$, while all eight precessing runs satisfy $v_{\mathrm{corr},T}/v_{\mathrm{LB},1} \in [1.0022, 2.5184]$), the finite-time quadratic ratio (reconstructed directly from the signed total torque $\tau_\phi^{\mathrm{tot}}/(2|S|s)$ to $<10^{-8}$) satisfies $\le 0.9997$, the exact finite-time envelope ratio (computed via Theorem~\ref{thm:walker}(a)'s exact root test $r_1^+\le v_\tau^{\max}$) satisfies $v_T/v_{\mathrm{env}}^{\mathrm{fin}} \le 0.9997$ (saturating in $[0.9993, 0.9997]$ in the steady regime and staying in $[0.064, 0.270]$ above breakdown), $|\tau_\phi^{\mathrm{demag,I}}|/(\frac{1}{2}\mu_0 M_s^2|S|W_\perp) \le 0.0640$ (satisfying $|\tau_\phi^{\mathrm{tot}}/(2|S|s)| = |\tau_\phi^{\mathrm{demag,I}}|/(2|S|s)$ to $< 10^{-16}$ under the common every-step trapezoidal quadrature), $\tau_\phi^{\mathrm{demag,II}} = 0$ identically (single-layer $z$-averaged film), the Modica--Mortola product satisfies $\ge 0.9967$ (with all ten dynamic runs slightly below $1$ by $\le 0.33\%$ at $\Delta x=0.495\Delta_0$), and the $U(1)$ azimuthal balance closes to $\le 9.7\times 10^{-15}$. Because of this $\le 0.37\%$ finite-difference discretization deficit at $\Delta x = 0.495\Delta_0$, the two steady Suite~1a runs exhibit slightly crossed numerical endpoints ($v_{\mathrm{LB},1}+\delta_T = 0.01902, 0.03042$ vs.\ $v_{\mathrm{env}}^{\mathrm{fin}} = 0.01896, 0.03033$, and three Suite~1c runs likewise cross under the demag-only envelope, noting that the demag-only envelope cap $0.25 W_\perp$ omits DMI torque and is therefore not a ceiling when $D\neq 0$; the shaded guide band in Fig.~\ref{fig:walker}(a) is clipped at the upper envelope for visual clarity where the numerical endpoints cross by at most $0.37\%$, and establishing asymptotic mesh convergence would require a multi-$\Delta x$ refinement study). An independent static check on a thick asymmetrically $z$-twisted in-plane easy-axis ($\yhat$) slab ($128\times 24$, $h/\Delta=6.72$, $y$-uniform $m_y$) confirms $\tau_\phi^{\mathrm{demag,II}}=0$ identically and $|\tau_\phi^{\mathrm{demag,I}}|/(\frac{1}{2}\mu_0 M_s^2|S|W_\perp)\le 4.1\times 10^{-14}$ (here the test profile has $m_x = \sech(x)\sin(\mathrm{twist}(z))$ odd in $z$ and $m_z = \sech(x)\cos(\mathrm{twist}(z))$ even in $z$---both even in $x$---so $\tau_\phi^{\mathrm{demag,I}}$ vanishes by thickness reflection $z\mapsto -z$; this verifies symmetry/quadrature consistency rather than stressing the $1/2$ ceiling).
+
+In Suite~1b (Fig.~\ref{fig:walker}(b)), sweeping an infinite-in-$y$ PMA slab across $h/\Delta \in \{1,2,4,8,16,32\}$ (up to $128\times 96$ cells, where $h/\Delta$ is defined using the canonical wall width $\Delta = 1.0$, while the relaxed walls evolve under $A=0.5, K_u=1.0$ with bare Bloch width $\Delta_0=\sqrt{0.5}\approx 0.707$) confirms that a uniform-width odd-in-$z$ twisted wall drives $|\tau_\phi^{\mathrm{demag,II}}|/(\mu_0 M_s^2|S|W_\perp)$ monotonically from $0.1532$ ($h/\Delta=1$) past $0.500$ to $0.6297$ ($h/\Delta=32$), approaching $\ln 2 \approx 0.69315$ while obeying Theorem~\ref{thm:walker}(c)'s interior-$L^2(\Omega)$ bound (ratio $\le 0.893$). Relaxing 3D stray-field-induced N\'eel-cap walls to $\max|\m\times\Hvec_{\mathrm{eff}}| < 10^{-5}$ (converging in $700$--$3{,}300$ steps with final residual $\le 9.68\times 10^{-6}$) and rotating azimuthally by $\pi/2$ produces $|\tau_\phi^{\mathrm{demag,II}}|/(\mu_0 M_s^2|S|W_\perp) = 0.9464 > \ln 2$ at $h/\Delta=32$, remaining strictly below its own Theorem~\ref{thm:walker}(c) bound ($1.1354$; ratio $\le 0.8336$ across all six thicknesses).
+
+In Suite~1c, sweeping interfacial DMI $D \in [0, 0.52]$ in the periodic-$y$ $96\times 8\times 1$ film ($\Delta t = 0.012$, $T_{\mathrm{meas}}\in[4.8, 112.8]$) with variationally exact affine-ghost discrete DMI energy at $H_z/M_s \in \{0.06, 0.25\}$ closes the signed finite-time power balance to $\le 0.000050\%$ and discrete Noether residuals to $\le 0.199\%$ across all ten runs while boosting mean velocity $14.16\times$ at $H_z/M_s=0.06$ ($0.01606\to 0.22734$, finite-time corrected $14.16\times$) and $4.95\times$ at $H_z/M_s=0.25$ ($0.05654\to 0.27968$, finite-time corrected $7.59\times$ from $0.05638\to 0.42812$; note that the $H_z/M_s=0.25$, $D=0.45, 0.52$ runs integrate partial precession cycles of $\Delta\phi=4.53, 4.24\;\mathrm{rad}$ with $\Delta\Ecal_{\mathrm{int}}=-1.16, -1.75$, explaining the difference between raw and energy-corrected boosts, while the $H_z/M_s=0.06$, $D=0.15, 0.30$ runs advance only $0.21$ and $0.006\;\mathrm{rad}$). Across all ten runs, $v_{\mathrm{corr},T}/v_{\mathrm{LB},1} \ge 0.9960$ ($4/10$ runs fall below $1$ by $\le 0.40\%$ discrete-grid tolerance at $\Delta x=0.495\Delta_0$; $7/10$ runs have Modica--Mortola product $<1$), the finite-time quadratic law (reconstructed directly from the signed total torque $\tau_\phi^{\mathrm{tot}}/(2|S|s)$ to $< 10^{-8}$, with common every-step trapezoidal quadrature satisfying $|(\tau_\phi^{\mathrm{tot}}-\tau_\phi^{\mathrm{DMI}})/(2|S|s)| = |\tau_\phi^{\mathrm{demag,I}}|/(2|S|s)$ to $< 10^{-15}$ across all runs) obeys $\le 0.9984$, the bulk DMI torque obeys Theorem~\ref{thm:walker}(d)'s 3D $L^2$ bound with ratio $\le 0.9048 \le 1$, and $U(1)$ balance closes to $\le 3.1\times 10^{-15}$.
+
+\item \textbf{Suite 2: Deforming, elliptical, breathing, and obstacle-deflected skyrmions plus $Q=1$ vs.\ $Q=0$ ($\beta\neq\alpha$) STT comparison (Theorem~\ref{thm:skyrmion}(b) directly tested; \ref{thm:skyrmion}(d) near-rigid comparison; \ref{thm:skyrmion}(c) finite-window diagnostics; Fig.~\ref{fig:skyrmion}).}
+Across ten $96\times 96$ periodic 2D chiral-film simulations ($T_{\mathrm{meas}}=2.0$ for circular/obstacle/skyrmionium runs, $1.5$ for elliptical runs with anisotropic exchange/DMI factor $2.2$, and one exact AC period $T_{\mathrm{meas}}=2\pi/0.6 = 10.4720$ for AC breathing; note that Theorem~\ref{thm:skyrmion}(a)'s topological continuity identity holds analytically; Suite~2 evaluates the unfolded velocity definition $\vvec_G = \frac{1}{4\pi Q}(P_y,-P_x)$ alongside circular centroid velocities) using explicitly tangent-projected discrete STT derivatives and spatial gradients on $T_{\m}S^2$ (guaranteeing exact discrete tangency $\max|\m\cdot\partial_t\m| \le 1.67\times 10^{-16}$ and closing the static Zeeman endpoint-versus-power identity $|(\langle P_{\mathrm{Zeeman}}\rangle_T - \langle P_{\mathrm{Zeeman,AC}}\rangle_T) + \Delta\Ecal_Z/T| \le 7.39\times 10^{-8}$ [relative $\le 2.7\times 10^{-6}$] across all ten runs) and recording explicit drive and stabilization parameters ($u_x$, $h_{z,\mathrm{stab}}$, pinning amplitude $A_{\mathrm{pin}}$), $\max|\m\cdot\partial_t\m|$, and full sufficient statistics ($C_a,P_a,j_{\mathrm{top},a}=\frac{1}{4\pi}(P_y,-P_x),\Dcal,D_t,Q_{\mathrm{num}}$, unfolded $\vvec_G$ on the nine $Q\neq 0$ runs and undefined on the $Q=0$ run where $\frac{1}{hQ}\int\jvec_{\mathrm{top}}$ is undefined, separated internal-plus-pinning $\Delta(\Ecal_{\mathrm{int}}+\Ecal_{\mathrm{pin}})$ [equal to $\Delta\Ecal_{\mathrm{int}}$ on all nine unpinned runs] and Zeeman $\Delta\Ecal_Z$, $\langle P_{\mathrm{Zeeman}}\rangle_T$, $\langle P_{\mathrm{Zeeman,AC}}\rangle_T$, and centroid plus $Q\neq 0$ unfolded Hall tangents), all nine $Q\neq 0$ runs directly satisfy the Belavin--Polyakov bound with $\sqrt{\det\Dcal}/(4\pi|Q_{\mathrm{num}}|h) \ge 1.1823$ ($\ge 1.1800$ using integer $Q=1$), and all ten runs directly satisfy the $3\times 3$ Hermitian Gram--Schur inequality \eqref{eq:thm3_schur} with $D_t/(\wvec^*G^{-1}\wvec) \ge 1.000045$ using $Q_{\mathrm{num}}$ ($\ge 1.000028$ using integer $Q=1$; independently reconstructed from raw integrals to $< 10^{-14}$, saturating within $0.05\%$ in converged SOT runs, $[1.00015, 1.00750]$ in $\beta=0$ circular STT, $1.03466$ in the unpinned $\beta=0.1, Q=1$ control, $1.01181$ under obstacle deflection, and $37.09$ over a full AC breathing cycle). Regarding Theorem~\ref{thm:skyrmion}(c)'s long-time adiabatic-STT ellipse \eqref{eq:thm3_ellipse} (which requires $\Delta(\Ecal_{\mathrm{int}}^{\mathrm{ex}}+\Ecal_Z^{\mathrm{ex}})/T \to 0$ as $T\to\infty$), our short finite-window ($T=2.0$) pure adiabatic STT runs retain nonzero transient total excess-energy release $\Delta(\Ecal_{\mathrm{int}}+\Ecal_Z)/T = -1.17\times 10^{-3}, -5.58\times 10^{-4}, -1.43\times 10^{-4} < 0$ for $\alpha = 0.15, 0.25, 0.40$ (yielding positive finite-window ellipse LHS values $+0.08171, +0.06722, +0.03161$ evaluated with $Q_{\mathrm{num}}$---with discrete force-balance residuals contributing alongside the finite energy-release rate, e.g.\ at $\alpha=0.40$---rather than testing the $T\to\infty$ asymptotic ellipse); likewise, across all nine static-field runs, the AC Zeeman power vanishes by construction ($\langle P_{\mathrm{Zeeman,AC}}\rangle_T = 0$, versus $0.09425$ on the exact-period AC breathing run), while the total finite-window Zeeman power $|\langle P_{\mathrm{Zeeman}}\rangle_T|$ equals $0.0000$ ($Q=0$ skyrmionium, whose unpinned total excess-energy rate is $1.81\times 10^{-3}$), $4.15\times 10^{-4}$--$4.16\times 10^{-4}$ (elliptical SOT), $1.655\times 10^{-3}$ (circular SOT), and on the five finite-window ($T=2.0$) $Q=1$ STT transient runs $4.50\times 10^{-3}$ ($\alpha=0.40$), $0.02743$ ($\alpha=0.25$), $0.04075$ (unpinned $\beta=0.1, Q=1$ control), $0.05924$ ($\alpha=0.15$), and $0.06461$ (obstacle STT, where $|\Delta(\Ecal_{\mathrm{int}}+\Ecal_{\mathrm{pin}}+\Ecal_Z)|/T = 0.1413$, compared to $\le 1.17\times 10^{-3}$ on unpinned $Q=1$ STT where $\Delta\Ecal_{\mathrm{int}}$ and $\Delta\Ecal_Z$ nearly cancel). For the strongly elliptical skyrmion at $\alpha=0.2$ ($1/\alpha=5.00$, modeled with anisotropic exchange and DMI factor $2.2$---covered by Theorem~\ref{thm:skyrmion} via translation invariance though distinct from isotropic \eqref{eq:eint}--\eqref{eq:dmi_dens}, representing an exact area-preserving rescaling $x\to\sqrt{a}\,x, y\to y/\sqrt{a}$ of the circular energy so that $\det\Dcal=230.2$ vs.\ $231.1$ and $|\tan\theta_y|\approx 2.2\times 4.127$ serve as a consistency check of the determinant law---providing a \emph{near-rigid} comparison with tiny non-rigid residuals $(D_t - 2\vvec_G^T\Cvec + \vvec_G^T\Dcal\vvec_G)/D_t = 1.07\times 10^{-4}$ and $4.57\times 10^{-5}$, tiny off-axis SOT force components $3.2\times 10^{-5}$ and $-1.4\times 10^{-5}$, and $\Dcal_{xx}=6.925, \Dcal_{yy}=33.249$ agreeing across $x$- and $y$-drives to $< 3\times 10^{-5}$ relative difference), driving along the soft $x$-axis gives unfolded $|\tan\theta_x|=1.8826$ (centroid $1.8774$) while driving along the stiff $y$-axis gives unfolded $|\tan\theta_y|=9.0488 > 5.00$ (centroid $9.0739$, $+81\%$ single-axis exceedance); both unfolded and centroid geometric means yield $4.1274$, agreeing with Theorem~\ref{thm:skyrmion}(d)'s exact $\sqrt{\det\Dcal}$ formula \eqref{eq:thm3_hall} to $\approx 0.024\%$ using $Q_{\mathrm{num}}=0.99698$ ($4.1284\le 5.00$) and to $\approx 0.327\%$ using integer $Q=1$ ($4.1409\le 5.00$; Fig.~\ref{fig:skyrmion}(b)). Critically, the unpinned zero-field $Q=0$ skyrmionium ($Q_{\mathrm{num}}=-0.000954$, $\alpha=0.2, \beta=0.1, u_x=0.08$, $A_{\mathrm{pin}}=0, h_{z,\mathrm{stab}}=0$, still mildly relaxing at $v_x=0.0457$ vs.\ rigid $(\beta/\alpha)u_x=0.040$) exhibits near-zero centroid Magnus deflection ($|\tan\theta_{\mathrm{SkH}}| = 0.00612$, $0.35^\circ$) and obeys the genuine $g=0$ real Schur split \eqref{eq:thm3_q0} with $D_t/(\Cvec^T\Dcal^{-1}\Cvec + \Pvec_{\mathrm{top}}^T\Dcal^{-1}\Pvec_{\mathrm{top}}) = 1.01386 \ge 1$ (with unfolded $\vvec_G$ undefined since $Q=0$); by direct contrast, the unpinned $Q=1$ circular STT control at identical $(\alpha=0.2, \beta=0.1, u_x=0.08, A_{\mathrm{pin}}=0)$ stabilized by $h_{z,\mathrm{stab}}=-0.22$ ($1{,}200$-step burn-in vs.\ $8{,}500$ for $Q=0$) deflects by $6.71^\circ$ ($|\tan\theta_{\mathrm{SkH}}|=0.11763$, unfolded $0.11763$, $D_t/\mathrm{Schur}=1.03466$; distinct from the pinned high-current obstacle run at $u_x=0.25, A_{\mathrm{pin}}=0.35$, which deflects by $17.88^\circ$).
+
+\item \textbf{Suite 3 \& 3b: 3D interacting switching comparison and triaxial-ellipsoid separation (Theorem~\ref{thm:switching}; Fig.~\ref{fig:switching}).}
+Suite~3 provides a common-threshold ($M_{\mathrm{init}}=0.9719 \to M_z\le -0.80$, noting that the three drives reach distinct final 3D spin textures at this threshold) numerical comparison across $\alpha\in\{0.01,0.02,0.05,0.10,0.20,0.50\}$ on a $12\times 12\times 6$ interacting 3D nanodisk ($66$ active volume units, inhomogeneous $K_u(r)$) contrasting: (i) spin-$U(1)$-symmetric local-demag axial drive $H_z=-10$ ($T_{\mathrm{ax}}\in[0.83, 33.32]$, directly testing Theorem~\ref{thm:switching}(a--b)), (ii) full 3D Newell-demag constant transverse drive $H_x=-10$ ($T_{\mathrm{pr}}\in[0.228, 0.264]$ for $\alpha\le 0.20$), and (iii) full 3D Newell-demag co-moving constant-magnitude transverse drive $|\Hvec_a(t)|\equiv 10$ ($T_{\mathrm{cm}}\in[0.228, 0.256]$). Because full 3D Newell demagnetization breaks spin-$U(1)$ symmetry, the proximity of the transverse 3D nanodisk runs to $\sqrt{1+\alpha^2}\Delta\Theta/\gamma_e$ is illustrative (while directly verifying the universal geodesic floor \eqref{eq:thm4_diss}); Theorem~\ref{thm:switching}(c)(iii--iv) is tested directly by Suite~3b. All six axial runs satisfy $\Delta\Ecal_{\mathrm{int}}\in[+8.25641,+8.43433] > 0$, obey the weighted pulse-energy floor (ratio $\ge 1.159$), RMS impulse floor ($\ge 1.467$), and spatially resolved geodesic floor ($\ge 5.688$). Constant $H_x$ reaches $M_z\le -0.80$ for $\alpha\le 0.20$ (geodesic ratio $\ge 1.0004$; sitting $0.4\%$ above $\sqrt{1+\alpha^2}$ at $\alpha=0.01$ and $13.6\%$ above at $\alpha=0.20$; common-threshold speedups $146.1\times$ down to $6.59\times$) and times out at $\alpha=0.50$ ($M_z=-0.022$, geodesic ratio $8.74$), whereas the co-moving drive reaches $M_z\le -0.80$ across all six $\alpha$ with $(\mu_0 H)_{\mathrm{rms}}T/(\sqrt{1+\alpha^2}\Delta\Theta/\gamma_e)\in[1.0026,1.0076]$ and common-threshold speedups $146.1\times$ down to $3.24\times$ (Fig.~\ref{fig:switching}(b)). Complementing this, Suite~3b directly tests Theorem~\ref{thm:switching}(c)(iii--iv) on uniform macrospin reversals ($\alpha=0.2$, $\Delta\Ecal_{\mathrm{int}}=0$, integrating the rotating 3D azimuth $\phi(t)$ for $K_u>0$ so actual $\dot{\m}(t)$ satisfies LLG to $\le 1.85\times 10^{-15}$ with finite-difference derivative check $\le 3.81\times 10^{-10}$): axisymmetric uniaxial reversals ($K_u\in\{0,0.5,2.0\}$) all satisfy $H_{\mathrm{rms}}T \ge 3.203808 = \pi\sqrt{1+\alpha^2}$ (ratios $1.00000, 1.00023, 1.00374$), whereas the triaxial ellipsoid with semiaxes $(2,1,3)$ ($K_u=0$) achieves $H_{\mathrm{rms}}T = 3.109081 < 3.203808$ (ratio $0.9704$, strictly above $\alpha\pi=0.6283$; Fig.~\ref{fig:switching}(a)).
+
+\item \textbf{Suite 4: Two-sublattice ferrimagnetic compensation crossover (Theorem~\ref{thm:ferri}(a) directly tested; \ref{thm:ferri}(b,c) illustrative diagnostics/reference; Fig.~\ref{fig:ferri}).}
+Integrating the 1D two-sublattice LLG PDE \eqref{eq:thm5_llg} ($N=240$, $\Delta x = 0.1333$, $\Delta t = 0.002$, $T_{\mathrm{meas}}\in[0.6, 7.0]$, $A_1=A_2=0.5$, $A_{12}=0$, $K_1=K_2=0.5$, $J_{\mathrm{AF}}=25$, $\alpha_1=\alpha_2=0.05$, local $K_\perp=0.4$, $\gamma_2/\gamma_1=1.40$, exact affine-boundary exchange energy) records all sublattice integrals ($I_{\nabla,a}, I_{t,a}, P_a, C_a, \Delta\Ecal_{\mathrm{int}}, N_{\mathrm{cells}}$) and directly verifies Theorem~\ref{thm:ferri}(a)'s weighted mobility floor \eqref{eq:thm5_mob}, closing the signed finite-time power balance to $\le 0.000040\%$ and reconstructed two-sublattice Noether force balance to $\le 0.070\%$ across all 16 runs. At fixed drive $\Fcal_z=0.85$ across $s_1/s_2\in[0.60,1.22]$ (Fig.~\ref{fig:ferri}(a)), as an \emph{illustrative compensation diagnostic} (noting that the derivative Sobolev norms $\|\partial_x\lv\|_{L^2},\|\partial_t\lv\|_{L^2},\|\partial_x\n\|_{L^2},\|\partial_t\n\|_{L^2}$ and separate restoring-torque vs.\ azimuthal-drag integrals of Theorem~\ref{thm:ferri}(b) Eqs.~\eqref{eq:thm5_canting}--\eqref{eq:thm5_u1} are not recorded in Suite~4), heavy finite-window precession at $s_1/s_2=0.60$ ($|\langle P_{\mathrm{net}}\rangle_T|/\Fcal_z = 0.886$, $v_T=0.5262$, $v_{\mathrm{corr},T}=0.5251$) is suppressed to $\le 5\times 10^{-5}$ across the compensation window $s_1/s_2\in[0.90, 1.14]$ (reaching $5.97\times 10^{-6}$ at $s_1=s_2$) as velocity surges $6.99\times$ ($7.01\times$ energy-corrected) to $v_T=3.6798$ ($v_{\mathrm{corr},T}=3.6800$; peaking at $3.7423$ near $s_1/s_2=0.90$ as the off-compensation reference scale $c_{\mathrm{ref}} := \frac{\sqrt{8J_{\mathrm{AF}}(A_1+A_2)}}{s_1+s_2}$, which coincides with the compensated linear spin-wave speed $c_{\mathrm{sw}}$ at $s_1=s_2$, increases). Ramping drive at $s_1=s_2$ ($\Fcal_z\in[0.15,2.60]$, Fig.~\ref{fig:ferri}(b)) drives $v_T/c_{\mathrm{sw}}$ monotonically from $0.1055$ to $0.8092 < 1$; as an \emph{illustrative} reference rather than a test of the separate undamped conservative model of Theorem~\ref{thm:ferri}(c) (since the driven damped chain also includes damping, drive field, hard-axis anisotropy, and canting), sublattice-1 width $W_\perp/(2\Delta_0)$ stays within $+4.2\%$ of the reduced $\sigma$-model Lorentz reference $\sqrt{1-(v_T/c_{\mathrm{sw}})^2}$ up to $\Fcal_z=2.00$ ($0.9950$ vs.\ $0.9944$ at $0.15$; $+4.2\%$ at $\Fcal_z=1.40$; $0.6556$ vs.\ $0.6527$ at $2.00$) before diverging by $-17.6\%$ ($0.4844$ vs.\ $0.5875$) on the non-steady high-drive run at $\Fcal_z=2.60$ ($\Delta\Ecal_{\mathrm{int}}=-0.60$, canting $\|\lv\|_{L^2}=0.2744$, $\|\lv\|_\infty=0.3011$). Across all 16 runs, $v_{\mathrm{corr},T}/v_{\mathrm{LB},5} \ge 0.99963$ ($13/16$ steady/near-saturated runs sit within $0.037\%$ discrete-grid tolerance below $1$; independently reconstructed from raw integrals to $2.6\times 10^{-13}$).
+\end{enumerate}
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of the double-precision (\texttt{float64}) GPU micromagnetic simulation suites (exact $k_y=0$ slab + 65-image $k_y\neq 0$ periodic-$y$ Newell FFT with affine-boundary exchange and variationally exact affine-ghost iDMI in thickness-averaged single-layer Suites~1a/1c, infinite-slab Newell kernel in Suite~1b/1a-IP, periodic 2D chiral film without stray fields in Suite~2, 3D nanodisk + rotating-azimuth macrospin in Suites~3/3b, and $N=240$ 1D two-sublattice chain in Suite~4). Signed finite-time power residuals (normalized to $\alpha s D_t$) are $\le 0.000050\%$ across all 36 dynamic runs in Suites~1a, 1c, and~4. All directly evaluated inequalities hold across every simulation run under the applicable hypotheses (within discrete-grid tolerances $\le 0.40\%$ at $\Delta x = 0.495\Delta_0$ in Suites~1a/1c where $2/10$ and $4/10$ runs lie in $[0.9960,1)$ with $\le 0.37\%$ steady endpoint crossing, and $\le 0.037\%$ in Suite~4 where $13/16$ runs lie in $[0.99963,1)$); near-rigid and illustrative comparisons are noted in the text.}
+\label{tab:gpu}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllc}
+\toprule
+Suite & Model / Grid & Sweep (Runs) & Directly Tested Laws & Key Quantitative Bound / Ratio & Violations \\
+\midrule
+1a & $96\times 8\times 1$ per.-$y$ PMA + $128\times 24$ IP & $10$ $H_z/M_s\in[0.005,0.5]$ + 1 static & Thms~\ref{thm:mobility}(b), \ref{thm:walker}(a--c,e) & $v_{\mathrm{corr}}/v_{\mathrm{LB},1}\ge 0.9963$; $v_T/v_{\mathrm{env}}^{\mathrm{fin}}\le 0.9997$; power res.\ $\le 0.000007\%$ & 0 \\
+1b & $128\times N_z$ 2D-slab PMA & $h/\Delta\in[1,32]$ (6, $\max|\tau|<10^{-5}$) & Thm~\ref{thm:walker}(c) & Canon.\ $\to 0.630$ ($\ln 2$); rel.\ $0.946\le 1.136$ ($\le 0.893$) & 0 \\
+1c & $96\times 8\times 1$ per.-$y$ 3D iDMI & $D\in[0,0.52]\times 2\,H_z$ (10) & Thms~\ref{thm:mobility}(b), \ref{thm:walker}(a,d,e) & power res.\ $\le 0.00005\%$; $v_{\mathrm{corr}}/v_{\mathrm{LB},1}\ge 0.9960$; $|\tau_\phi^{\mathrm{DMI}}|/\mathrm{bound}\le 0.905$ ($D>0$; $0$ at $D=0$) & 0 \\
+2 & $96\times 96$ periodic 2D chiral & $9$ $Q\!=\!1$ + $1$ $Q\!=\!0$ ($\beta\neq\alpha$) (10) & Thm~\ref{thm:skyrmion}(b); near-rigid (d) & $D_t/\mathrm{Schur}\ge 1.00004$ ($Q\!=\!1$: $1.00002$; $g\!=\!0$: $1.013$); $\max|\m\cdot\dot{\m}|\le 1.7\!\times\!10^{-16}$; $\sqrt{\tan_x\tan_y}=4.127$ & 0 \\
+3/3b & $12\times 12\times 6$ disk + ellipsoid & $6$ $\alpha\in[0.01,0.50]$ + 4 macrospin & Thm~\ref{thm:switching}(a,b); 3b: (c) & weighted pulse / floor $\ge 1.159$; $146.1\times$; triaxial $3.109<3.204$ & 0 \\
+4 & $N=240$ 1D 2-sublattice & $s_1/s_2\in[0.6,1.22]$ + ramp (16) & Thm~\ref{thm:ferri}(a) & $6.99\times$ surge; power res.\ $\le 0.00005\%$; $\|\lv\|_{L^2}\le 0.275$; $v_T/c_{\mathrm{sw}}\le 0.810$ & 0 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_walker_3d_nonlocal.pdf}
+\caption{\textbf{Direct periodic-$y$ 3D nonlocal Newell-demag domain-wall verification (Theorems~\ref{thm:mobility}(b) \& \ref{thm:walker}(a--c)).} (a) Dimensionless mean velocity $v_T/(\gamma_0 M_s\Delta_0)$ ($\Delta_0=\sqrt{0.5}$) of a single-layer periodic-$y$ 3D PMA film ($96\times 8\times 1$, $h=0.35$, $\Delta x=0.495\Delta_0$, $\alpha=0.25$, finite-time power residual $\le 0.000007\%$) across two steady sub-Walker fields ($H_z/M_s=0.005,0.008$, highest sampled sub-Walker velocity $0.0429$, inset) and eight measured-$2\pi$-cycle precessing fields ($0.015$--$0.500$, Walker-breakdown drop to $0.0217$ and $0.0176$ trough), compared against Theorem~\ref{thm:mobility}(b)'s shifted finite-time floor $v_{\mathrm{LB},1}+\delta_T$ (dotted; $v_{\mathrm{corr},T}/v_{\mathrm{LB},1}\ge 0.9963$) and Theorem~\ref{thm:walker}(a--b)'s exact finite-time envelope $v_{\mathrm{env}}^{\mathrm{fin}}(H_z)$ (dashed; $v_T/v_{\mathrm{env}}^{\mathrm{fin}}\le 0.9997$; the two steady runs exhibit a $\le 0.37\%$ discrete-grid endpoint crossing clipped in the shaded guide), with $\tau_\phi^{\mathrm{demag,II}}=0$ identically. (b) Thick-film PMA surface-charge cross-term $|\tau_\phi^{\mathrm{demag,II}}|/(\mu_0 M_s^2|S|W_\perp)$ across $h/\Delta\in[1,32]$ ($\Delta=1.0$) compared against the universal Term~I ceiling $1/2$ (sharp as $h/\Delta\to\infty$): uniform-width twisted wall (blue circles) approaches $\ln 2\approx 0.693$ below its Theorem~\ref{thm:walker}(c) bound (red triangles, $1.304$ at $h/\Delta=32$), while converged relaxed 3D N\'eel-cap walls ($\max|\m\times\Hvec_{\mathrm{eff}}|<10^{-5}$, rotated $\pi/2$, green squares) reach $0.946 > \ln 2$ yet stay strictly below their own Theorem~\ref{thm:walker}(c) bound (green diamonds, $1.1354$ at $h/\Delta=32$).}
+\label{fig:walker}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_skyrmion_gram_hall.pdf}
+\caption{\textbf{Ansatz-free deforming skyrmions and near-rigid Hall ceiling (Theorem~\ref{thm:skyrmion}(b) directly tested; (d) near-rigid comparison).} (a) Independently reconstructed ratios $D_t/(\wvec^*G^{-1}\wvec)$ (circles, 10 runs, including the unpinned $\beta=0.1, Q=1$ STT control at $1.035$ and the $\beta\neq\alpha$ $Q=0$ skyrmionium obeying the genuine $g=0$ Schur split at $1.01386 \ge 1.013$, with unfolded $\vvec_G$ unavailable for $Q=0$) and Belavin--Polyakov $\sqrt{\det\Dcal}/(4\pi|Q|h)$ (triangles, 9 $Q\neq 0$ runs) across circular STT/SOT, strongly elliptical SOT (anisotropic exchange/DMI factor $2.2$), exact-1-period AC-field+DC-SOT breathing ($37.1$), obstacle-deflected STT, unpinned $Q=1$ STT control, and $Q=0$ skyrmionium $96\times 96$ GPU runs. (b) Universal rigid-isotropic / geometric-mean force-driven ($\uvec=\mathbf{0}$) Hall ceiling $1/\alpha$ (red line) versus four published SOT datasets~\cite{jiang2017,litzius2017,juge2019,woo2018} (using the measured $\sim 50^\circ$, $\tan\theta\approx 1.19$ from~\cite{juge2019}) and force-driven SOT GPU runs only: circular SOT ($\alpha=0.2$, unfolded $4.13$) lies below $1/\alpha=5.00$, while for the near-rigid strongly elliptical skyrmion (non-rigid residuals $\le 1.08\times 10^{-4}$; $\Dcal$ agreeing across $x$- and $y$-drives to $<3\times 10^{-5}$), single-axis drive along the stiff $y$-axis reaches unfolded $|\tan\theta_y|=9.0488 > 5.00$ (centroid $9.0739$; upper $\times$) whereas the geometric mean $\sqrt{|\tan\theta_x\tan\theta_y|}=4.1274$ (diamond; matching both unfolded and centroid) agrees with Theorem~\ref{thm:skyrmion}(d)'s $\sqrt{\det\Dcal}$ prediction $4.1284$ ($Q_{\mathrm{num}}$, $\approx 0.024\%$ diff.) and $4.1409$ ($Q=1$, $\approx 0.327\%$ diff.) ($\le 5.00$).}
+\label{fig:skyrmion}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_switching_dichotomy.pdf}
+\caption{\textbf{Three-dimensional switching speed limits and triaxial-ellipsoid separation (Theorem~\ref{thm:switching}).} (a) Normalized field--time impulse $\gamma_e(\mu_0 H)_{\mathrm{rms}}T/\Delta\Theta$ versus $\alpha$ for common-threshold reversal ($M_z\le -0.80$) of a $12\times 12\times 6$ interacting 3D nanodisk: spin-$U(1)$-symmetric axial reversal (red circles, $\Delta\Ecal_{\mathrm{int}}\in[8.25,8.44]>0$) lies above $(1+\alpha^2)/\alpha$ (solid), constant $H_x$ under 3D Newell demag (blue squares, $\alpha\le 0.20$) lies $0.4\%$--$13.6\%$ above $\sqrt{1+\alpha^2}$ before timing out at $\alpha=0.50$, and the co-moving transverse drive (orange diamonds) stays within $0.8\%$ of $\sqrt{1+\alpha^2}$ (dashed) across all $\alpha\in[0.01,0.50]$ (illustrative proximity under broken spin-$U(1)$ symmetry). At $\alpha=0.20$, Suite~3b directly confirms the triaxial ellipsoid ($K_u=0, \Delta\Ecal_{\mathrm{int}}=0$, purple triangle, $0.990 < 1.020=\sqrt{1+\alpha^2}$) strictly beats the 3D spin-$U(1)$ floor while remaining above the universal dissipative floor $\alpha$ (dotted); the Permalloy square-pulse scale~\cite{rao2015} (green star, collinear RF cross-term caveat) illustrates the two-order-of-magnitude scale separation. (b) Common-threshold speedups reaching $146.1\times$ at $\alpha=0.01$; inset verifies the weighted axial pulse-energy floor ($\ge 1.159$) and spatially resolved 3D geodesic floors ($\ge 1.0004$).}
+\label{fig:switching}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_ferrimagnet_crossover.pdf}
+\caption{\textbf{Two-sublattice ferrimagnetic compensation crossover and relativistic contraction reference (Theorem~\ref{thm:ferri}(a) directly tested; \ref{thm:ferri}(b,c) illustrative diagnostics/reference).} (a) Fixed-drive ($\Fcal_z=0.85$) sweep on the $N=240$ chain across $s_1/s_2\in[0.60,1.22]$ (finite-time power residual $\le 0.000040\%$): heavy precession at $s_1/s_2=0.60$ ($|\langle P_{\mathrm{net}}\rangle_T|/\Fcal_z=0.886$, energy-corrected $v_{\mathrm{corr},T}=0.525$) is suppressed to $\le 5\times 10^{-5}$ across $s_1/s_2\in[0.90,1.14]$ ($5.97\times 10^{-6}$ at $s_1=s_2$) as $v_{\mathrm{corr},T}$ surges $7.01\times$ to $3.680$, obeying independently reconstructed $v_{\mathrm{LB},5}$ (red triangles; $v_{\mathrm{corr},T}/v_{\mathrm{LB},5}\ge 0.99963$, tight near compensation while loose by $7.7\times$ at $s_1/s_2=0.60$ and $1.67\times$ at $0.78$). (b) High-drive ramp at $s_1=s_2$ ($\Fcal_z\in[0.15,2.60]$): $v_T/c_{\mathrm{sw}}$ climbs to $0.8092 < 1$ (circles) while sublattice-1 width $W_\perp/(2\Delta_0)$ (squares) stays within $+4.2\%$ of the illustrative conservative reduced-model Lorentz reference $\sqrt{1-(v_T/c_{\mathrm{sw}})^2}$ (dotted) up to $\Fcal_z=2.00$ before diverging by $-17.6\%$ on the non-steady $\Fcal_z=2.60$ run ($\Delta\Ecal_{\mathrm{int}}=-0.60$, time-averaged $L^2$ canting norm $\|\lv\|_{L^2}=0.274$, peak pointwise canting $\|\lv\|_\infty=0.301$).}
+\label{fig:ferri}
+\end{figure}
+
+\subsection{Comparative Survey of Published Experimental Spintronics Datasets}
+\label{sec:exp}
+Table~\ref{tab:exp} compiles eleven published room-temperature and compensation-temperature experimental measurements~\cite{pham2016,metaxas2007,juge2019,jiang2017,litzius2017,woo2018,rao2015,haltz2020}, distinguishing directly reported observations and fitted parameters from bounds recalculated here. Rather than claiming universal experimental confirmation, we classify each entry into five categories: \emph{conditional bound/scale comparison}, \emph{empirical scale comparison}, \emph{dependent-input self-consistency check}, \emph{estimate with explicit caveat}, or \emph{qualitative parallel}:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Chiral domain-wall ceilings and $g$-factor sensitivity (Theorems~\ref{thm:mobility} \& \ref{thm:walker}):} The $\mathrm{Pt/Co/Pt}$ entry summarizes literature observations across two distinct symmetric $\mathrm{Pt/Co/Pt}$ studies cited together in~\cite{pham2016} (high-field precessional slope $0.25\;\mathrm{m\,s^{-1}\,mT^{-1}}$ and $\alpha\approx 0.4$~\cite{pham2016,metaxas2007}, without assuming one identical sample). Across $\mathrm{Pt/Co/AlO}_x$, $\mathrm{Pt/Co/GdO}_x$, and $\mathrm{Pt/Co/Gd}$ trilayers~\cite{pham2016} (using the $A=16\;\mathrm{pJ/m}$ rows of Table~I and excluding the duplicate $A=22\;\mathrm{pJ/m}$ sensitivity rows), measured end-of-linear Walker-plateau speeds reach $78.5\%$, $98.5\%$, and $86.8\%$ of our recalculated monotone coarea DMI torque scale $v_{\mathrm{DMI}}^{\mathrm{mono}} = \frac{\pi\gamma_e|D|}{2M_s}$ (reproducing the strong-iDMI velocity scale rather than testing the full 3D stray-field inequality). Recalculating Theorem~\ref{thm:walker}(a)'s below-Walker ceiling $v_0/\alpha = \gamma_e\Delta B/\alpha$ (with $W_\perp=2\Delta$) from Pham et al.'s reported Table~I parameters (these recalculated ceilings belong to the present analysis rather than~\cite{pham2016}) exposes both parameter sensitivity to the Land\'e $g$-factor and input dependence, because Pham et al.~\cite{pham2016} (pp.~3, 5, Table~I) extracted $\alpha$ from domain-wall mobility measurements: using the free-electron CODATA value $\gamma_e/(2\pi)=28.025\;\mathrm{GHz/T}$ ($g_e=2.002319$, rounded shorthand $g=2.0$) yields recalculated ceilings of $335.9$, $308.0$, and $537.9\;\mathrm{m/s}$ against measured $300$, $320$, and $570\;\mathrm{m/s}$ (so $\mathrm{Pt/Co/GdO}_x$ and $\mathrm{Pt/Co/Gd}$ exceed the nominal $g_e$ ceiling by $3.9\%$ and $6.0\%$), whereas using the Co value $\gamma/(2\pi)=31\;\mathrm{GHz/T}$ ($g\approx 2.21$, used in~\cite{juge2019}) raises the recalculated ceilings to $371.6$, $340.7$, and $595.0\;\mathrm{m/s}$ (all above measured speeds, at $80.7\%$, $93.9\%$, and $95.8\%$; varying $\gamma$ at fixed mobility-fitted $\alpha$ serves as a dependent-input sensitivity check). In $\mathrm{Pt/Co(0.63\,nm)/MgO}$~\cite{juge2019} ($K_{\mathrm{eff}} = 0.63\;\mathrm{MJ/m^3}$, $\Delta = 5.0\;\mathrm{nm}$, $\alpha = 0.43\pm 0.08$), $\alpha$ was likewise obtained by fitting the measured wall mobility $2.2\;\mathrm{m\,s^{-1}\,mT^{-1}}$, so our recalculated Theorem~\ref{thm:mobility}(b) range $[1.72,2.52]\;\mathrm{m\,s^{-1}\,mT^{-1}}$ ($2.05$ at $g_e=2.002319$, $2.26$--$2.28$ at $31\;\mathrm{GHz/T}$) is also a dependent-input self-consistency check rather than an independent test.
+\item \textbf{Skyrmion Hall-angle comparisons (Theorem~\ref{thm:skyrmion}(d)):} All four single-axis skyrmion datasets~\cite{jiang2017,litzius2017,juge2019,woo2018} lie below our recalculated rigid-isotropic reference ceiling $1/\alpha$: $\mathrm{Ta/CoFeB/TaO}_x$~\cite{jiang2017} ($\alpha\approx 0.02$, $J=6.2\times 10^6\;\mathrm{A/cm^2} = 0.62\times 10^{11}\;\mathrm{A/m^2}$, $\tan\Phi_{\mathrm{sk}}=0.28$, $0.56\%$ of $1/\alpha=50.0$); $[\mathrm{Pt/CoFeB/MgO}]_{15}$~\cite{litzius2017} ($\alpha=0.5$, peak measured $\theta_{\mathrm{SkH}}\approx 32^\circ\pm 5^\circ$, $\tan\theta=0.625$, $31.2\%$ of $1/\alpha=2.00$); $\mathrm{Pt/Co(0.9\,nm)/MgO}$~\cite{juge2019} ($\alpha=0.43\pm 0.08$, where measured skyrmion Hall angles in Fig.~2(e) increase up to $\approx 50^\circ$, giving $\tan 50^\circ \approx 1.192$ and $\alpha\tan\theta \approx 0.512 \le 1$, whereas $34^\circ\pm 8^\circ$ reported on p.~3 is their Eq.~(3) calculated value); and ferrimagnetic $[\mathrm{Pt/GdFeCo/MgO}]_{20}$~\cite{woo2018} ($\alpha=0.205$, $|\theta_{\mathrm{SkHE}}|\approx 20^\circ$, $7.5\%$ of $1/\alpha=4.88$).
+\item \textbf{Precessional switching scale \& ferrimagnetic compensation parallels (Theorems~\ref{thm:switching} \& \ref{thm:ferri}):} In Permalloy ($\alpha=0.01$) microwave-assisted switching~\cite{rao2015}, a $2\;\mathrm{ns}$ square pulse ($7.5\;\mathrm{mT}$) and a $4\;\mathrm{ns}$, $1.8\;\mathrm{GHz}$ RF assist field ($1.5\;\mathrm{mT}$ amplitude) are superposed collinearly along $45^\circ$; the square-pulse impulse alone ($15.0\;\mathrm{mT\cdot ns}$) is not the total applied RMS impulse (which depends on the collinear RF--pulse cross term; notably, $15.0\;\mathrm{mT\cdot ns}$ also lies just below the spin-$U(1)$ vector floor $\approx 17.8\;\mathrm{mT\cdot ns}$, which is not a violation because the square pulse alone omits the collinear RF field), yet illustrates the two-order-of-magnitude scale separation below our recalculated spin-$U(1)$ axial floor ($1784.3\;\mathrm{mT\cdot ns}$) and well above the universal dissipative floor ($0.178\;\mathrm{mT\cdot ns}$). In $\mathrm{GdFeCo/Pt}$~\cite{haltz2020} (current-driven SOT motion, outside the field-only equations of Theorem~\ref{thm:ferri}), two distinct reported operating measurements provide a qualitative empirical parallel to the $(s_1-s_2)\to 0$ collapse of \eqref{eq:thm5_u1} (cf.~\cite{kim2017,caretta2018}): high-current SOT pulses ($J\approx 600\;\mathrm{GA/m^2}$) yield velocities $v>700\;\mathrm{m/s}$, while separate transverse-bias tilt measurements (including $J=360\;\mathrm{GA/m^2}$ under $\mu_0 H_y=\pm 90\;\mathrm{mT}$) infer vanishing current-induced wall tilt $\phi_J$ at angular-momentum compensation $T_{\mathrm{AC}}=336\pm 3\;\mathrm{K}$ (these are distinct operating points rather than a single combined measurement).
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{Comparison of eleven published spintronics measurements with bounds and velocity scales recalculated from the present theory (column ``Present-Paper Bound / Scale'', including both CODATA $g_e=2.002319$ and Co $31\;\mathrm{GHz/T}$ $v_0/\alpha$ ceilings recalculated here from~\cite{pham2016}'s Table~I inputs, where $\alpha$ was fitted from wall mobility). Comparison types: \emph{cond.\ scale} (conditional single-mechanism scale comparison), \emph{emp.\ scale} (single-axis empirical comparison with isotropic $1/\alpha$ reference), \emph{self-cons.} (dependent-input check with fitted $\alpha$), \emph{est./caveat} (multi-sample literature summary or collinear cross-term caveat), and \emph{qual.} (qualitative current-driven parallel across distinct reported operating points in~\cite{haltz2020}, outside field-only Theorem~\ref{thm:ferri}).}
+\label{tab:exp}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllcccl}
+\toprule
+System & Ref. & $\alpha$ & Observable & Reported & Present-Paper Bound / Scale & Ratio & Class / Law \\
+\midrule
+$\mathrm{Pt/Co/Pt}$ (2 studies) & \cite{pham2016,metaxas2007} & $0.40$ & Precess.\ mob. & $0.25\;\mathrm{m/(s\,mT)}$ & $\sim\frac{\alpha\gamma_e\Delta}{1+\alpha^2}$ & --- & \emph{est.} / Thm~\ref{thm:mobility} \\
+$\mathrm{Pt/Co/AlO}_x$ & \cite{pham2016} & $0.39$ & $v_W$ ($D=1.63$) & $300\;\mathrm{m/s}$ & $v_{\mathrm{DMI}}=382.1$; $v_0/\alpha=335.9/371.6$ & $0.785$ & \emph{cond.\ scale} / Thm~\ref{thm:walker} \\
+$\mathrm{Pt/Co/GdO}_x$ & \cite{pham2016} & $0.28$ & $v_W$ ($D=1.48$) & $320\;\mathrm{m/s}$ & $v_{\mathrm{DMI}}=324.9$; $v_0/\alpha=308.0/340.7$ & $0.985$ & \emph{cond.\ scale} / Thm~\ref{thm:walker} \\
+$\mathrm{Pt/Co/Gd}$ & \cite{pham2016} & $0.30$ & $v_W$ ($D=1.52$) & $570\;\mathrm{m/s}$ & $v_{\mathrm{DMI}}=656.9$; $v_0/\alpha=537.9/595.0$ & $0.868$ & \emph{cond.\ scale} / Thm~\ref{thm:walker},\ref{thm:ferri} \\
+$\mathrm{Pt/Co(0.63\,nm)/MgO}$ & \cite{juge2019} & $0.43$ & Steady mob. & $2.2\;\mathrm{m/(s\,mT)}$ & $2.05\;[1.72,2.52]$ ($\alpha$ fitted) & $1.07$ & \emph{self-cons.} / Thm~\ref{thm:mobility} \\
+\midrule
+$\mathrm{Ta/CoFeB/TaO}_x$ & \cite{jiang2017} & $0.02$ & $\tan\theta_{\mathrm{SkH}}$ & $0.28$ ($\approx 15.6^\circ$) & $1/\alpha=50.0$ & $0.006$ & \emph{emp.\ scale} / Thm~\ref{thm:skyrmion}(d) \\
+$[\mathrm{Pt/CoFeB/MgO}]_{15}$ & \cite{litzius2017} & $0.50$ & $\tan\theta_{\mathrm{SkH}}$ & $0.625$ ($32^\circ$) & $1/\alpha=2.00$ & $0.312$ & \emph{emp.\ scale} / Thm~\ref{thm:skyrmion}(d) \\
+$\mathrm{Pt/Co/MgO}$ (Sk) & \cite{juge2019} & $0.43$ & $\tan\theta_{\mathrm{SkH}}$ & $1.192$ ($\sim 50^\circ$ meas.) & $1/\alpha=2.33$ & $0.512$ & \emph{emp.\ scale} / Thm~\ref{thm:skyrmion}(d) \\
+$[\mathrm{Pt/GdFeCo/MgO}]_{20}$ & \cite{woo2018} & $0.205$ & $\tan\theta_{\mathrm{SkH}}$ & $0.364$ ($20^\circ$) & $1/\alpha=4.88$ & $0.075$ & \emph{emp.\ scale} / Thm~\ref{thm:skyrmion},\ref{thm:ferri} \\
+\midrule
+$\mathrm{Ni}_{78}\mathrm{Fe}_{22}$ (MAS) & \cite{rao2015} & $0.01$ & Sq.\ pulse $(\mu_0 H)T$ & $15.0\;\mathrm{mT\cdot ns}$ (sq.\ only) & $[0.178,\,1784.3]$ (collinear caveat) & $1/119$ & \emph{est./caveat} / Thm~\ref{thm:switching} \\
+$\mathrm{GdFeCo/Pt}$ & \cite{haltz2020} & --- & Tilt $\phi_J(T_{\mathrm{AC}})$ / $v$ & $\phi_J\!\to\!0^\circ$ ($360\;\mathrm{GA/m^2}$); $v\!>\!700$ ($600\;\mathrm{GA/m^2}$) & Compensation regime ($s_1=s_2$, distinct pts) & --- & \emph{qual.} / Thm~\ref{thm:ferri}(b) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Discussion, Scope Boundaries, and Open Questions}
+\label{sec:discussion}
+
+Our five theorems establish exact, ansatz-free three-dimensional PDE inequalities uniting domain-wall mobility, nonlocal magnetostatic and chiral torque ceilings, deforming-skyrmion velocity--dissipation envelopes, interacting spin-$U(1)$ switching limits, and compensated two-sublattice ferrimagnetic dynamics. Equally important are the exact boundaries of validity established by our proofs:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Domain geometry, regularity, and Bloch points.} Theorems~\ref{thm:mobility}, \ref{thm:walker}, and~\ref{thm:ferri} are formulated on laterally periodic films $\R_x\times\T_{L_y}\times(-h/2,h/2)$ with equal end-state anisotropy energy density \eqref{eq:equal_ends} and finite excess functionals on $\Acal_{\mathrm{DW}}$ ($\nabla\m\in L^1\cap L^2$ ensuring DMI Lebesgue integrability); on finite-width strips with DMI or 3D stray fields, edge-canted equilibria $\m_\pm(y,z)$ break the $\Acal_{\mathrm{DW}}$ hypotheses and require a separate excess formulation (Remark~\ref{rem:finite_strip}). Strong solutions are assumed throughout (energy-dissipative weak solutions satisfy the inequalities of Theorems~\ref{thm:mobility}(b), \ref{thm:mobility}(c), and~\ref{thm:walker} under their stated weak balance assumptions rather than instantaneous power equality), and quantized $4\pi k$ solid-angle flux applies to closed 2D space-time slices $\R_x\times\T_T$, varying continuously across a moving Bloch point's swept area in $S$ (Remark~\ref{rem:bloch_point}).
+\item \emph{Thick-film stray-field cross-term and DMI admissibility.} While $\tau_\phi^{\mathrm{demag,I}}$ obeys the universal $1/2$ ceiling in every 3D geometry---asymptotically sharp in the bulk 1D limit $h/\Delta\to\infty$ for PMA slabs and in thin in-plane easy-axis $\yhat$ films---$\tau_\phi^{\mathrm{demag,II}}$ vanishes instantaneously for $z$-even walls in symmetric PMA films and dynamically for $y$-uniform walls in arbitrary-thickness in-plane films, while asymmetric $z$-twisted walls in thick PMA films unlock interior-$L^2(\Omega)$ torques exceeding $1/2$ and approaching $\ln 2$ along a specified uniform-width twist family. For DMI, constant-azimuth monotone 1D profiles attain algebraic maxima $\pi|S||D_i|$ (Bloch $\phi=\pm\pi/2$), $\pi|S||D_b|$ (N\'eel $\phi=0,\pi$), and $\pi|S|\sqrt{D_i^2+D_b^2}$, with $z$-uniform constant-azimuth profiles compatible with the natural Robin boundary condition \eqref{eq:natbc} iff $D_b=0$ (while in $z$-even symmetric slabs without compensating odd-in-$z$ anisotropy, full 3D nonlocal stray fields generically induce $z$-twisting dynamically even when $D_b=0$, and $D_b\neq 0$ directly violates $z$-uniform Robin compatibility \eqref{eq:natbc}).
+\item \emph{Skyrmion torus unfolding, static $\Hvec_a$, and elliptical anisotropy.} On periodic slabs $\T^2\times(-h/2,h/2)$, the unfolded velocity $\vvec_G=\frac{1}{hQ}\int_\Omega\jvec_{\mathrm{top}}\dd^3x$ eliminates the periodic seam flux; planar pure adiabatic-STT ($\uvec=(u_x,u_y,0)$) no-stall and mandatory Hall deflection apply to unpinned $Q\neq 0$ skyrmions with finite $\bar{\Dcal}$ under static spatially uniform $\Hvec_a$ and $\Delta(\Ecal_{\mathrm{int}}^{\mathrm{ex}}+\Ecal_Z^{\mathrm{ex}})/T\to 0$ (whereas for $Q=0$ on $\R^2\times(-h/2,h/2)$ with bounded dipole and vanishing energy rate, planar pure adiabatic STT ($\uvec=(u_x,u_y,0)$) enforces $\bar{D}_t=0$). For rigid elliptically deformed skyrmions driven along principal axes of a common dissipation tensor, single-axis Hall tangents can exceed $1/\alpha$ along the stiff axis while the geometric mean $\sqrt{|\tan\theta_1\tan\theta_2|}\le 1/\alpha$ remains universal.
+\item \emph{Spin-$U(1)$ versus symmetry-broken switching.} Extending the axisymmetric macrospin bound of Sun and Wang~\cite{sun2006}, Theorem~\ref{thm:switching}(c)(iii) proves that for \emph{every} bounded 3D inhomogeneous spin-$U(1)$-invariant magnet with $\Delta\Ecal_{\mathrm{int}}\ge 0$, no space-time vector pulse can beat $\sqrt{1+\alpha^2}\Delta\Theta/\gamma_e$; strictly beating it toward the universal dissipative floor $\alpha\Delta\Theta/\gamma_e$ therefore requires breaking spin-$U(1)$ symmetry ($\tau_\phi\not\equiv 0$), consistent with the biaxial perturbative analysis of Badarneh, Kwiatkowski, and Bessarab~\cite{badarneh2023} and demonstrated explicitly by the closed-form triaxial-ellipsoid path \eqref{eq:thm4_triaxial}.
+\item \emph{Two-sublattice canting and conservative reduced $\sigma$-model boundary.} Controlling the residual gyrotropy $P_1+P_2$ near $s_1=s_2$ requires Sobolev control on $\|\lv\|_{L^\infty},\|\partial_x\lv\|_{L^2},\|\partial_t\lv\|_{L^2}$ \eqref{eq:thm5_canting_bound}, while the exact dispersion \eqref{eq:thm5_disp} and strict Lorentz ceiling $|v|<c_{\mathrm{sw}}$ \eqref{eq:thm5_pohozaev} belong to separate undamped, zero-field conservative models (without claiming rigorous asymptotic passage from the driven damped PDE of Theorem~\ref{thm:ferri}(a)--(b); short-wavelength modes of \eqref{eq:thm5_llg} disperse quadratically as $k^2$).
+\end{enumerate}
+
+We highlight three sharp open problems emerging directly from this framework:
+
+\medskip
+\noindent\textbf{Open Question 9.1 (Sharp Geometry-Dependent Bound on $\tau_\phi^{\mathrm{demag,II}}$ for Non-Equilibrium Thick-Film PMA Walls).}
+Without a coercive or equilibrium restriction, taking a smooth unit-vector family in $\Acal_{\mathrm{DW}}$ with wall core width $\delta\to 0^+$ and a fixed-width ($\delta$-independent) smooth envelope $\psi(x)=\sech(x/h)$ ($0<\delta<1$), namely $m_z(x)=-\tanh(x/\delta)\sqrt{1-\delta\psi(x)^2}$, $m_y(x,z)=\sqrt{\delta}\tanh(z/\delta)\psi(x)$, and $m_x(x,z)=\sqrt{\sech^2(x/\delta)(1-\delta\psi(x)^2)+\delta\sech^2(z/\delta)\psi(x)^2}$, yields $1-m_z^2=\sech^2(x/\delta)+\delta\tanh^2(x/\delta)\psi(x)^2$ integrating to $|S|(2+\int_\R\psi^2\dd x)\delta+O(\delta^2)=\Theta(|S|\delta)$, while $z$-independent $m_z(x)\to -\sgn(x)$ generates via \eqref{eq:kernel_interior} the $L^2(\Omega)$ interior field $\partial_x u_z(x,z)\to -\frac{1}{2\pi}\ln\frac{x^2+(z+h/2)^2}{x^2+(z-h/2)^2}$ and $\tau_\phi^{\mathrm{demag,II}}=-\mu_0 M_s^2\int_\Omega m_y\partial_x u_z\dd^3x = \Theta(\mu_0 M_s^2|S|\sqrt{\delta})$, driving $\tau_\phi^{\mathrm{demag,II}}/(\mu_0 M_s^2\int_\Omega(1-m_z^2)\dd^3x)\sim\delta^{-1/2}\to\infty$ already at fixed thickness $h>0$. Conversely, two natural restrictions already yield explicit finite ceilings: (i) for any \emph{stationary equilibrium} of exchange, uniaxial anisotropy, and 3D magnetostatics alone (zero total azimuthal torque $\tau_\phi^{\mathrm{demag,I}}+\tau_\phi^{\mathrm{demag,II}}=0$), Theorem~\ref{thm:walker}(b) immediately forces $|\tau_\phi^{\mathrm{demag,II}}|/(\mu_0 M_s^2\int_\Omega(1-m_z^2)\dd^3x) \le \frac{1}{2}$; and (ii) under a fixed Dirichlet-energy cap $\int_\Omega|\nabla\m|^2\dd^3x \le D_{\max}$ at fixed lateral period $L_y$, the interior kernel bound $\|\nabla_\perp u_z\|_{L^2(\Omega)} \le \frac{h}{2}\|\nabla_\perp m_z\|_{L^2(\Omega)}$ combined with Modica--Mortola already bounds the ratio by $D_{\max}/(4L_y)$, ruling out unbounded logarithmic growth at fixed $(D_{\max},L_y)$. For \emph{non-equilibrium dynamical walls} (such as azimuthally rotated N\'eel-cap walls in Suite~1b, which reach $0.946 > \ln 2$ at $h/\Delta=32$, or the $\delta\to 0^+$ limiting construction of smooth finite-energy profiles $m_y=\tanh(z/\delta)f(x)\to\sgn(z)f(x)$ with $f(x)=(1+x^2)^{-1}$ and $m_z(x)=-x\sqrt{x^2+2}/(1+x^2)$, whose $h\to\infty$ limit yields $\frac{4\ln 2}{\pi}\approx 0.8825 > \ln 2$) in a laterally periodic PMA slab of thickness $h$ with fixed wall-width scale $\Delta$ or fixed dimensionless Dirichlet density $D_{\max}/|S|$, what is the sharp supremum of $|\tau_\phi^{\mathrm{demag,II}}|/(\mu_0 M_s^2\int_\Omega(1-m_z^2)\dd^3x)$ as a function of $h/\Delta$ and $D_{\max}/|S|$ over dynamically admissible LLG states?
+
+\medskip
+\noindent\textbf{Open Question 9.2 (Three-Dimensional Magnetic Hopfion Mobility and Hall-Angle Inequalities).}
+In Theorem~\ref{thm:skyrmion}, the planar topological charge $Q\in\pi_2(S^2)$ governs the exact unfolded guiding-center velocity $\vvec_G$ via the $3\times 3$ Hermitian Gram--Schur matrix $G$. Can an analogous ansatz-free $4\times 4$ Hermitian Gram--Schur inequality be constructed around the three-dimensional Hopf invariant $H\in\pi_3(S^2)$ to bound the steady and breathing dynamics of three-dimensional magnetic hopfions under STT and SOT?
+
+\medskip
+\noindent\textbf{Open Question 9.3 (Finite-Temperature Stochastic LLG Extension).}
+When thermal Langevin fields satisfying the fluctuation--dissipation theorem are added to \eqref{eq:llg}, how do the exact deterministic mobility, torque-capacity, and axial-switching pulse-energy floors of Theorems~\ref{thm:mobility}, \ref{thm:walker}, and~\ref{thm:switching} modify under finite-temperature thermal-activation creep and thermally assisted reversal?
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{10}
+
+\bibitem{landau1935}
+L.~D. Landau and E.~M. Lifshitz.
+\newblock {On the theory of the dispersion of magnetic permeability in
+  ferromagnetic bodies}.
+\newblock {\em Physikalische Zeitschrift der Sowjetunion}, 8:153--169, 1935.
+
+\bibitem{gilbert2004}
+T.L. Gilbert.
+\newblock {Classics in Magnetics A Phenomenological Theory of Damping in
+  Ferromagnetic Materials}.
+\newblock {\em IEEE Transactions on Magnetics}, 40:3443--3449, 2004.
+
+\bibitem{brown1963}
+William~Fuller Brown.
+\newblock {\em {Micromagnetics}}.
+\newblock Interscience Publishers, New York, 1963.
+
+\bibitem{hubert1998}
+Alex Hubert and Rudolf Sch{\"a}fer.
+\newblock {\em {Magnetic Domains: The Analysis of Magnetic Microstructures}}.
+\newblock Springer, Berlin, 1998.
+
+\bibitem{dzyaloshinsky1958}
+I.~Dzyaloshinsky.
+\newblock {A thermodynamic theory of ``weak'' ferromagnetism of
+  antiferromagnetics}.
+\newblock {\em Journal of Physics and Chemistry of Solids}, 4:241--255, 1958.
+
+\bibitem{moriya1960}
+T{\^o}ru Moriya.
+\newblock {Anisotropic Superexchange Interaction and Weak Ferromagnetism}.
+\newblock {\em Physical Review}, 120:91--98, 1960.
+
+\bibitem{bogdanov1994}
+A.~Bogdanov and A.~Hubert.
+\newblock {Thermodynamically stable magnetic vortex states in magnetic
+  crystals}.
+\newblock {\em Journal of Magnetism and Magnetic Materials}, 138:255--269,
+  1994.
+
+\bibitem{slonczewski1996}
+J.C. Slonczewski.
+\newblock {Current-driven excitation of magnetic multilayers}.
+\newblock {\em Journal of Magnetism and Magnetic Materials}, 159:L1--L7, 1996.
+
+\bibitem{zhang2004}
+S.~Zhang and Z.~Li.
+\newblock {Roles of Nonequilibrium Conduction Electrons on the Magnetization
+  Dynamics of Ferromagnets}.
+\newblock {\em Physical Review Letters}, 93:127204, 2004.
+
+\bibitem{tatara2004}
+Gen Tatara and Hiroshi Kohno.
+\newblock {Theory of Current-Driven Domain Wall Motion: Spin Transfer versus
+  Momentum Transfer}.
+\newblock {\em Physical Review Letters}, 92:086601, 2004.
+
+\bibitem{thiaville2005}
+A~Thiaville, Y~Nakatani, J~Miltat, and Y~Suzuki.
+\newblock {Micromagnetic understanding of current-driven domain wall motion in
+  patterned nanowires}.
+\newblock {\em Europhysics Letters}, 69:990--996, 2005.
+
+\bibitem{miron2011}
+Ioan~Mihai Miron, Thomas Moore, Helga Szambolics, Liliana~Daniela
+  Buda-Prejbeanu, St{\'e}phane Auffret, Bernard Rodmacq, Stefania Pizzini, Jan
+  Vogel, Marlio Bonfim, Alain Schuhl, and Gilles Gaudin.
+\newblock {Fast current-induced domain-wall motion controlled by the Rashba
+  effect}.
+\newblock {\em Nature Materials}, 10:419--423, 2011.
+
+\bibitem{emori2013}
+Satoru Emori, Uwe Bauer, Sung-Min Ahn, Eduardo Martinez, and Geoffrey S.~D.
+  Beach.
+\newblock {Current-driven dynamics of chiral ferromagnetic domain walls}.
+\newblock {\em Nature Materials}, 12:611--616, 2013.
+
+\bibitem{ryu2013}
+Kwang-Su Ryu, Luc Thomas, See-Hun Yang, and Stuart Parkin.
+\newblock {Chiral spin torque at magnetic domain walls}.
+\newblock {\em Nature Nanotechnology}, 8:527--533, 2013.
+
+\bibitem{schryer1974}
+N.~L. Schryer and L.~R. Walker.
+\newblock {The motion of 180$^\circ$ domain walls in uniform dc magnetic
+  fields}.
+\newblock {\em Journal of Applied Physics}, 45:5406--5421, 1974.
+
+\bibitem{wang2009epl}
+X.~R. Wang, P.~Yan, and J.~Lu.
+\newblock {High-field domain wall propagation velocity in magnetic nanowires}.
+\newblock {\em Europhysics Letters}, 86:67001, 2009.
+
+\bibitem{wang2009aop}
+X.~R. Wang, P.~Yan, J.~Lu, and C.~He.
+\newblock {Magnetic field driven domain-wall propagation in magnetic
+  nanowires}.
+\newblock {\em Annals of Physics}, 324:1815--1820, 2009.
+
+\bibitem{thiaville2012}
+Andr{\'e} Thiaville, Stanislas Rohart, {\'E}milie Ju{\'e}, Vincent Cros, and
+  Albert Fert.
+\newblock {Dynamics of Dzyaloshinskii domain walls in ultrathin magnetic
+  films}.
+\newblock {\em Europhysics Letters}, 100:57002, 2012.
+
+\bibitem{goussev2010}
+Arseni Goussev, J.~M. Robbins, and Valeriy Slastikov.
+\newblock {Domain-Wall Motion in Ferromagnetic Nanowires Driven by Arbitrary
+  Time-Dependent Fields: An Exact Result}.
+\newblock {\em Physical Review Letters}, 104:147202, 2010.
+
+\bibitem{goussev2013}
+Arseni Goussev, Ross~G. Lund, J.~M. Robbins, Valeriy Slastikov, and Charles
+  Sonnenberg.
+\newblock {Domain wall motion in magnetic nanowires: an asymptotic approach}.
+\newblock {\em Proceedings of the Royal Society A: Mathematical, Physical and
+  Engineering Sciences}, 469:20130308, 2013.
+
+\bibitem{goussev2020}
+Arseni Goussev, J.~M. Robbins, Valeriy Slastikov, and Sergiy Vasylkevych.
+\newblock {Dynamics of ferromagnetic domain walls under extreme fields}.
+\newblock {\em Physical Review B}, 101:020418, 2020.
+
+\bibitem{desimone2002}
+Antonio Desimone, Robert~V. Kohn, Stefan M{\"u}ller, and Felix Otto.
+\newblock {A reduced theory for thin-film micromagnetics}.
+\newblock {\em Communications on Pure and Applied Mathematics}, 55:1408--1460,
+  2002.
+
+\bibitem{kurzke2009}
+Matthias Kurzke, Christof Melcher, Roger Moser, and Daniel Spirn.
+\newblock {Dynamics for Ginzburg-Landau vortices under a mixed flow}.
+\newblock {\em Indiana University Mathematics Journal}, 58:2597--2622, 2009.
+
+\bibitem{kurzke2011}
+Matthias Kurzke, Christof Melcher, Roger Moser, and Daniel Spirn.
+\newblock {Ginzburg--Landau Vortices Driven by the Landau--Lifshitz--Gilbert
+  Equation}.
+\newblock {\em Archive for Rational Mechanics and Analysis}, 199:843--888,
+  2011.
+
+\bibitem{melcher2014}
+Christof Melcher.
+\newblock {Chiral skyrmions in the plane}.
+\newblock {\em Proceedings of the Royal Society A: Mathematical, Physical and
+  Engineering Sciences}, 470:20140394, 2014.
+
+\bibitem{ignat2016}
+Radu Ignat and Roger Moser.
+\newblock {Interaction Energy of Domain Walls in a Nonlocal Ginzburg--Landau
+  Type Model from Micromagnetics}.
+\newblock {\em Archive for Rational Mechanics and Analysis}, 221:419--485,
+  2016.
+
+\bibitem{muratov2017}
+Cyrill~B. Muratov and Valeriy~V. Slastikov.
+\newblock {Domain structure of ultrathin ferromagnetic elements in the presence
+  of Dzyaloshinskii--Moriya interaction}.
+\newblock {\em Proceedings of the Royal Society A: Mathematical, Physical and
+  Engineering Sciences}, 473:20160666, 2017.
+
+\bibitem{doring2016}
+Lukas D{\"o}ring and Radu Ignat.
+\newblock {Asymmetric Domain Walls of Small Angle in Soft Ferromagnetic Films}.
+\newblock {\em Archive for Rational Mechanics and Analysis}, 220:889--936,
+  2016.
+
+\bibitem{slonczewski1973}
+J.~C. Slonczewski.
+\newblock {Theory of domain-wall motion in magnetic films and platelets}.
+\newblock {\em Journal of Applied Physics}, 44:1759--1770, 1973.
+
+\bibitem{malozemoff1979}
+A.~P. Malozemoff and J.~C. Slonczewski.
+\newblock {\em {Magnetic Domain Walls in Bubble Materials}}.
+\newblock Academic Press, New York, 1979.
+
+\bibitem{beach2005}
+Geoffrey S.~D. Beach, Corneliu Nistor, Carl Knutson, Maxim Tsoi, and James~L.
+  Erskine.
+\newblock {Dynamics of field-driven domain-wall propagation in ferromagnetic
+  nanowires}.
+\newblock {\em Nature Materials}, 4:741--744, 2005.
+
+\bibitem{hayashi2007}
+Masamitsu Hayashi, Luc Thomas, Charles Rettner, Rai Moriya, Yaroslaw~B.
+  Bazaliy, and Stuart S.~P. Parkin.
+\newblock {Current Driven Domain Wall Velocities Exceeding the Spin Angular
+  Momentum Transfer Rate in Permalloy Nanowires}.
+\newblock {\em Physical Review Letters}, 98:037204, 2007.
+
+\bibitem{yan2010}
+Ming Yan, Attila K{\'a}kay, Sebastian Gliga, and Riccardo Hertel.
+\newblock {Beating the Walker Limit with Massless Domain Walls in Cylindrical
+  Nanowires}.
+\newblock {\em Physical Review Letters}, 104:057201, 2010.
+
+\bibitem{parkin2008}
+Stuart S.~P. Parkin, Masamitsu Hayashi, and Luc Thomas.
+\newblock {Magnetic Domain-Wall Racetrack Memory}.
+\newblock {\em Science}, 320:190--194, 2008.
+
+\bibitem{tretiakov2008}
+O.~A. Tretiakov, D.~Clarke, Gia-Wei Chern, Ya.~B. Bazaliy, and O.~Tchernyshyov.
+\newblock {Dynamics of Domain Walls in Magnetic Nanostrips}.
+\newblock {\em Physical Review Letters}, 100:127204, 2008.
+
+\bibitem{kim2023}
+Se~Kwon Kim and Oleg Tchernyshyov.
+\newblock {Mechanics of a ferromagnetic domain wall}.
+\newblock {\em Journal of Physics: Condensed Matter}, 35:134002, 2023.
+
+\bibitem{thiele1973}
+A.~A. Thiele.
+\newblock {Steady-State Motion of Magnetic Domains}.
+\newblock {\em Physical Review Letters}, 30:230--233, 1973.
+
+\bibitem{papanicolaou1991}
+N.~Papanicolaou and T.N. Tomaras.
+\newblock {Dynamics of magnetic vortices}.
+\newblock {\em Nuclear Physics B}, 360:425--462, 1991.
+
+\bibitem{komineas1996}
+S.~Komineas and N.~Papanicolaou.
+\newblock {Topology and dynamics in ferromagnetic media}.
+\newblock {\em Physica D: Nonlinear Phenomena}, 99:81--107, 1996.
+
+\bibitem{komineas2015}
+Stavros Komineas and Nikos Papanicolaou.
+\newblock {Skyrmion dynamics in chiral ferromagnets}.
+\newblock {\em Physical Review B}, 92:064412, 2015.
+
+\bibitem{komineas2015stt}
+Stavros Komineas and Nikos Papanicolaou.
+\newblock {Skyrmion dynamics in chiral ferromagnets under spin-transfer
+  torque}.
+\newblock {\em Physical Review B}, 92:174405, 2015.
+
+\bibitem{kuchkin2021}
+Vladyslav~M. Kuchkin, Ksenia Chichay, Bruno Barton-Singer, Filipp~N. Rybakov,
+  Stefan Bl{\"u}gel, Bernd~J. Schroers, and Nikolai~S. Kiselev.
+\newblock {Geometry and symmetry in skyrmion dynamics}.
+\newblock {\em Physical Review B}, 104:165116, 2021.
+
+\bibitem{jiang2017}
+Wanjun Jiang, Xichao Zhang, Guoqiang Yu, Wei Zhang, Xiao Wang,
+  M.~Benjamin~Jungfleisch, John~E. Pearson, Xuemei Cheng, Olle Heinonen,
+  Kang~L. Wang, Yan Zhou, Axel Hoffmann, and Suzanne G.~E. te~Velthuis.
+\newblock {Direct observation of the skyrmion Hall effect}.
+\newblock {\em Nature Physics}, 13:162--169, 2017.
+
+\bibitem{litzius2017}
+Kai Litzius, Ivan Lemesh, Benjamin Kr{\"u}ger, Pedram Bassirian, Lucas Caretta,
+  Kornel Richter, Felix B{\"u}ttner, Koji Sato, Oleg~A. Tretiakov, Johannes
+  F{\"o}rster, Robert~M. Reeve, Markus Weigand, Iuliia Bykova, Hermann Stoll,
+  Gisela Sch{\"u}tz, Geoffrey S.~D. Beach, and Mathias Kl{\"a}ui.
+\newblock {Skyrmion Hall effect revealed by direct time-resolved X-ray
+  microscopy}.
+\newblock {\em Nature Physics}, 13:170--175, 2017.
+
+\bibitem{juge2019}
+Rom{\'e}o Juge, Soong-Geun Je, Dayane de~Souza Chaves, Liliana~D.
+  Buda-Prejbeanu, Jos{\'e} Pe{\~n}a-Garcia, Jayshankar Nath, Ioan~Mihai Miron,
+  Kumari~Gaurav Rana, Lucia Aballe, Michael Foerster, Francesca Genuzio,
+  Tevfik~Onur Mente{\c{s}}, Andrea Locatelli, Francesco Maccherozzi,
+  Sarnjeet~S. Dhesi, Mohamed Belmeguenai, Yves Roussign{\'e}, St{\'e}phane
+  Auffret, Stefania Pizzini, Gilles Gaudin, Jan Vogel, and Olivier Boulle.
+\newblock {Current-Driven Skyrmion Dynamics and Drive-Dependent Skyrmion Hall
+  Effect in an Ultrathin Film}.
+\newblock {\em Physical Review Applied}, 12:044007, 2019.
+
+\bibitem{woo2018}
+Seonghoon Woo, Kyung~Mee Song, Xichao Zhang, Yan Zhou, Motohiko Ezawa, Xiaoxi
+  Liu, S.~Finizio, J.~Raabe, Nyun~Jong Lee, Sang-Il Kim, Seung-Young Park,
+  Younghak Kim, Jae-Young Kim, Dongjoon Lee, OukJae Lee, Jun~Woo Choi,
+  Byoung-Chul Min, Hyun~Cheol Koo, and Joonyeon Chang.
+\newblock {Current-driven dynamics and inhibition of the skyrmion Hall effect
+  of ferrimagnetic skyrmions in GdFeCo films}.
+\newblock {\em Nature Communications}, 9:959, 2018.
+
+\bibitem{sampaio2013}
+J.~Sampaio, V.~Cros, S.~Rohart, A.~Thiaville, and A.~Fert.
+\newblock {Nucleation, stability and current-induced motion of isolated
+  magnetic skyrmions in nanostructures}.
+\newblock {\em Nature Nanotechnology}, 8:839--844, 2013.
+
+\bibitem{fert2013}
+Albert Fert, Vincent Cros, and Jo{\~a}o Sampaio.
+\newblock {Skyrmions on the track}.
+\newblock {\em Nature Nanotechnology}, 8:152--156, 2013.
+
+\bibitem{nagaosa2013}
+Naoto Nagaosa and Yoshinori Tokura.
+\newblock {Topological properties and dynamics of magnetic skyrmions}.
+\newblock {\em Nature Nanotechnology}, 8:899--911, 2013.
+
+\bibitem{kikuchi1956}
+Ryoichi Kikuchi.
+\newblock {On the Minimum of Magnetization Reversal Time}.
+\newblock {\em Journal of Applied Physics}, 27:1352--1357, 1956.
+
+\bibitem{sun2000}
+J.~Z. Sun.
+\newblock {Spin-current interaction with a monodomain magnetic body: A model
+  study}.
+\newblock {\em Physical Review B}, 62:570--578, 2000.
+
+\bibitem{koch2004}
+R.~H. Koch, J.~A. Katine, and J.~Z. Sun.
+\newblock {Time-Resolved Reversal of Spin-Transfer Switching in a Nanomagnet}.
+\newblock {\em Physical Review Letters}, 92:088302, 2004.
+
+\bibitem{barros2011}
+N.~Barros, M.~Rassam, H.~Jirari, and H.~Kachkachi.
+\newblock {Optimal switching of a nanomagnet assisted by microwaves}.
+\newblock {\em Physical Review B}, 83:144418, 2011.
+
+\bibitem{sun2006}
+Z.~Z. Sun and X.~R. Wang.
+\newblock {Theoretical Limit of the Minimal Magnetization Switching Field and
+  the Optimal Field Pulse for Stoner Particles}.
+\newblock {\em Physical Review Letters}, 97:077205, 2006.
+
+\bibitem{kwiatkowski2021}
+Grzegorz~J. Kwiatkowski, Mohammad H.~A. Badarneh, Dmitry~V. Berkov, and
+  Pavel~F. Bessarab.
+\newblock {Optimal Control of Magnetization Reversal in a Monodomain Particle
+  by Means of Applied Magnetic Field}.
+\newblock {\em Physical Review Letters}, 126:177206, 2021.
+
+\bibitem{badarneh2023}
+Mohammad H.~A. Badarneh, Grzegorz~J. Kwiatkowski, and Pavel~F. Bessarab.
+\newblock {Reduction of energy cost of magnetization switching in a biaxial
+  nanoparticle by use of internal dynamics}.
+\newblock {\em Physical Review B}, 107:214448, 2023.
+
+\bibitem{back1999}
+C.~H. Back, R.~Allenspach, W.~Weber, S.~S.~P. Parkin, D.~Weller, E.~L. Garwin,
+  and H.~C. Siegmann.
+\newblock {Minimum Field Strength in Precessional Magnetization Reversal}.
+\newblock {\em Science}, 285:864--867, 1999.
+
+\bibitem{gerrits2002}
+Th. Gerrits, H.~A.~M. van~den Berg, J.~Hohlfeld, L.~B{\"a}r, and Th. Rasing.
+\newblock {Ultrafast precessional magnetization reversal by picosecond magnetic
+  field pulse shaping}.
+\newblock {\em Nature}, 418:509--512, 2002.
+
+\bibitem{schumacher2003a}
+H.~W. Schumacher, C.~Chappert, P.~Crozat, R.~C. Sousa, P.~P. Freitas,
+  J.~Miltat, J.~Fassbender, and B.~Hillebrands.
+\newblock {Phase Coherent Precessional Magnetization Reversal in Microscopic
+  Spin Valve Elements}.
+\newblock {\em Physical Review Letters}, 90:017201, 2003.
+
+\bibitem{schumacher2003}
+H.~W. Schumacher, C.~Chappert, R.~C. Sousa, P.~P. Freitas, and J.~Miltat.
+\newblock {Quasiballistic Magnetization Reversal}.
+\newblock {\em Physical Review Letters}, 90:017204, 2003.
+
+\bibitem{rao2015}
+Siddharth Rao, Jan Rhensius, Andre Bisig, Mohamad-Assaad Mawass, Markus
+  Weigand, Mathias Kl{\"a}ui, Charanjit~S. Bhatia, and Hyunsoo Yang.
+\newblock {Time-resolved imaging of pulse-induced magnetization reversal with a
+  microwave assist field}.
+\newblock {\em Scientific Reports}, 5:10695, 2015.
+
+\bibitem{kim2014}
+Se~Kwon Kim, Yaroslav Tserkovnyak, and Oleg Tchernyshyov.
+\newblock {Propulsion of a domain wall in an antiferromagnet by magnons}.
+\newblock {\em Physical Review B}, 90:104406, 2014.
+
+\bibitem{kim2017}
+Kab-Jin Kim, Se~Kwon Kim, Yuushou Hirata, Se-Hyeok Oh, Takayuki Tono, Duck-Ho
+  Kim, Takaya Okuno, Woo~Seung Ham, Sanghoon Kim, Gyoungchoon Go, Yaroslav
+  Tserkovnyak, Arata Tsukamoto, Takahiro Moriyama, Kyung-Jin Lee, and Teruo
+  Ono.
+\newblock {Fast domain wall motion in the vicinity of the angular momentum
+  compensation temperature of ferrimagnets}.
+\newblock {\em Nature Materials}, 16:1187--1192, 2017.
+
+\bibitem{caretta2018}
+Lucas Caretta, Maxwell Mann, Felix B{\"u}ttner, Kohei Ueda, Bastian Pfau,
+  Christian~M. G{\"u}nther, Piet Hessing, Alexandra Churikova, Christopher
+  Klose, Michael Schneider, Dieter Engel, Colin Marcus, David Bono, Kai
+  Bagschik, Stefan Eisebitt, and Geoffrey S.~D. Beach.
+\newblock {Fast current-driven domain walls and small skyrmions in a
+  compensated ferrimagnet}.
+\newblock {\em Nature Nanotechnology}, 13:1154--1160, 2018.
+
+\bibitem{haltz2020}
+E.~Haltz, J.~Sampaio, S.~Krishnia, L.~Berges, R.~Weil, and A.~Mougin.
+\newblock {Measurement of the tilt of a moving domain wall shows
+  precession-free dynamics in compensated ferrimagnets}.
+\newblock {\em Scientific Reports}, 10:16292, 2020.
+
+\bibitem{jing2022}
+K.~Y. Jing, X.~Gong, and X.~R. Wang.
+\newblock {Field-driven domain wall motion in ferrimagnetic nanowires}.
+\newblock {\em Physical Review B}, 106:174429, 2022.
+
+\bibitem{baltz2018}
+V.~Baltz, A.~Manchon, M.~Tsoi, T.~Moriyama, T.~Ono, and Y.~Tserkovnyak.
+\newblock {Antiferromagnetic spintronics}.
+\newblock {\em Reviews of Modern Physics}, 90:015005, 2018.
+
+\bibitem{gomonay2018}
+O.~Gomonay, V.~Baltz, A.~Brataas, and Y.~Tserkovnyak.
+\newblock {Antiferromagnetic spin textures and dynamics}.
+\newblock {\em Nature Physics}, 14:213--216, 2018.
+
+\bibitem{multiplewalker2024}
+Mu-Kun Lee, Rub{\'e}n~M. Otxoa, and Masahito Mochizuki.
+\newblock {Predicted multiple Walker breakdowns for current-driven domain wall
+  motion in antiferromagnets}.
+\newblock {\em Physical Review B}, 110:L020408, 2024.
+
+\bibitem{rohart2013}
+S.~Rohart and A.~Thiaville.
+\newblock {Skyrmion confinement in ultrathin film nanostructures in the
+  presence of Dzyaloshinskii-Moriya interaction}.
+\newblock {\em Physical Review B}, 88:184422, 2013.
+
+\bibitem{temam2001}
+Roger Temam.
+\newblock {\em {Navier--Stokes Equations: Theory and Numerical Analysis}}.
+\newblock AMS Chelsea Publishing, Providence, RI, 2001.
+
+\bibitem{siemer2020}
+Lars Siemer, Ivan Ovsyannikov, and Jens D.~M. Rademacher.
+\newblock {Inhomogeneous domain walls in spintronic nanowires}.
+\newblock {\em Nonlinearity}, 33(6):2905--2941, 2020.
+
+\bibitem{rudin1987}
+Walter Rudin.
+\newblock {\em {Real and Complex Analysis}}.
+\newblock McGraw--Hill, New York, 3rd edition, 1987.
+
+\bibitem{albert1969}
+Arthur Albert.
+\newblock {Conditions for Positive and Nonnegative Definiteness in Terms of
+  Pseudoinverses}.
+\newblock {\em SIAM Journal on Applied Mathematics}, 17:434--440, 1969.
+
+\bibitem{horn2013}
+Roger~A. Horn and Charles~R. Johnson.
+\newblock {\em {Matrix Analysis}}.
+\newblock Cambridge University Press, Cambridge, 2nd edition, 2013.
+
+\bibitem{evans2015}
+Lawrence~C. Evans and Ronald~F. Gariepy.
+\newblock {\em {Measure Theory and Fine Properties of Functions}}.
+\newblock CRC Press, Boca Raton, revised edition, 2015.
+
+\bibitem{modica1987}
+Luciano Modica.
+\newblock {The gradient theory of phase transitions and the minimal interface
+  criterion}.
+\newblock {\em Archive for Rational Mechanics and Analysis}, 98:123--142, 1987.
+
+\bibitem{belavin1975}
+A.~A. Belavin and A.~M. Polyakov.
+\newblock {Metastable states of two-dimensional isotropic ferromagnets}.
+\newblock {\em JETP Letters}, 22:245--248, 1975.
+
+\bibitem{newell1993}
+Andrew~J. Newell, Wyn Williams, and David~J. Dunlop.
+\newblock {A generalization of the demagnetizing tensor for nonuniform
+  magnetization}.
+\newblock {\em Journal of Geophysical Research: Solid Earth}, 98:9551--9555,
+  1993.
+
+\bibitem{pham2016}
+Thai Ha~Pham, J~Vogel, J~Sampaio, M~Va{\v{n}}atka, J-C Rojas-S{\'a}nchez,
+  M~Bonfim, D~S Chaves, F~Choueikani, P~Ohresser, E~Otero, A~Thiaville, and
+  S~Pizzini.
+\newblock {Very large domain wall velocities in Pt/Co/GdOx and Pt/Co/Gd
+  trilayers with Dzyaloshinskii-Moriya interaction}.
+\newblock {\em Europhysics Letters}, 113:67001, 2016.
+
+\bibitem{metaxas2007}
+P.~J. Metaxas, J.~P. Jamet, A.~Mougin, M.~Cormier, J.~Ferr{\'e}, V.~Baltz,
+  B.~Rodmacq, B.~Dieny, and R.~L. Stamps.
+\newblock {Creep and Flow Regimes of Magnetic Domain-Wall Motion in Ultrathin
+  Pt/Co/Pt Films with Perpendicular Anisotropy}.
+\newblock {\em Physical Review Letters}, 99:217208, 2007.
+
+\end{thebibliography}
+
+\end{document}
